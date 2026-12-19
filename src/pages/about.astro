@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { CONTACT, SITE } from '../config';
+import { u, abs } from '../lib/url';
+import { breadcrumbSchema } from '../lib/schema';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': abs('/about/#person'),
+  name: SITE.founderName,
+  alternateName: [SITE.founderEnglish, 'Alton'],
+  jobTitle: '創辦人暨首席顧問',
+  worksFor: { '@id': abs('/#organization') },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: '逢甲大學' },
+    { '@type': 'CollegeOrUniversity', name: 'University of Hull' },
+  ],
+  hasCredential: ['ISO 27001 Lead Auditor', 'ISO 14064-1 Lead Verifier', 'ISO 14067 Lead Verifier', 'iPAS 資訊安全工程師', 'iPAS AI 應用規劃師', 'MCSE'].map((n) => ({ '@type': 'EducationalOccupationalCredential', name: n })),
+  knowsAbout: ['AI Agent', '流程自動化', 'RPA', '系統整合', 'Oracle JD Edwards', '零信任資安', '行動裝置持續身分驗證', 'ESG 碳管理', '科技法律'],
+  sameAs: [CONTACT.facebookUrl, CONTACT.youtubeUrl, CONTACT.linkedinUrl].filter(Boolean),
+};
+
+const timeline = [
+  { t: '系統整合', d: '長期從事 Oracle JD Edwards ERP 與 Magic xpi 系統整合，熟悉製造業與流通業的實際作業流程。' },
+  { t: '法律與管理', d: '取得逢甲大學法律碩士、英國赫爾大學（University of Hull）MBA，處理資安、個資與永續法規時兼顧法遵觀點。' },
+  { t: '資安與永續', d: '取得 ISO 27001 主導稽核員、ISO 14064-1／14067 主導查證員等資格，協助企業建立資安與碳管理制度。' },
+  { t: 'AI 研究與教學', d: '就讀逢甲大學資訊工程博士班，研究智慧型手機持續身分驗證；擔任逢甲大學產學合作處兼任講師，教授 AI、RPA 與 ESG 課程。' },
+];
+---
+<Base title="關於我們" description="史特林有限公司由鄭迦聲（Alton）創立，結合系統整合、AI、資安、ESG 與法律背景，協助台灣中小企業完成可落地的 AI 轉型。"
+  jsonLd={[person, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '關於我們', url: abs('/about/') }])]}>
+  <PageHead title="關於史特林" lede="我們相信 AI 轉型不是買一套工具，而是把公司最有價值的經驗，整理成可以傳承、可以自動執行的技能。" crumbs={[{ name: '關於我們', href: '/about/' }]} />
+
+  <section class="section">
+    <div class="wrap founder">
+      <div class="portrait" aria-hidden="true">
+        <!-- 換成本人照片：把照片放到 public/images/alton.jpg，再把下面這行改成 <img src=...> -->
+        <span>鄭</span>
+      </div>
+      <div class="measure">
+        <h2>創辦人　鄭迦聲（Alton）</h2>
+        <p>我在企業做了多年 ERP 系統整合，看過太多「系統買了、流程沒變」的導入。AI 也一樣：如果沒有先把人在做的事情講清楚，再好的模型都接不上公司的工作。</p>
+        <p>所以我設計了 SET 技能資產化企業轉型模型，先把每個任務拆清楚、把老師傅的判斷寫下來，再讓 AI 接手。同時，我也用資安與 ESG 的專業，確保導入過程顧好帳號安全、個資與供應鏈要求。</p>
+        <p>除了顧問與內訓，我在 <a href={CONTACT.youtubeUrl} target="_blank" rel="noopener">YouTube 頻道</a> 與 <a href={CONTACT.facebookUrl} target="_blank" rel="noopener">Facebook</a> 持續分享免費的 AI、RPA 教學，歡迎先看影片再找我聊。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight path">
+    <div class="wrap">
+      <h2>背景與專長</h2>
+      <ul class="tl">
+        {timeline.map((x) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>專業證照</h2>
+        <ul class="plain">
+          <li>ISO 27001 資訊安全管理系統主導稽核員</li>
+          <li>ISO 14064-1 溫室氣體盤查主導查證員</li>
+          <li>ISO 14067 產品碳足跡主導查證員</li>
+          <li>iPAS 經濟部產業人才能力鑑定：資訊安全工程師</li>
+          <li>iPAS 經濟部產業人才能力鑑定：AI 應用規劃師</li>
+          <li>Microsoft Certified Systems Engineer（MCSE）</li>
+        </ul>
+      </div>
+      <div>
+        <h2>學歷</h2>
+        <ul class="plain">
+          <li>逢甲大學 資訊工程學系 博士班（研究中）</li>
+          <li>逢甲大學 法律碩士</li>
+          <li>英國赫爾大學 University of Hull MBA</li>
+        </ul>
+        <h2 class="mt">教學</h2>
+        <ul class="plain">
+          <li>逢甲大學 產學合作處 兼任講師</li>
+          <li>企業內訓、公協會與工業區在職訓練課程</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap"><a class="btn btn-primary" href={u('/contact/')}>預約與 Alton 諮詢</a></div>
+  </section>
+</Base>
+
+<style>
+  .founder { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; align-items: start; }
+  .portrait { aspect-ratio: 4/5; border-radius: var(--radius-l); background: var(--ink); display: grid; place-items: center; color: var(--amber); font-size: 6rem; font-weight: 900; }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-l); }
+  .path { background: #fff; border-block: 1px solid var(--line); padding-block: 3.5rem; }
+  .tl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .tl li { border-top: 4px solid var(--teal); padding-top: 1rem; }
+  .tl h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .tl p { font-size: 1.02rem; color: var(--ink-soft); margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .two h2 { font-size: 1.6rem; }
+  .mt { margin-top: 2rem; }
+  .plain { padding-left: 1.2rem; margin: 0; }
+  .plain li { margin-bottom: 0.4rem; }
+  .cta-band { background: var(--teal-deep); padding: 2.5rem 0; text-align: center; }
+  @media (max-width: 860px) { .founder, .two { grid-template-columns: 1fr; } .portrait { max-width: 14rem; } .tl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .tl { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,102 @@
+{
+  "name": "STERIN 官網諮詢 → HubSpot + LINE 通知 + 自動回信",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sterin-lead",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "a1",
+      "name": "官網表單 Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "sterin-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 整理官網表單資料\nconst b = $input.first().json.body || {};\nconst clean = (v) => String(v ?? '').trim().slice(0, 2000);\nconst email = clean(b.email).toLowerCase();\nif (!email || !email.includes('@') || b.website) {\n  throw new Error('Invalid submission');\n}\nconst utm = b.utm || {};\nreturn [{ json: {\n  name: clean(b.name),\n  company: clean(b.company),\n  email,\n  phone: clean(b.phone),\n  line_id: clean(b.line_id),\n  topic: clean(b.topic),\n  company_size: clean(b.company_size),\n  message: clean(b.message),\n  page: clean(b.page),\n  landing_page: clean(b.landing_page),\n  referrer: clean(b.referrer),\n  utm_source: clean(utm.utm_source),\n  utm_medium: clean(utm.utm_medium),\n  utm_campaign: clean(utm.utm_campaign),\n  submitted_at: clean(b.submitted_at) || new Date().toISOString(),\n  crm_note: [\n    `諮詢項目：${clean(b.topic)}`,\n    `公司規模：${clean(b.company_size)}`,\n    `LINE ID：${clean(b.line_id)}`,\n    `需求：${clean(b.message)}`,\n    `來源頁面：${clean(b.page)}`,\n    `首次進站：${clean(b.landing_page)}`,\n    `Referrer：${clean(b.referrer)}`,\n    `UTM：${[utm.utm_source, utm.utm_medium, utm.utm_campaign].filter(Boolean).join(' / ')}`\n  ].join('\\n')\n} }];"
+      },
+      "id": "a2",
+      "name": "整理資料",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ idProperty: 'email', id: $json.email, properties: { email: $json.email, firstname: $json.name, company: $json.company, phone: $json.phone, message: $json.crm_note, lifecyclestage: 'lead', hs_lead_status: 'NEW' } }] }) }}",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "HubSpot 建立／更新聯絡人",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: 'YOUR_LINE_USER_ID', messages: [{ type: 'text', text: `🔔 官網新諮詢\\n姓名：${$('整理資料').item.json.name}\\n公司：${$('整理資料').item.json.company}\\n項目：${$('整理資料').item.json.topic}\\nEmail：${$('整理資料').item.json.email}\\n電話：${$('整理資料').item.json.phone}\\nLINE：${$('整理資料').item.json.line_id}\\n\\n${$('整理資料').item.json.message}` }] }) }}",
+        "options": {}
+      },
+      "id": "a4",
+      "name": "LINE 通知 Alton",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 0],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "STERIN 史特林有限公司 <alton.zheng@gmail.com>",
+        "toEmail": "={{ $('整理資料').item.json.email }}",
+        "subject": "我們已收到你的諮詢｜史特林有限公司 STERIN",
+        "emailFormat": "text",
+        "text": "={{ $('整理資料').item.json.name }} 您好：\n\n謝謝你透過官網與我們聯絡，我們已收到你關於「{{ $('整理資料').item.json.topic }}」的諮詢，會在一個工作天內回覆。\n\n急件可直接加 LINE：twalton，或 WhatsApp：+886 972 231 881。\n\n史特林有限公司 STERIN\n鄭迦聲 (Alton)",
+        "options": {}
+      },
+      "id": "a5",
+      "name": "自動回信給客戶",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [960, 0],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "a6",
+      "name": "回應官網",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1200, 0]
+    }
+  ],
+  "connections": {
+    "官網表單 Webhook": { "main": [[{ "node": "整理資料", "type": "main", "index": 0 }]] },
+    "整理資料": { "main": [[{ "node": "HubSpot 建立／更新聯絡人", "type": "main", "index": 0 }]] },
+    "HubSpot 建立／更新聯絡人": { "main": [[{ "node": "LINE 通知 Alton", "type": "main", "index": 0 }]] },
+    "LINE 通知 Alton": { "main": [[{ "node": "自動回信給客戶", "type": "main", "index": 0 }]] },
+    "自動回信給客戶": { "main": [[{ "node": "回應官網", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

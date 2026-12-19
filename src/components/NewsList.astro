@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { u, formatDate } from '../lib/url';
+interface Props { posts: CollectionEntry<'news'>[]; }
+const { posts } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="muted">還沒有文章。到 Pages CMS 後台按「新增文章」，發布後幾分鐘就會出現在這裡。</p>
+) : (
+  <ul class="news">
+    {posts.map((p) => (
+      <li>
+        <a href={u(`/news/${p.id}/`)}>
+          <span class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time><span class="cat">{p.data.category}</span></span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .news { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem; }
+  .news a { display: block; text-decoration: none; color: var(--ink); border-top: 4px solid var(--teal); padding-top: 1rem; }
+  .news a:hover h3 { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 0.2em; }
+  .meta { display: flex; gap: 0.8rem; align-items: center; font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  .cat { background: var(--mist); padding: 0 0.6rem; border-radius: 99px; }
+  h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  p { color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
+</style>

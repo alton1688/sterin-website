@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { products } from '../data/products';
+import { services } from '../data/services';
+import { u, abs } from '../lib/url';
+import { breadcrumbSchema } from '../lib/schema';
+const svcName = (slug: string) => services.find((s) => s.slug === slug)?.name ?? '';
+---
+<Base title="解決方案產品" description="Magic xpi、MagicTouch、Klik-IT Purge-it!、Cisco Duo、Datawiza：系統整合、JDE 行動化與資料封存、多因素驗證與零信任存取。"
+  jsonLd={[breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }])]}>
+  <PageHead title="解決方案產品" lede="我們代理並導入以下產品，搭配顧問服務一起規劃，從需求評估、概念驗證到上線與教育訓練都由同一個團隊負責。" crumbs={[{ name: '解決方案產品', href: '/products/' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="plist">
+        {products.map((p) => (
+          <article id={p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+            <header>
+              <h2>{p.name}</h2>
+              <p class="vendor">{p.vendor}｜{p.category}</p>
+            </header>
+            <p>{p.what}</p>
+            <h3>常見應用</h3>
+            <ul>{p.useCases.map((c) => <li>{c}</li>)}</ul>
+            <p class="links">
+              <a href={u(`/services/${p.service}/`)}>相關服務：{svcName(p.service)}</a>
+              <a class="btn btn-primary" href={u(`/contact/?topic=${encodeURIComponent(p.name)}`)}>索取 {p.name} 資料</a>
+            </p>
+          </article>
+        ))}
+      </div>
+      <p class="note muted">產品名稱與商標屬於各原廠所有。</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .plist { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  article { display: grid; grid-template-columns: 16rem 1fr; column-gap: 3rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+  article > :not(header) { grid-column: 2; }
+  header { grid-row: span 4; }
+  h2 { font-size: 1.7rem; margin-bottom: 0.2rem; }
+  .vendor { color: var(--ink-soft); font-size: 1rem; }
+  h3 { font-size: 1.1rem; margin: 0.2rem 0 0.3rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin: 0.5rem 0 0; }
+  .links a:first-child { font-weight: 700; }
+  .note { margin-top: 2rem; font-size: 0.95rem; }
+  @media (max-width: 760px) { article { grid-template-columns: 1fr; } article > :not(header) { grid-column: 1; } header { grid-row: auto; } }
+</style>

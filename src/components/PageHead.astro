@@ -1,0 +1,25 @@
+---
+import { u } from '../lib/url';
+interface Props { title: string; lede?: string; crumbs?: { name: string; href: string }[]; }
+const { title, lede, crumbs = [] } = Astro.props;
+---
+<section class="page-head">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav aria-label="麵包屑" class="crumbs">
+        <a href={u('/')}>首頁</a>
+        {crumbs.map((c) => <><span aria-hidden="true">/</span><a href={u(c.href)}>{c.name}</a></>)}
+      </nav>
+    )}
+    <h1>{title}</h1>
+    {lede && <p class="lede measure">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-head { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem; border-bottom: 1px solid var(--line); background-color: var(--paper); background-image: repeating-linear-gradient(90deg, transparent 0 79px, rgba(15,123,108,0.07) 79px 80px); }
+  .page-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+  .crumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.98rem; margin-bottom: 1rem; color: var(--ink-soft); }
+  .crumbs a { color: var(--ink-soft); }
+</style>

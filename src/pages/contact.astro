@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { CONTACT } from '../config';
+import { abs } from '../lib/url';
+import { breadcrumbSchema } from '../lib/schema';
+
+const contactPage = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: abs('/contact/'),
+  about: { '@id': abs('/#organization') },
+};
+const channels = [
+  { name: 'LINE', value: `ID：${CONTACT.lineId}`, href: CONTACT.lineUrl },
+  { name: 'WhatsApp', value: CONTACT.phone, href: CONTACT.whatsappUrl },
+  { name: 'Messenger', value: 'Facebook 私訊', href: CONTACT.messengerUrl },
+  { name: 'WeChat', value: `ID：${CONTACT.wechatId}`, href: '' },
+  { name: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+];
+---
+<Base title="聯絡我們" description="預約 AI 轉型、流程自動化、系統整合、資安與 ESG 諮詢。可透過表單、LINE、WhatsApp、Messenger、WeChat 或 Email 聯絡史特林有限公司。"
+  jsonLd={[contactPage, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '聯絡我們', url: abs('/contact/') }])]}>
+  <PageHead title="預約諮詢" lede="說說你的產業、目前最花時間的工作，以及想達成的目標。初次諮詢不收費，我們會在一個工作天內回覆。" crumbs={[{ name: '聯絡我們', href: '/contact/' }]} />
+  <section class="section">
+    <div class="wrap cols">
+      <ContactForm />
+      <aside>
+        <h2>想直接聊？</h2>
+        <ul class="ch">
+          {channels.map((c) => (
+            <li>
+              <span class="n">{c.name}</span>
+              {c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.value}</a> : <span>{c.value}</span>}
+            </li>
+          ))}
+        </ul>
+        <h3>接下來會發生什麼</h3>
+        <ol class="next">
+          <li>我們收到後一個工作天內，用你選的方式回覆。</li>
+          <li>約 30 分鐘線上或電話諮詢，了解流程與目標。</li>
+          <li>提出建議做法、時程與可搭配的補助資源。</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  aside h2 { font-size: 1.6rem; }
+  aside h3 { margin-top: 2rem; font-size: 1.2rem; }
+  .ch { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+  .ch li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .n { font-weight: 700; }
+  .next { padding-left: 1.4rem; color: var(--ink-soft); }
+  .next li { margin-bottom: 0.4rem; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+</style>

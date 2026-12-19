@@ -1,0 +1,119 @@
+---
+import { INTEGRATIONS, CONTACT } from '../config';
+import { services } from '../data/services';
+import { products } from '../data/products';
+const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導', ...products.map((p) => p.name), '其他'];
+---
+<form class="cform" data-webhook={INTEGRATIONS.n8nLeadWebhook} data-email={CONTACT.email} novalidate>
+  <div class="row2">
+    <label><span class="lb">姓名 <em>必填</em></span><input name="name" autocomplete="name" required /></label>
+    <label><span class="lb">公司名稱</span><input name="company" autocomplete="organization" /></label>
+  </div>
+  <div class="row2">
+    <label><span class="lb">Email <em>必填</em></span><input name="email" type="email" autocomplete="email" required /></label>
+    <label><span class="lb">電話</span><input name="phone" type="tel" autocomplete="tel" /></label>
+  </div>
+  <div class="row2">
+    <label><span class="lb">LINE ID（選填，方便用 LINE 回覆）</span><input name="line_id" /></label>
+    <label><span class="lb">想諮詢的項目</span>
+      <select name="topic">
+        {topics.map((t) => <option>{t}</option>)}
+      </select>
+    </label>
+  </div>
+  <label><span class="lb">公司規模</span>
+    <select name="company_size">
+      <option value="">請選擇</option>
+      <option>1–10 人</option><option>11–50 人</option><option>51–200 人</option><option>201 人以上</option>
+    </select>
+  </label>
+  <label><span class="lb">想解決的問題 <em>必填</em></span>
+    <textarea name="message" rows="5" required placeholder="例如：業務助理每天花 2 小時整理訂單 Excel，想知道能不能自動化。"></textarea>
+  </label>
+  <label class="hp" aria-hidden="true">請勿填寫<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="consent"><input type="checkbox" name="consent" required /><span>我同意史特林有限公司依<a href="../privacy/">隱私權政策</a>，使用以上資料與我聯絡。</span></label>
+  <button class="btn btn-primary" type="submit">送出諮詢</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.cform');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    // 從網址帶入諮詢項目，例如 /contact/?topic=Cisco%20Duo
+    const topic = new URLSearchParams(location.search).get('topic');
+    const sel = form.querySelector<HTMLSelectElement>('select[name=topic]');
+    if (topic && sel) {
+      const opt = Array.from(sel.options).find((o) => o.text === topic);
+      if (opt) sel.value = opt.text;
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'status';
+      if (!form.checkValidity()) {
+        status.textContent = '請填寫姓名、有效的 Email、想解決的問題，並勾選同意隱私權政策。';
+        status.classList.add('err');
+        (form.querySelector(':invalid') as HTMLElement | null)?.focus();
+        return;
+      }
+      const fd = new FormData(form);
+      if (fd.get('website')) return; // 機器人
+      const data: Record<string, unknown> = Object.fromEntries(fd.entries());
+      delete data.website;
+      data.consent = true;
+      data.page = location.href;
+      data.submitted_at = new Date().toISOString();
+      try {
+        data.utm = JSON.parse(sessionStorage.getItem('sterin_utm') || '{}');
+        data.landing_page = sessionStorage.getItem('sterin_landing') || '';
+        data.referrer = sessionStorage.getItem('sterin_referrer') || '';
+        const hutk = document.cookie.match(/hubspotutk=([^;]+)/);
+        if (hutk) data.hubspotutk = hutk[1];
+      } catch { /* ignore */ }
+
+      const webhook = form.dataset.webhook;
+      if (!webhook) {
+        // 尚未設定 n8n：改開 Email 草稿
+        const body = Object.entries(data).filter(([k]) => !['utm', 'consent'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('官網諮詢：' + data.topic)}&body=${encodeURIComponent(body)}`;
+        status.textContent = '已開啟 Email 草稿，寄出後我們會盡快回覆。';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      try {
+        const res = await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = '已收到你的諮詢，我們會在一個工作天內回覆。急件請直接用右下角的 LINE 聯絡。';
+        status.classList.add('ok');
+        (window as any).gtag?.('event', 'generate_lead', { topic: data.topic });
+      } catch {
+        status.textContent = '目前無法送出表單，請改用 Email 或右下角的 LINE 與我們聯絡。';
+        status.classList.add('err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出諮詢';
+      }
+    });
+  }
+</script>
+
+<style>
+  .cform { display: grid; gap: 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(1.4rem, 3vw, 2.2rem); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { display: grid; gap: 0.35rem; align-content: start; font-weight: 700; font-size: 1.05rem; }
+  em { font-style: normal; font-weight: 400; font-size: 0.88rem; color: #a06d00; margin-left: 0.3rem; }
+  input, select, textarea { font: inherit; font-weight: 400; font-size: 1.05rem; padding: 0.7rem 0.85rem; border: 1.5px solid #9fb0ad; border-radius: var(--radius-s); background: var(--paper); color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: 3px solid rgba(15,123,108,0.25); outline-offset: 0; }
+  .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; font-size: 1rem; }
+  .consent input { width: 1.2rem; height: 1.2rem; margin-top: 0.35rem; flex: none; }
+  .hp { position: absolute; left: -9999px; }
+  .cform .btn { justify-self: start; }
+  .cform .btn:disabled { opacity: 0.6; }
+  .status { margin: 0; font-weight: 700; }
+  .status.ok { color: var(--teal-deep); }
+  .status.err { color: #b3261e; }
+  @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+</style>

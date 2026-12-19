@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import NewsList from '../../components/NewsList.astro';
+import { getCollection } from 'astro:content';
+import { u, abs } from '../../lib/url';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const cats = [...new Set(posts.map((p) => p.data.category))];
+const blog = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: '史特林最新消息與文章',
+  url: abs('/news/'),
+  publisher: { '@id': abs('/#organization') },
+};
+---
+<Base title="最新消息與文章" description="史特林有限公司的最新消息、課程公告，以及 AI 導入、流程自動化、資安與 ESG 實務文章。"
+  jsonLd={[blog, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '最新消息', url: abs('/news/') }])]}>
+  <PageHead title="最新消息與文章" lede="課程公告、導入心得與實務教學。也可以用 RSS 訂閱，或追蹤我們的 YouTube 頻道。" crumbs={[{ name: '最新消息', href: '/news/' }]}>
+    <div class="filters" role="group" aria-label="依分類篩選">
+      <button type="button" aria-pressed="true" data-cat="">全部</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+      <a href={u('/rss.xml')}>RSS 訂閱</a>
+    </div>
+  </PageHead>
+  <section class="section">
+    <div class="wrap" data-news><NewsList posts={posts} /></div>
+  </section>
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLLIElement>('[data-news] li').forEach((li) => {
+      const cat = li.querySelector('.cat')?.textContent || '';
+      li.hidden = !!b.dataset.cat && cat !== b.dataset.cat;
+    });
+  }));
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1.2rem; }
+  .filters button { font: inherit; font-size: 1rem; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 0.3rem 1rem; border-radius: 99px; cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .filters a { margin-left: 0.6rem; font-weight: 700; }
+</style>

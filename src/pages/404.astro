@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="找不到頁面" noindex>
+  <section class="section">
+    <div class="wrap measure">
+      <h1>這個頁面不存在</h1>
+      <p class="lede">網址可能已經變更。可以回到首頁，或直接看我們的服務項目。</p>
+      <p><a class="btn btn-primary" href={u('/')}>回到首頁</a>　<a href={u('/services/')}>查看服務項目</a></p>
+    </div>
+  </section>
+</Base>

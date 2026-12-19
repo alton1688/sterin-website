@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { CONTACT } from '../config';
+---
+<Base title="隱私權政策" description="史特林有限公司官網隱私權政策：個人資料蒐集目的、類別、利用方式與當事人權利。">
+  <PageHead title="隱私權政策" lede="本政策說明史特林有限公司（以下稱本公司）如何依《個人資料保護法》蒐集、處理及利用你在本網站提供的個人資料。" />
+  <section class="section">
+    <div class="wrap prose">
+      <h2>蒐集目的</h2>
+      <p>回覆諮詢、提供報價與服務說明、寄送課程與活動資訊，以及客戶關係管理。</p>
+      <h2>蒐集的資料類別</h2>
+      <p>姓名、公司名稱、Email、電話、LINE ID、諮詢內容，以及瀏覽來源（例如造訪的頁面與廣告參數）。</p>
+      <h2>利用期間、地區與方式</h2>
+      <p>資料於上述目的存續期間內，由本公司以電子方式處理，並可能儲存於本公司使用的雲端服務（例如客戶關係管理系統 HubSpot、電子郵件服務），其伺服器可能位於台灣以外地區。本公司不會將你的資料出售給第三方。</p>
+      <h2>Cookie 與分析工具</h2>
+      <p>本網站可能使用 Google Analytics 與 HubSpot 的 Cookie，以了解網站使用情形與改善內容。你可以在瀏覽器設定中拒絕 Cookie，網站主要功能仍可使用。</p>
+      <h2>你的權利</h2>
+      <p>你可以隨時請求查詢、閱覽、製給複本、補充或更正、停止蒐集處理利用，或刪除你的個人資料。請來信 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>。若不提供必要資料，本公司可能無法回覆你的諮詢。</p>
+      <h2>政策修訂</h2>
+      <p>本政策如有修訂，將公告於本頁面。</p>
+    </div>
+  </section>
+</Base>

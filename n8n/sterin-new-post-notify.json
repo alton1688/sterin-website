@@ -1,0 +1,37 @@
+{
+  "name": "STERIN 官網新文章 → LINE 通知（附分享文案）",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyHour" }] },
+        "feedUrl": "https://YOUR-SITE/rss.xml"
+      },
+      "id": "b1",
+      "name": "官網 RSS 有新文章",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: 'YOUR_LINE_USER_ID', messages: [{ type: 'text', text: `📝 官網新文章已上線\\n${$json.title}\\n${$json.link}\\n\\n可直接轉貼到 Facebook／LINE 群組：\\n${$json.contentSnippet || ''}\\n👉 ${$json.link}` }] }) }}",
+        "options": {}
+      },
+      "id": "b2",
+      "name": "LINE 通知與分享文案",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "官網 RSS 有新文章": { "main": [[{ "node": "LINE 通知與分享文案", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

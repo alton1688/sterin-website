@@ -1,0 +1,70 @@
+---
+import { CONTACT } from '../config';
+import { u } from '../lib/url';
+---
+<div class="dock" data-dock>
+  <div class="dock-panel" id="dock-panel" hidden>
+    <p class="dock-title">直接找 Alton 聊聊</p>
+    <a class="row line" href={CONTACT.lineUrl} target="_blank" rel="noopener" data-track="line">
+      <span class="ico" aria-hidden="true">L</span><span>LINE<small>ID：{CONTACT.lineId}</small></span>
+    </a>
+    <a class="row wa" href={CONTACT.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp">
+      <span class="ico" aria-hidden="true">W</span><span>WhatsApp<small>{CONTACT.phone}</small></span>
+    </a>
+    <a class="row fb" href={CONTACT.messengerUrl} target="_blank" rel="noopener" data-track="messenger">
+      <span class="ico" aria-hidden="true">M</span><span>Messenger<small>Facebook 私訊</small></span>
+    </a>
+    <button class="row wc" type="button" data-copy={CONTACT.wechatId}>
+      <span class="ico" aria-hidden="true">微</span><span>WeChat<small data-copy-label>ID：{CONTACT.wechatId}（點一下複製）</small></span>
+    </button>
+    <a class="row form" href={u('/contact/')}>
+      <span class="ico" aria-hidden="true">✉</span><span>填寫諮詢表單<small>一個工作天內回覆</small></span>
+    </a>
+  </div>
+  <button class="dock-toggle" type="button" aria-expanded="false" aria-controls="dock-panel">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <span>線上諮詢</span>
+  </button>
+</div>
+
+<script>
+  const dock = document.querySelector('[data-dock]');
+  const toggle = dock?.querySelector<HTMLButtonElement>('.dock-toggle');
+  const panel = dock?.querySelector<HTMLElement>('.dock-panel');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (panel) panel.hidden = open;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { toggle.click(); toggle.focus(); }
+  });
+  dock?.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    const label = b.querySelector('[data-copy-label]');
+    try { await navigator.clipboard.writeText(b.dataset.copy || ''); if (label) label.textContent = '已複製 WeChat ID，請到 WeChat 加好友'; } catch { /* ignore */ }
+  });
+  // 若有 GA4，記錄點擊哪個通訊管道
+  dock?.querySelectorAll<HTMLAnchorElement>('[data-track]').forEach((a) =>
+    a.addEventListener('click', () => (window as any).gtag?.('event', 'contact_click', { channel: a.dataset.track }))
+  );
+</script>
+
+<style>
+  .dock { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
+  .dock-toggle { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--teal); color: #fff; border: 0; border-radius: 99px; padding: 0.85rem 1.3rem; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 6px 20px rgba(20,33,61,0.28); }
+  .dock-toggle:hover { background: var(--teal-deep); }
+  .dock-toggle[aria-expanded='true'] { background: var(--ink); }
+  .dock-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1rem; width: min(20rem, calc(100vw - 2rem)); box-shadow: 0 16px 40px rgba(20,33,61,0.2); }
+  .dock-title { font-weight: 900; margin: 0.2rem 0.4rem 0.6rem; }
+  .row { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.6rem 0.5rem; border-radius: var(--radius-s); color: var(--ink); text-decoration: none; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--paper); color: var(--ink); }
+  .row > span:last-child { display: flex; flex-direction: column; line-height: 1.35; font-weight: 700; }
+  .row small { font-weight: 400; font-size: 0.88rem; color: var(--ink-soft); }
+  .ico { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1rem; }
+  .line .ico { background: #06c755; }
+  .wa .ico { background: #1fa855; }
+  .fb .ico { background: #0866ff; }
+  .wc .ico { background: #07c160; font-size: 0.9rem; }
+  .form .ico { background: var(--ink); }
+</style>

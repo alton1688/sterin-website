@@ -1,0 +1,55 @@
+---
+import { SITE, CONTACT } from '../config';
+import { services } from '../data/services';
+import { u } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="f-brand">STERIN 史特林有限公司</p>
+      <p class="f-text">{SITE.tagline}。協助台灣中小企業以 AI、自動化、系統整合、資安與 ESG 完成可落地的轉型。</p>
+    </div>
+    <div>
+      <p class="f-head">服務項目</p>
+      <ul>{services.map((s) => <li><a href={u(`/services/${s.slug}/`)}>{s.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="f-head">聯絡方式</p>
+      <ul>
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a href={CONTACT.lineUrl} rel="noopener" target="_blank">LINE：{CONTACT.lineId}</a></li>
+        <li><a href={CONTACT.whatsappUrl} rel="noopener" target="_blank">WhatsApp</a></li>
+        <li>WeChat：{CONTACT.wechatId}</li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-head">免費學習資源</p>
+      <ul>
+        <li><a href={CONTACT.youtubeUrl} rel="noopener" target="_blank">YouTube 教學頻道</a></li>
+        <li><a href={CONTACT.facebookUrl} rel="noopener" target="_blank">Facebook</a></li>
+        {CONTACT.linkedinUrl && <li><a href={CONTACT.linkedinUrl} rel="noopener" target="_blank">LinkedIn</a></li>}
+        <li><a href={u('/rss.xml')}>RSS 訂閱最新消息</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {year} 史特林有限公司 STERIN</span>
+    <a href={u('/privacy/')}>隱私權政策</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #d7dfe6; padding: 3.5rem 0 6rem; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+  .f-brand { font-weight: 900; font-size: 1.3rem; color: #fff; letter-spacing: 0.06em; }
+  .f-text { font-size: 1rem; max-width: 24em; }
+  .f-head { color: #fff; font-weight: 700; margin-bottom: 0.6rem; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: 1rem; }
+  li { margin-bottom: 0.45rem; }
+  a { color: #d7dfe6; text-decoration: none; }
+  a:hover { color: var(--amber); text-decoration: underline; }
+  .legal { display: flex; gap: 1.5rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 2.5rem; padding-top: 1.2rem; font-size: 0.95rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

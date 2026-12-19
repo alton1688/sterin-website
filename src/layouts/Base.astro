@@ -1,0 +1,190 @@
+---
+import { SITE, CONTACT, INTEGRATIONS } from '../config';
+import { u, abs } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactDock from '../components/ContactDock.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, image = SITE.defaultOgImage, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+const pageTitle = title ? `${title}｜${SITE.fullName}` : `${SITE.fullName}｜AI 轉型、流程自動化、資安與 ESG 顧問`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = image.startsWith('http') ? image : abs(image);
+
+const sameAs = [CONTACT.facebookUrl, CONTACT.youtubeUrl, CONTACT.linkedinUrl].filter(Boolean);
+const orgId = abs('/#organization');
+const baseGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': orgId,
+    name: SITE.name,
+    alternateName: SITE.brand,
+    url: abs('/'),
+    logo: abs('/favicon.svg'),
+    image: ogImage,
+    description: SITE.description,
+    email: CONTACT.email,
+    telephone: CONTACT.phone,
+    address: { '@type': 'PostalAddress', addressRegion: SITE.region, addressCountry: SITE.country },
+    areaServed: SITE.areaServed,
+    founder: { '@id': abs('/about/#person') },
+    sameAs,
+    knowsAbout: ['AI Agent', '生成式 AI 導入', 'RPA', 'n8n', 'Oracle JD Edwards', 'Magic xpi', 'Cisco Duo', '零信任資安', 'ISO 27001', 'ISO 14064-1', 'ISO 14067', 'CBAM', '政府補助計畫'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    url: abs('/'),
+    name: SITE.fullName,
+    inLanguage: SITE.locale,
+    publisher: { '@id': orgId },
+  },
+];
+const graph = [...baseGraph, ...jsonLd];
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} 最新消息`} href={u('/rss.xml')} />
+    <meta name="theme-color" content="#14213D" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.fullName} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content={title || SITE.fullName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+
+    {INTEGRATIONS.ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${INTEGRATIONS.ga4Id}`}></script>
+        <script is:inline define:vars={{ id: INTEGRATIONS.ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date()); gtag('config', id);
+        </script>
+      </>
+    )}
+    {INTEGRATIONS.hubspotPortalId && (
+      <script id="hs-script-loader" async defer src={`https://js.hs-scripts.com/${INTEGRATIONS.hubspotPortalId}.js`}></script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <ContactDock />
+    <script is:inline>
+      // 記錄來源參數（utm_*），表單送出時一併寫入 CRM
+      try {
+        const p = new URLSearchParams(location.search);
+        const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        if (keys.some((k) => p.get(k))) {
+          const o = {}; keys.forEach((k) => p.get(k) && (o[k] = p.get(k)));
+          sessionStorage.setItem('sterin_utm', JSON.stringify(o));
+        }
+        if (!sessionStorage.getItem('sterin_landing')) {
+          sessionStorage.setItem('sterin_landing', location.href);
+          sessionStorage.setItem('sterin_referrer', document.referrer || '');
+        }
+      } catch (e) {}
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f3f6f5;
+    --mist: #e3ebe9;
+    --ink: #14213d;
+    --ink-soft: #3d4a63;
+    --teal: #0f7b6c;
+    --teal-deep: #0a5a50;
+    --amber: #e3a008;
+    --line: #c8d3d1;
+    --white: #ffffff;
+    --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    --wrap: 72rem;
+    --radius-s: 6px;
+    --radius-l: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--ink);
+    background: var(--paper);
+    letter-spacing: 0.02em;
+  }
+  h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 0.6em; font-weight: 900; letter-spacing: 0.01em; }
+  h1 { font-size: clamp(2.2rem, 5.4vw, 4rem); }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+  h3 { font-size: 1.35rem; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  a { color: var(--teal-deep); text-underline-offset: 0.2em; }
+  a:hover { color: var(--teal); }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+  .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+  .measure { max-width: 40em; }
+  .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .section-tight { padding-block: 2.5rem; }
+  .lede { font-size: 1.3rem; color: var(--ink-soft); }
+  .muted { color: var(--ink-soft); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 100; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.5rem; border-radius: var(--radius-s);
+    font-weight: 700; font-size: 1.1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer;
+    font-family: inherit; line-height: 1.3;
+  }
+  .btn-primary { background: var(--amber); color: var(--ink); }
+  .btn-primary:hover { background: #f2b21c; color: var(--ink); }
+  .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); color: inherit; }
+  .tag { display: inline-block; font-size: 0.95rem; padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--mist); color: var(--ink-soft); margin: 0 0.4rem 0.4rem 0; }
+  .prose { max-width: 40em; }
+  .prose h2 { font-size: 1.7rem; margin-top: 2em; }
+  .prose h3 { margin-top: 1.6em; }
+  .prose img { border-radius: var(--radius-s); }
+  .prose blockquote { margin: 1.5em 0; padding: 0.2em 1.2em; border-left: 4px solid var(--teal); color: var(--ink-soft); }
+  .prose code { background: var(--mist); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.92em; }
+  .prose pre { background: var(--ink); color: #e8eef0; padding: 1rem; border-radius: var(--radius-s); overflow-x: auto; }
+  .prose pre code { background: none; padding: 0; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

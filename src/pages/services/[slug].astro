@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { services, type Service } from '../../data/services';
+import { products } from '../../data/products';
+import { SITE } from '../../config';
+import { u, abs } from '../../lib/url';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const related = products.filter((p) => p.service === s.slug);
+const others = services.filter((x) => x.slug !== s.slug);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  description: s.intro,
+  serviceType: s.name,
+  provider: { '@id': abs('/#organization') },
+  areaServed: SITE.areaServed,
+  url: abs(`/services/${s.slug}/`),
+};
+---
+<Base title={s.name} description={s.short}
+  jsonLd={[serviceSchema, faqSchema(s.faqs), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '服務項目', url: abs('/services/') }, { name: s.name, url: abs(`/services/${s.slug}/`) }])]}>
+  <PageHead title={s.name} lede={s.short} crumbs={[{ name: '服務項目', href: '/services/' }, { name: s.name, href: `/services/${s.slug}/` }]}>
+    <a class="btn btn-primary" style="margin-top:1rem" href={u(`/contact/?topic=${encodeURIComponent(s.name)}`)}>諮詢這項服務</a>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap cols">
+      <article class="main">
+        <h2>常見困擾</h2>
+        <p class="pain">{s.problem}</p>
+        <h2>我們的做法</h2>
+        <p>{s.intro}</p>
+        <h2>你會得到</h2>
+        <ul class="check">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+        {related.length > 0 && (
+          <>
+            <h2>相關解決方案</h2>
+            <ul class="rel">
+              {related.map((p) => <li><strong>{p.name}</strong>：{p.what}</li>)}
+            </ul>
+            <p><a href={u('/products/')}>查看全部解決方案產品</a></p>
+          </>
+        )}
+        <h2>常見問題</h2>
+        <Faq items={s.faqs} />
+      </article>
+      <aside class="side">
+        <div class="box">
+          <h3>適合對象</h3>
+          <ul>{s.fit.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        <div class="box">
+          <h3>常用工具與標準</h3>
+          <div>{s.tools.map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+        <div class="box dark">
+          <h3>想知道適不適合你？</h3>
+          <p>簡單描述目前的流程與困擾，我們會在一個工作天內回覆。</p>
+          <a class="btn btn-primary" href={u(`/contact/?topic=${encodeURIComponent(s.name)}`)}>填寫諮詢表單</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-tight others">
+    <div class="wrap">
+      <h2>其他服務</h2>
+      <ul>{others.map((o) => <li><a href={u(`/services/${o.slug}/`)}>{o.name}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3.5rem; align-items: start; }
+  .main { max-width: 42em; }
+  .main h2 { font-size: 1.6rem; margin-top: 2.2rem; }
+  .main h2:first-child { margin-top: 0; }
+  .pain { color: var(--ink-soft); border-left: 4px solid var(--amber); padding-left: 1rem; }
+  .check { list-style: none; padding: 0; }
+  .check li { padding: 0.55rem 0 0.55rem 2rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .check li::before { content: ''; position: absolute; left: 0.2rem; top: 1.05rem; width: 0.85rem; height: 0.45rem; border-left: 3px solid var(--teal); border-bottom: 3px solid var(--teal); transform: rotate(-45deg); }
+  .rel { padding-left: 1.2rem; }
+  .rel li { margin-bottom: 0.6rem; }
+  .side { position: sticky; top: 6rem; display: grid; gap: 1.2rem; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.4rem 1.5rem; }
+  .box h3 { font-size: 1.15rem; }
+  .box ul { padding-left: 1.2rem; margin: 0; font-size: 1.05rem; }
+  .box.dark { background: var(--ink); color: #e6ecf1; border-color: var(--ink); }
+  .box.dark h3 { color: #fff; }
+  .box.dark p { font-size: 1.02rem; }
+  .others { background: #fff; border-top: 1px solid var(--line); }
+  .others h2 { font-size: 1.4rem; }
+  .others ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; }
+  .others a { font-weight: 700; }
+  @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

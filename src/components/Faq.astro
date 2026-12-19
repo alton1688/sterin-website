@@ -1,0 +1,23 @@
+---
+// FAQ 區塊：使用原生 <details>，並由頁面另外輸出 FAQPage 結構化資料
+interface Props { items: { q: string; a: string }[]; }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { border-top: 2px solid var(--ink); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; font-weight: 700; font-size: 1.2rem; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0.3rem; top: 0.9rem; font-size: 1.6rem; font-weight: 400; color: var(--teal); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 1.3rem; color: var(--ink-soft); max-width: 42em; }
+</style>

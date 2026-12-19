@@ -1,0 +1,35 @@
+# Pages CMS 後台設定（https://app.pagescms.org 以 GitHub 帳號登入即可使用）
+media:
+  input: public/images/news
+  output: /images/news
+
+content:
+  - name: news
+    label: 最新消息／文章
+    type: collection
+    path: src/content/news
+    filename: '{year}-{month}-{day}-{fields.slug}.md'
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: 標題, type: string, required: true }
+      - { name: slug, label: 網址代稱（英文小寫與連字號，例如 ai-ocr-jde，只用於檔名）, type: string, required: true }
+      - { name: description, label: 摘要（顯示在列表與 Google 搜尋結果，建議 60–120 字）, type: text, required: true }
+      - { name: date, label: 發布日期, type: date, required: true }
+      - { name: updated, label: 更新日期（選填）, type: date }
+      - name: category
+        label: 分類
+        type: select
+        default: 最新消息
+        options:
+          values: [最新消息, AI 與自動化, 資安, ESG 永續, 系統整合, 課程與講座]
+      - { name: tags, label: 標籤（關鍵字）, type: string, list: true }
+      - { name: cover, label: 封面圖片, type: image }
+      - { name: youtube, label: YouTube 影片網址（選填，會自動嵌入）, type: string }
+      - { name: draft, label: 草稿（勾選後不會公開）, type: boolean, default: false }
+      - { name: body, label: 內文, type: rich-text }

@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { services, subsidyNote } from '../../data/services';
+import { u, abs } from '../../lib/url';
+import { breadcrumbSchema } from '../../lib/schema';
+---
+<Base title="服務項目" description="AI 轉型顧問與陪跑、AI Agent 與 n8n／RPA 流程自動化、ERP 系統整合、零信任資安、ESG 碳管理、企業內訓與政府補助計畫申請輔導。"
+  jsonLd={[breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '服務項目', url: abs('/services/') }])]}>
+  <PageHead title="服務項目" lede="從一個任務的自動化，到全公司的 AI 轉型；從身分驗證，到碳盤查。每項服務都可以單獨開始，也能串成一套完整的導入計畫。" crumbs={[{ name: '服務項目', href: '/services/' }]} />
+  <section class="section">
+    <div class="wrap">
+      <ol class="svc">
+        {services.map((s) => (
+          <li>
+            <div>
+              <h2><a href={u(`/services/${s.slug}/`)}>{s.name}</a></h2>
+              <p>{s.short}</p>
+              <div>{s.tools.map((t) => <span class="tag">{t}</span>)}</div>
+            </div>
+            <a class="btn btn-ghost" href={u(`/services/${s.slug}/`)}>服務內容</a>
+          </li>
+        ))}
+      </ol>
+      <aside class="subsidy">
+        <h2>{subsidyNote.title}</h2>
+        <p>{subsidyNote.text}</p>
+        <a class="btn btn-primary" href={u('/contact/?topic=政府補助計畫申請輔導')}>詢問可申請的補助</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .svc li { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .svc h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .svc h2 a { color: var(--ink); text-decoration: none; }
+  .svc h2 a:hover { color: var(--teal-deep); text-decoration: underline; }
+  .svc p { max-width: 40em; color: var(--ink-soft); margin-bottom: 0.8rem; }
+  .svc .btn { flex: none; color: var(--ink); }
+  @media (max-width: 700px) { .svc li { flex-direction: column; align-items: flex-start; gap: 1rem; } }
+  .subsidy { margin-top: 3rem; background: var(--mist); border-left: 6px solid var(--amber); padding: 2rem; border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  .subsidy h2 { font-size: 1.6rem; }
+</style>
