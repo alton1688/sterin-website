@@ -52,9 +52,9 @@ import { u } from '../lib/url';
 
 <style>
   .dock { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
-  .dock-toggle { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--teal); color: #fff; border: 0; border-radius: 99px; padding: 0.85rem 1.3rem; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 6px 20px rgba(20,33,61,0.28); }
-  .dock-toggle:hover { background: var(--teal-deep); }
-  .dock-toggle[aria-expanded='true'] { background: var(--ink); }
+  .dock-toggle { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #ffc61a, var(--gold-deep)); color: var(--navy); border: 0; border-radius: 99px; padding: 0.85rem 1.3rem; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 8px 24px rgba(246,180,0,0.4); }
+  .dock-toggle:hover { filter: brightness(1.05); }
+  .dock-toggle[aria-expanded='true'] { background: var(--navy); color: #fff; }
   .dock-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1rem; width: min(20rem, calc(100vw - 2rem)); box-shadow: 0 16px 40px rgba(20,33,61,0.2); }
   .dock-title { font-weight: 900; margin: 0.2rem 0.4rem 0.6rem; }
   .row { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.6rem 0.5rem; border-radius: var(--radius-s); color: var(--ink); text-decoration: none; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }

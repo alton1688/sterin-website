@@ -3,168 +3,221 @@ import Base from '../layouts/Base.astro';
 import SkillWire from '../components/SkillWire.astro';
 import Faq from '../components/Faq.astro';
 import NewsList from '../components/NewsList.astro';
+import Mockup from '../components/Mockup.astro';
 import { services, subsidyNote } from '../data/services';
 import { products } from '../data/products';
+import { CONTACT } from '../config';
 import { homeFaqs, faqSchema } from '../lib/schema';
 import { u } from '../lib/url';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+  .slice(0, 4);
 
-const credentials = [
-  'ISO 27001 主導稽核員',
-  'ISO 14064-1／14067 主導查證員',
-  'iPAS 資訊安全工程師',
-  'iPAS AI 應用規劃師',
-  'MCSE',
-  'Oracle JD Edwards 與 Magic xpi 整合實務',
+const svc = (slug: string) => services.find((s) => s.slug === slug)!;
+const big = [
+  { s: svc('ai-transformation'), label: 'AI TRANSFORMATION', head: '把經驗變成公司的資產', kind: 'skills' as const,
+    points: ['AI 訪談萃取老師傅經驗', '整理成各職務 JD Skills', '組成會做事的 AI Agent'] },
+  { s: svc('automation'), label: 'AI AUTOMATION', head: '單據、報表自己跑進系統', kind: 'ocr' as const,
+    points: ['AI-OCR 辨識發票與單據', 'n8n／RPA 自動輸入 ERP', '地端 AI，資料不出公司'] },
+  { s: svc('zero-trust-security'), label: 'ZERO TRUST', head: '每一次登入都先確認是本人', kind: 'mfa' as const,
+    points: ['Cisco Duo 多因素驗證', 'Datawiza 舊系統 SSO', 'ISO 27001／CMMC 合規'] },
+];
+const small = [svc('system-integration'), svc('esg-carbon'), svc('training')];
+
+const stats = [
+  { n: '6', unit: '張', label: '資安、碳管理與 AI 專業證照' },
+  { n: '3', unit: '大', label: '資工、法律、管理跨領域背景' },
+  { n: '5', unit: '項', label: '代理導入的國際解決方案' },
 ];
 ---
 <Base jsonLd={[faqSchema(homeFaqs)]}>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-in">
+      <p class="eyebrow">史特林有限公司　STERIN</p>
       <h1>把老師傅的經驗，<br />變成會做事的 AI</h1>
-      <p class="lede measure">史特林有限公司協助台灣中小企業導入 AI Agent 與流程自動化，從員工的實際工作出發，串接 ERP 與既有系統，同時顧好資安與 ESG 要求。</p>
+      <p class="lede">從員工的實際工作出發，導入 AI Agent 與流程自動化，串接 ERP 與既有系統，同時顧好資安與 ESG 要求。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href={u('/contact/')}>預約免費諮詢</a>
-        <a class="btn btn-ghost" href={u('/services/ai-transformation/')}>了解 SET 導入方法</a>
+        <a class="btn btn-ghost" href={u('/services/')}>看服務內容</a>
+        <a class="btn btn-primary" href={u('/contact/')}>聊聊你的需求</a>
       </div>
-      <div class="wire-box"><SkillWire /></div>
+      <ul class="trust">
+        <li>ISO 27001 主導稽核員</li>
+        <li>ISO 14064-1／14067 主導查證員</li>
+        <li>iPAS AI 應用規劃師</li>
+        <li>逢甲大學產學合作處講師</li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="svc-h">
+  <section class="section sec-news" aria-labelledby="news-h">
     <div class="wrap">
       <div class="head-row">
-        <h2 id="svc-h">我們能幫你處理的事</h2>
-        <a href={u('/services/')}>查看全部服務</a>
+        <div><p class="eyebrow"><b>01</b>最新消息 NEWS</p><h2 id="news-h">最新消息與文章</h2></div>
+        <a class="btn btn-ghost" href={u('/news/')}>查看全部</a>
       </div>
-      <ul class="svc-list">
-        {services.map((s) => (
-          <li>
-            <a href={u(`/services/${s.slug}/`)}>
-              <h3>{s.name}</h3>
-              <p class="pain">{s.problem}</p>
-              <p class="fix">{s.short}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <aside class="subsidy">
-        <h3>{subsidyNote.title}</h3>
-        <p>{subsidyNote.text}</p>
-        <a href={u('/contact/?topic=政府補助計畫申請輔導')}>詢問可申請的補助</a>
-      </aside>
+      <NewsList posts={posts} featured />
     </div>
   </section>
 
-  <section class="section proof" aria-labelledby="proof-h">
-    <div class="wrap proof-grid">
+  <section class="section sec-svc" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="eyebrow"><b>02</b>服務內容 SERVICES</p><h2 id="svc-h">從一個任務開始，做到全公司</h2></div>
+        <a class="btn btn-ghost" href={u('/services/')}>全部服務</a>
+      </div>
+      <div class="big-cards">
+        {big.map((b) => (
+          <article class="bcard">
+            <p class="b-label">{b.label}</p>
+            <h3>{b.head}</h3>
+            <p class="b-desc">{b.s.short}</p>
+            <Mockup kind={b.kind} />
+            <ul class="b-points">{b.points.map((p) => <li>{p}</li>)}</ul>
+            <a class="b-link" href={u(`/services/${b.s.slug}/`)}>了解{b.s.name}</a>
+          </article>
+        ))}
+      </div>
+      <p class="mock-note">畫面為功能示意。</p>
+      <div class="small-cards">
+        {small.map((s) => (
+          <a class="scard" href={u(`/services/${s.slug}/`)}>
+            <h3>{s.name}</h3>
+            <p>{s.short}</p>
+          </a>
+        ))}
+        <a class="scard gold" href={u('/contact/?topic=政府補助計畫申請輔導')}>
+          <h3>{subsidyNote.title}</h3>
+          <p>{subsidyNote.text}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sec-about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
       <div>
-        <h2 id="proof-h">懂系統、懂法規，也懂現場</h2>
-        <p>創辦人鄭迦聲（Alton）是逢甲大學資訊工程博士生、產學合作處兼任講師，擁有法律碩士與英國赫爾大學 MBA。多年 ERP 系統整合經驗，讓我們導入 AI 時不只做出展示，而是接得上公司正在用的系統。</p>
+        <p class="eyebrow"><b>03</b>關於我們 ABOUT</p>
+        <h2 id="about-h">懂系統、懂法規，也懂現場</h2>
+        <p>創辦人鄭迦聲（Alton）長年從事 Oracle JD Edwards 與 Magic xpi 系統整合，看過太多「系統買了、流程沒變」的導入，所以我們先把人在做的事講清楚，再讓 AI 接手。</p>
+        <p>現為逢甲大學資訊工程博士生與產學合作處兼任講師，擁有法律碩士與英國赫爾大學 MBA，導入過程同時顧好個資、資安與永續法規。</p>
         <a class="btn btn-ghost" href={u('/about/')}>認識創辦人</a>
       </div>
-      <ul class="cred">
-        {credentials.map((c) => <li>{c}</li>)}
+      <ul class="stats">
+        {stats.map((s) => <li><b>{s.n}<small>{s.unit}</small></b><span>{s.label}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="prod-h">
+  <section class="section sec-how" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="head-row">
-        <h2 id="prod-h">代理與整合的解決方案</h2>
-        <a href={u('/products/')}>查看產品說明</a>
+      <p class="eyebrow"><b>04</b>導入方法 SET</p>
+      <h2 id="how-h">SET 技能資產化企業轉型</h2>
+      <p class="lede measure">轉型的最小單位是任務，不是員工。每一步都有看得到的產出，老闆隨時知道做到哪裡。</p>
+      <div class="wire-box"><SkillWire /></div>
+      <div class="prod-strip">
+        <span>代理與整合產品</span>
+        {products.map((p) => <a href={u('/products/')}>{p.name}</a>)}
       </div>
-      <ul class="prod-list">
-        {products.map((p) => (
-          <li><strong>{p.name}</strong><span>{p.category}</span></li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <section class="section news-sec" aria-labelledby="news-h">
-    <div class="wrap">
-      <div class="head-row">
-        <h2 id="news-h">最新消息與文章</h2>
-        <a href={u('/news/')}>全部文章</a>
+  <section class="section sec-learn" aria-labelledby="learn-h">
+    <div class="wrap learn">
+      <p class="eyebrow"><b>05</b>免費學習 LEARN</p>
+      <h2 id="learn-h">先看免費教學，再決定要不要找我們</h2>
+      <p class="lede">YouTube 頻道持續更新 AI、RPA、Google Apps Script 與 Power Automate Desktop 教學；加 LINE 可收到新課程與講座通知。</p>
+      <div class="cta-row center">
+        <a class="btn btn-primary" href={CONTACT.youtubeUrl} target="_blank" rel="noopener">訂閱 YouTube 頻道</a>
+        <a class="btn btn-ghost" href={CONTACT.lineUrl} target="_blank" rel="noopener">加入 LINE 好友</a>
       </div>
-      <NewsList posts={posts} />
+      <ul class="perks"><li>完全免費</li><li>實務範例可直接套用</li><li>隨時可退訂</li></ul>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="faq-wrap">
+  <section class="section sec-faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow"><b>06</b>常見問題 FAQ</p>
         <h2 id="faq-h">常見問題</h2>
-        <Faq items={homeFaqs} />
+        <p class="muted">沒看到你的問題？直接用 LINE 問我們。</p>
       </div>
+      <Faq items={homeFaqs} />
     </div>
   </section>
 
   <section class="cta-band">
     <div class="wrap cta-inner">
-      <div>
-        <h2>先聊 30 分鐘，看看哪個流程最值得先改</h2>
-        <p>告訴我們你的產業與最花時間的工作，我們會提出具體的第一步。</p>
-      </div>
+      <h2>少做重複的事，<br />把時間留給真正重要的工作</h2>
+      <p>告訴我們你的產業與最花時間的工作，我們會提出具體的第一步。</p>
       <a class="btn btn-primary" href={u('/contact/')}>預約免費諮詢</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); background-color: var(--paper);
-    background-image: repeating-linear-gradient(90deg, transparent 0 79px, rgba(15,123,108,0.07) 79px 80px); }
-  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.8rem); line-height: 1.18; letter-spacing: 0.02em; margin-bottom: 0.5em; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 1.8rem 0 3.5rem; }
-  .hero .btn-ghost { color: var(--ink); }
-  .hero .btn-ghost:hover { background: var(--mist); }
-  .wire-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 2.4rem 1.5rem 1.6rem; }
+  .hero { position: relative; overflow: hidden; padding: clamp(4.5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6.5rem); text-align: center;
+    background: radial-gradient(60rem 28rem at 50% -10%, #fff3cc 0%, rgba(255,243,204,0) 70%), var(--bg); }
+  .hero-in { display: flex; flex-direction: column; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 6.6vw, 5rem); line-height: 1.22; margin-bottom: 0.45em; }
+  .hero .lede { max-width: 34em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 2rem 0 0; }
+  .cta-row.center { justify-content: center; }
+  .trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 0; margin: 3rem 0 0; }
+  .trust li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 1rem; font-size: 0.98rem; color: var(--ink-soft); }
+  .trust li::before { content: '✓'; color: var(--gold-deep); font-weight: 700; margin-right: 0.4rem; }
 
-  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
   .head-row h2 { margin: 0; }
-  .head-row > a { font-weight: 700; }
+  .sec-news { background: #fff; border-block: 1px solid var(--line); }
+  .sec-news :global(.feat), .sec-news :global(.news a) { background: var(--bg); }
 
-  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .svc-list li { border-bottom: 1px solid var(--line); }
-  .svc-list a { display: grid; grid-template-columns: 15rem 1fr 1fr; gap: 1.5rem 2rem; padding: 1.6rem 0.5rem; text-decoration: none; color: var(--ink); }
-  .svc-list a:hover { background: #fff; }
-  .svc-list a:hover h3 { color: var(--teal-deep); }
-  .svc-list h3 { margin: 0; font-size: 1.35rem; }
-  .svc-list p { margin: 0; }
-  .pain { color: var(--ink-soft); }
-  .pain::before { content: '常見困擾'; display: block; font-size: 0.9rem; font-weight: 700; color: #a06d00; margin-bottom: 0.2rem; }
-  .fix::before { content: '我們的做法'; display: block; font-size: 0.9rem; font-weight: 700; color: var(--teal); margin-bottom: 0.2rem; }
-  @media (max-width: 860px) { .svc-list a { grid-template-columns: 1fr; gap: 0.7rem; } }
+  .big-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .bcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.8rem 1.5rem 1.5rem; display: flex; flex-direction: column; }
+  .b-label { font-size: 0.85rem; letter-spacing: 0.18em; color: var(--gold-deep); font-weight: 700; margin-bottom: 0.4rem; }
+  .bcard h3 { font-size: 1.45rem; }
+  .b-desc { color: var(--ink-soft); font-size: 1.02rem; min-height: 5.4em; }
+  .b-points { list-style: none; padding: 0; margin: 1.3rem 0 1rem; }
+  .b-points li { padding: 0.3rem 0 0.3rem 1.7rem; position: relative; }
+  .b-points li::before { content: ''; position: absolute; left: 0.1rem; top: 0.95rem; width: 0.8rem; height: 0.42rem; border-left: 3px solid var(--gold-deep); border-bottom: 3px solid var(--gold-deep); transform: rotate(-45deg); }
+  .b-link { margin-top: auto; font-weight: 700; }
+  .mock-note { font-size: 0.9rem; color: var(--ink-soft); margin: 0.8rem 0 0; text-align: right; }
+  .small-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+  .scard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.4rem; text-decoration: none; color: var(--ink); }
+  .scard:hover { border-color: var(--gold); box-shadow: var(--shadow); color: var(--ink); }
+  .scard h3 { font-size: 1.2rem; }
+  .scard p { font-size: 1rem; color: var(--ink-soft); margin: 0; }
+  .scard.gold { background: var(--gold-soft); border-color: #f6dc8c; }
+  @media (max-width: 1080px) { .big-cards { grid-template-columns: 1fr 1fr; } .small-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .big-cards, .small-cards { grid-template-columns: 1fr; } .b-desc { min-height: 0; } }
 
-  .subsidy { margin-top: 2.5rem; background: var(--mist); border-left: 6px solid var(--amber); padding: 1.5rem 1.8rem; border-radius: 0 var(--radius-s) var(--radius-s) 0; }
-  .subsidy h3 { margin-bottom: 0.3rem; }
-  .subsidy a { font-weight: 700; }
+  .sec-about { background: var(--navy); color: #dfe4ee; }
+  .sec-about h2 { color: #fff; }
+  .sec-about .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+  .stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .stats li { border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-l); padding: 1.3rem 1.6rem; display: flex; align-items: center; gap: 1.5rem; }
+  .stats b { font-family: var(--serif); font-size: 3.2rem; line-height: 1; color: var(--gold); min-width: 4.5rem; }
+  .stats small { font-size: 1.1rem; margin-left: 0.2rem; color: #fff; }
+  .stats span { color: #fff; font-weight: 500; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 
-  .proof { background: var(--ink); color: #e6ecf1; }
-  .proof h2 { color: #fff; }
-  .proof-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
-  .proof .btn-ghost { color: #fff; }
-  .cred { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-  .cred li { border: 1px solid rgba(255,255,255,0.22); border-radius: var(--radius-s); padding: 0.8rem 1.1rem; font-weight: 700; color: #fff; }
-  .cred li::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; background: var(--amber); border-radius: 50%; margin-right: 0.8rem; vertical-align: middle; }
-  @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+  .wire-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 2.4rem 1.5rem 1.6rem; margin-top: 2rem; box-shadow: var(--shadow); }
+  .prod-strip { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .prod-strip span { font-weight: 700; color: var(--ink-soft); }
+  .prod-strip a { font-weight: 700; font-family: var(--serif); text-decoration: none; }
 
-  .prod-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .prod-list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 0.9rem 1.3rem; display: flex; flex-direction: column; line-height: 1.4; }
-  .prod-list strong { font-size: 1.2rem; }
-  .prod-list span { color: var(--ink-soft); font-size: 0.98rem; }
+  .sec-learn { background: #fff; border-block: 1px solid var(--line); text-align: center; }
+  .learn { max-width: 48rem; display: flex; flex-direction: column; align-items: center; }
+  .perks { list-style: none; display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center; padding: 0; margin: 1.6rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+  .perks li::before { content: '✓'; color: var(--ok); font-weight: 700; margin-right: 0.35rem; }
 
-  .news-sec { background: #fff; border-block: 1px solid var(--line); }
-  .faq-wrap { max-width: 52rem; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.8fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
 
-  .cta-band { background: var(--teal-deep); color: #fff; padding: 3.5rem 0; }
-  .cta-band h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.1rem); }
-  .cta-band p { margin: 0; color: #d9efe9; }
-  .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .cta-band { background: radial-gradient(40rem 20rem at 80% 0%, rgba(246,180,0,0.25), transparent 70%), var(--navy); color: #dfe4ee; padding: clamp(4rem, 8vw, 6rem) 0; text-align: center; }
+  .cta-inner { display: flex; flex-direction: column; align-items: center; }
+  .cta-band h2 { color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  .cta-band p { margin-bottom: 1.8rem; }
 </style>

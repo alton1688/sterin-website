@@ -18,7 +18,7 @@ const { title, lede, crumbs = [] } = Astro.props;
 </section>
 
 <style>
-  .page-head { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem; border-bottom: 1px solid var(--line); background-color: var(--paper); background-image: repeating-linear-gradient(90deg, transparent 0 79px, rgba(15,123,108,0.07) 79px 80px); }
+  .page-head { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem; border-bottom: 1px solid var(--line); background: radial-gradient(50rem 20rem at 20% -20%, #fff3cc 0%, rgba(255,243,204,0) 70%), var(--bg); }
   .page-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
   .crumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.98rem; margin-bottom: 1rem; color: var(--ink-soft); }
   .crumbs a { color: var(--ink-soft); }

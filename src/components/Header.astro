@@ -1,27 +1,51 @@
 ---
 import { u } from '../lib/url';
-const nav = [
-  { href: '/services/', label: '服務項目' },
-  { href: '/products/', label: '解決方案產品' },
-  { href: '/news/', label: '最新消息' },
-  { href: '/about/', label: '關於我們' },
+import { services } from '../data/services';
+const byslug = (s: string) => services.find((x) => x.slug === s)!;
+const groups = [
+  { title: 'AI 與自動化', items: [byslug('ai-transformation'), byslug('automation')] },
+  { title: '系統與資安', items: [byslug('system-integration'), byslug('zero-trust-security')] },
+  { title: '永續與培訓', items: [byslug('esg-carbon'), byslug('training')] },
 ];
 const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(u(href));
+const isActive = (href: string) => (href === '/' ? path === u('/') || path === u('/').replace(/\/$/, '') : path.startsWith(u(href)));
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href={u('/')} aria-label="史特林有限公司 首頁">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#14213D"/><path d="M14 22h22a8 8 0 0 1 0 16H28a8 8 0 0 0 0 16h22" fill="none" stroke="#E3A008" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="22" r="5" fill="#0F7B6C"/><circle cx="50" cy="54" r="0" /></svg>
-      <span class="logo-text"><strong>STERIN</strong><span>史特林有限公司</span></span>
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1E2A44"/><path d="M14 22h22a8 8 0 0 1 0 16H28a8 8 0 0 0 0 16h22" fill="none" stroke="#F6B400" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="22" r="5" fill="#fff"/></svg>
+      <span class="logo-text"><strong>史特林有限公司</strong><span>STERIN</span></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">選單</button>
-    <nav id="site-nav" class="nav" aria-label="主選單">
-      <ul>
-        {nav.map((n) => (
-          <li><a href={u(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
-        ))}
-        <li><a class="btn btn-primary nav-cta" href={u('/contact/')}>預約諮詢</a></li>
+    <nav id="site-nav" class="nav" aria-label="主要導覽">
+      <ul class="top">
+        <li><a href={u('/')} aria-current={isActive('/') ? 'page' : undefined}>首頁</a></li>
+        <li class="has-mega">
+          <a href={u('/services/')} aria-current={isActive('/services/') ? 'page' : undefined}>服務內容<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <div class="mega">
+            <div class="mega-cols">
+              {groups.map((g) => (
+                <div>
+                  <p class="g-title">{g.title}</p>
+                  {g.items.map((s) => (
+                    <a class="m-item" href={u(`/services/${s.slug}/`)}>
+                      <span class="m-name">{s.name}</span>
+                      <span class="m-desc">{s.tools.slice(0, 3).join('、')}</span>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div class="mega-foot">
+              <div><strong>還不確定從哪一項開始？</strong><span>告訴我們最花時間的工作，我們幫你排出優先順序。</span></div>
+              <a class="btn btn-primary" href={u('/contact/')}>免費諮詢</a>
+            </div>
+          </div>
+        </li>
+        <li><a href={u('/products/')} aria-current={isActive('/products/') ? 'page' : undefined}>解決方案產品</a></li>
+        <li><a href={u('/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>最新消息</a></li>
+        <li><a href={u('/about/')} aria-current={isActive('/about/') ? 'page' : undefined}>關於史特林</a></li>
+        <li class="cta-li"><a class="btn btn-primary nav-cta" href={u('/contact/')}>聯絡我們</a></li>
       </ul>
     </nav>
   </div>
@@ -38,23 +62,43 @@ const isActive = (href: string) => path.startsWith(u(href));
 </script>
 
 <style>
-  .site-header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
-  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 1rem; }
+  .site-header { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.75rem; gap: 1rem; }
   .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .logo-text strong { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.12em; }
-  .logo-text span { font-size: 0.85rem; color: var(--ink-soft); }
-  .nav ul { list-style: none; display: flex; align-items: center; gap: 1.6rem; margin: 0; padding: 0; }
-  .nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
-  .nav a[aria-current='page'] { color: var(--teal-deep); box-shadow: inset 0 -3px 0 var(--teal); }
-  .nav .nav-cta { color: var(--ink); padding: 0.55rem 1.1rem; font-size: 1rem; }
-  .menu-btn { display: none; font: inherit; font-weight: 700; background: none; border: 2px solid var(--ink); border-radius: var(--radius-s); padding: 0.3rem 0.9rem; color: var(--ink); }
-  @media (max-width: 860px) {
+  .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .logo-text strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 900; letter-spacing: 0.06em; }
+  .logo-text span { font-size: 0.8rem; letter-spacing: 0.3em; color: var(--ink-soft); }
+  .top { list-style: none; display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
+  .top > li > a:not(.btn) { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.6rem 0.85rem; position: relative; }
+  .top > li > a[aria-current='page']::after { content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.2rem; height: 3px; border-radius: 3px; background: var(--gold); }
+  .top > li > a:not(.btn):hover { color: var(--gold-deep); }
+  .nav-cta { margin-left: 0.6rem; padding: 0.6rem 1.3rem; font-size: 1rem; }
+
+  .has-mega { position: relative; }
+  .mega { position: absolute; left: 50%; top: 100%; transform: translateX(-42%); width: 46rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: 0 24px 60px rgba(30,42,68,0.16); padding: 1.6rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
+  .has-mega:hover .mega, .has-mega:focus-within .mega { opacity: 1; visibility: visible; }
+  .mega-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .g-title { font-weight: 700; font-size: 0.95rem; color: var(--gold-deep); margin: 0 0 0.4rem 0.6rem; letter-spacing: 0.08em; }
+  .m-item { display: flex; flex-direction: column; padding: 0.6rem; border-radius: var(--radius-s); text-decoration: none; color: var(--ink); line-height: 1.45; }
+  .m-item:hover { background: var(--gold-soft); color: var(--ink); }
+  .m-name { font-weight: 700; }
+  .m-desc { font-size: 0.9rem; color: var(--ink-soft); }
+  .mega-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--bg); border-radius: var(--radius-s); }
+  .mega-foot div { display: flex; flex-direction: column; line-height: 1.5; }
+  .mega-foot span { font-size: 0.95rem; color: var(--ink-soft); }
+  .mega-foot .btn { padding: 0.55rem 1.2rem; font-size: 1rem; flex: none; }
+
+  .menu-btn { display: none; font: inherit; font-weight: 700; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 0.3rem 1rem; color: var(--ink); }
+  @media (max-width: 960px) {
     .menu-btn { display: block; }
-    .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100vh - 4.75rem); overflow-y: auto; }
     .nav.open { display: block; }
-    .nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 1.25rem 1.25rem; }
-    .nav li a { display: block; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-    .nav .nav-cta { margin-top: 1rem; justify-content: center; border-bottom: 0; }
+    .top { flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 1.25rem 1.25rem; }
+    .top > li > a:not(.btn) { display: flex; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+    .top > li > a[aria-current='page']::after { display: none; }
+    .mega { position: static; transform: none; width: auto; opacity: 1; visibility: visible; box-shadow: none; border: 0; padding: 0.4rem 0 0.8rem; }
+    .mega-cols { grid-template-columns: 1fr; gap: 0.4rem; }
+    .mega-foot { display: none; }
+    .nav-cta { margin: 1rem 0 0; width: 100%; }
   }
 </style>

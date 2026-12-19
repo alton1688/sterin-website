@@ -106,14 +106,14 @@ const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導'
   label { display: grid; gap: 0.35rem; align-content: start; font-weight: 700; font-size: 1.05rem; }
   em { font-style: normal; font-weight: 400; font-size: 0.88rem; color: #a06d00; margin-left: 0.3rem; }
   input, select, textarea { font: inherit; font-weight: 400; font-size: 1.05rem; padding: 0.7rem 0.85rem; border: 1.5px solid #9fb0ad; border-radius: var(--radius-s); background: var(--paper); color: var(--ink); width: 100%; }
-  input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: 3px solid rgba(15,123,108,0.25); outline-offset: 0; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold-deep); outline: 3px solid rgba(246,180,0,0.3); outline-offset: 0; }
   .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; font-size: 1rem; }
   .consent input { width: 1.2rem; height: 1.2rem; margin-top: 0.35rem; flex: none; }
   .hp { position: absolute; left: -9999px; }
   .cform .btn { justify-self: start; }
   .cform .btn:disabled { opacity: 0.6; }
   .status { margin: 0; font-weight: 700; }
-  .status.ok { color: var(--teal-deep); }
+  .status.ok { color: var(--ok); }
   .status.err { color: #b3261e; }
   @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
 </style>

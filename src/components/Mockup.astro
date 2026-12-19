@@ -1,0 +1,105 @@
+---
+// 服務卡片上的產品畫面示意（純 HTML/CSS，無圖片）
+interface Props { kind: 'skills' | 'ocr' | 'mfa'; }
+const { kind } = Astro.props;
+---
+<div class={`mock mock-${kind}`} aria-hidden="true">
+  {kind === 'skills' && (
+    <>
+      <div class="m-bar"><span></span><span></span><span></span><em>企業技能資產庫</em></div>
+      <div class="m-body">
+        <div class="kpis">
+          <div><small>已萃取任務</small><b>42</b></div>
+          <div><small>JD Skills</small><b>9</b></div>
+          <div><small>上線 Agent</small><b>3</b></div>
+        </div>
+        <ul class="rows">
+          <li><span class="ok">✓</span>報價判斷邏輯<i>業務部</i></li>
+          <li><span class="ok">✓</span>交期回覆話術<i>業務助理</i></li>
+          <li><span class="ok">✓</span>來料品檢標準<i>品保部</i></li>
+          <li><span class="run">●</span>設備異常排除<i>訪談中</i></li>
+        </ul>
+      </div>
+    </>
+  )}
+  {kind === 'ocr' && (
+    <>
+      <div class="m-bar"><span></span><span></span><span></span><em>單據 AI-OCR → ERP</em></div>
+      <div class="m-body flow">
+        <div class="arrow">AI 辨識、欄位比對後自動建立</div>
+        <div class="doc">
+          <p class="doc-h">進項發票</p>
+          <p>賣方：○○金屬有限公司</p>
+          <p>品名：不鏽鋼板 304</p>
+          <p>金額：NT$ 86,400</p>
+        </div>
+                <div class="erp">
+          <p class="doc-h">JDE 應付憑單</p>
+          <p><span class="ok">✓</span>供應商代碼</p>
+          <p><span class="ok">✓</span>料號與數量</p>
+          <p><span class="ok">✓</span>金額與稅額</p>
+          <p class="done">已建立草稿，待主管覆核</p>
+        </div>
+      </div>
+    </>
+  )}
+  {kind === 'mfa' && (
+    <>
+      <div class="m-bar"><span></span><span></span><span></span><em>Cisco Duo 多因素驗證</em></div>
+      <div class="m-body push">
+        <div class="phone">
+          <p class="p-h">登入請求</p>
+          <p class="p-app">公司 VPN</p>
+          <dl>
+            <div><dt>帳號</dt><dd>sales01</dd></div>
+            <div><dt>地點</dt><dd>台中市</dd></div>
+            <div><dt>裝置</dt><dd>公司筆電</dd></div>
+          </dl>
+          <div class="btns"><span class="deny">拒絕</span><span class="approve">允許</span></div>
+        </div>
+        <ul class="log">
+          <li><span class="ok">✓</span>09:02 已驗證</li>
+          <li><span class="bad">✕</span>02:17 異常地點已阻擋</li>
+        </ul>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .mock { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; font-size: 0.92rem; line-height: 1.5; }
+  .m-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.9rem; background: var(--mist); border-bottom: 1px solid var(--line); }
+  .m-bar span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #d4d8e0; }
+  .m-bar em { font-style: normal; margin-left: 0.5rem; font-weight: 700; color: var(--ink-soft); font-size: 0.88rem; }
+  .m-body { padding: 1rem; }
+  p { margin: 0; }
+  .ok { color: var(--ok); font-weight: 700; margin-right: 0.35rem; }
+  .bad { color: #d64545; font-weight: 700; margin-right: 0.35rem; }
+  .run { color: var(--gold-deep); margin-right: 0.35rem; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
+  .kpis div { background: var(--bg); border-radius: 10px; padding: 0.5rem 0.6rem; }
+  .kpis small { display: block; color: var(--ink-soft); font-size: 0.8rem; }
+  .kpis b { font-family: var(--serif); font-size: 1.5rem; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: flex; align-items: center; padding: 0.45rem 0; border-top: 1px dashed var(--line); }
+  .rows i { margin-left: auto; font-style: normal; font-size: 0.8rem; color: var(--ink-soft); background: var(--mist); padding: 0 0.5rem; border-radius: 99px; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: stretch; }
+  .doc, .erp { background: var(--bg); border-radius: 10px; padding: 0.7rem; font-size: 0.85rem; }
+  .erp { background: #f0faf5; }
+  .doc-h { font-weight: 700; margin-bottom: 0.3rem !important; }
+  .arrow { grid-column: 1 / -1; font-size: 0.82rem; text-align: center; color: #8a5d00; background: var(--gold-soft); border-radius: 99px; font-weight: 700; padding: 0.2rem 0.6rem; }
+  .arrow-unused { content: ''; position: absolute; left: 50%; bottom: 0; width: 1.6rem; height: 0.5rem; transform: translateX(-50%); background: linear-gradient(90deg, var(--gold) 70%, transparent 70%); clip-path: polygon(0 35%, 70% 35%, 70% 0, 100% 50%, 70% 100%, 70% 65%, 0 65%); }
+  .done { margin-top: 0.4rem !important; color: var(--ok); font-weight: 700; font-size: 0.8rem; }
+  .push { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.8rem; align-items: center; }
+  .phone { border: 2px solid var(--ink); border-radius: 18px; padding: 0.8rem; }
+  .p-h { font-weight: 700; }
+  .p-app { color: var(--ink-soft); font-size: 0.85rem; margin-bottom: 0.4rem !important; }
+  dl { margin: 0 0 0.6rem; font-size: 0.82rem; }
+  dl div { display: flex; justify-content: space-between; gap: 0.4rem; border-top: 1px solid var(--line); padding: 0.2rem 0; }
+  dt { color: var(--ink-soft); } dd { margin: 0; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; text-align: center; font-weight: 700; font-size: 0.85rem; }
+  .deny { background: #fdecec; color: #c03b3b; border-radius: 8px; padding: 0.3rem; }
+  .approve { background: #e5f6ee; color: var(--ok); border-radius: 8px; padding: 0.3rem; }
+  .log { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; }
+  .log li { padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
+</style>
