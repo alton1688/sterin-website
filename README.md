@@ -1,5 +1,9 @@
 # 史特林有限公司 STERIN 官網
 
+**官方網站：<https://www.sterin.tw>**
+
+史特林有限公司（STERIN）提供 AI 與系統整合顧問服務：AI 轉型、流程自動化、Oracle JD Edwards 與 Magic xpi 系統整合、Cisco Duo／Datawiza 零信任資安、ESG 碳管理與企業內訓。這個儲存庫存放官網原始碼，以下是維護說明。
+
 Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpot 名單自動化。
 
 | 功能 | 做法 |
@@ -21,9 +25,9 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
 3. 儲存庫 → **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**。
 4. 到 **Actions** 分頁等「Deploy to GitHub Pages」跑完（綠勾），網站就上線在 `https://你的帳號.github.io/sterin-website/`。
 
-### 綁定自訂網域（強烈建議，例如 `www.sterin.com.tw`）
+### 綁定自訂網域（強烈建議，例如 `www.sterin.tw`）
 1. 到網域商的 DNS 新增 `CNAME`：`www` → `你的帳號.github.io`。
-2. GitHub → Settings → Pages → **Custom domain** 填入 `www.sterin.com.tw`，勾選 **Enforce HTTPS**。
+2. GitHub → Settings → Pages → **Custom domain** 填入 `www.sterin.tw`，勾選 **Enforce HTTPS**。
 3. 到 Actions 手動重跑一次部署（Run workflow），網址就會自動改成自訂網域。
 4. 自訂網域對 SEO 與品牌信任都比較好，文章內插入的圖片路徑也最單純。
 
@@ -71,13 +75,13 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
    - **Header Auth**（LINE）：Name `Authorization`，Value `Bearer 你的 LINE Channel Access Token`，套用到「LINE 通知 Alton」。
    - **SMTP**：套用到「自動回信給客戶」（Gmail 需使用應用程式密碼）。
 3. 把 `YOUR_LINE_USER_ID` 換成你的 LINE User ID（LINE Developers 後台的 Messaging API channel → Basic settings 可看到 Your user ID）。
-4. 「官網表單 Webhook」節點的 Allowed Origins 建議從 `*` 改成你的網址，例如 `https://www.sterin.com.tw`。
+4. 「官網表單 Webhook」節點的 Allowed Origins 建議從 `*` 改成你的網址，例如 `https://www.sterin.tw`。
 5. 啟用（Active）後，複製 **Production URL** 貼到 `src/config.ts` 的 `n8nLeadWebhook`。
 6. 推送到 GitHub，表單就會開始寫入 HubSpot。
 
 > LINE Notify 已於 2025 年停止服務，所以這裡用 LINE Messaging API 推播。建議同時申請一個 **LINE 官方帳號**，把 `config.ts` 的 `lineUrl` 改成官方帳號連結（`https://lin.ee/...`），客戶對話、自動回覆與群發都會比個人帳號好管理。
 
-`n8n/sterin-new-post-notify.json`：每小時檢查官網 RSS，有新文章就傳 LINE 給你，附上可轉貼到 Facebook／LINE 群組的文案。把 `https://YOUR-SITE/rss.xml` 改成你的網址即可。
+`n8n/sterin-new-post-notify.json`：每小時檢查官網 RSS，有新文章就傳 LINE 給你，附上可轉貼到 Facebook／LINE 群組的文案。把 `https://YOUR-SITE/rss.xml` 改成 `https://www.sterin.tw/rss.xml`即可。
 
 ### 沒有設定 n8n 時
 表單會自動改為開啟訪客的 Email 草稿，網站仍可正常使用。
