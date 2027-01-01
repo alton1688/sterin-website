@@ -1,4 +1,5 @@
 ---
+import SsoDiagram from '../../components/SsoDiagram.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE } from '../../config';
@@ -42,6 +43,8 @@ const article = {
   keywords: d.tags.join(', '),
   articleSection: d.category,
 };
+// 文章開頭的架構圖：key 為文章網址代稱
+const diagram = ({ 'datawiza-jde-entra-id-sso-mfa': 'entra', 'datawiza-jde-active-directory-cisco-duo-mfa': 'duo' } as const)[post.id as 'datawiza-jde-entra-id-sso-mfa'];
 ---
 <Base title={d.title} description={excerpt(d.description)} type="article" image={d.cover}
   jsonLd={[article, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '最新消息', url: abs('/news/') }, { name: d.title, url }])]}>
@@ -62,6 +65,7 @@ const article = {
       {ytId && (
         <div class="yt"><iframe src={`https://www.youtube-nocookie.com/embed/${ytId}`} title={d.title} loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
       )}
+      {diagram && <section class="dg"><h2>一張圖看懂</h2><SsoDiagram kind={diagram} /></section>}
       <div class="prose"><Fragment set:html={html} /></div>
       {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span class="tag">#{t}</span>)}</p>}
       <aside class="next">
@@ -85,6 +89,8 @@ const article = {
   .summary ul { margin: 0 0 0.7rem; padding-left: 1.3rem; }
   .summary > :last-child { margin-bottom: 0; }
   /* 內文若使用「標題 1」，不可比文章標題大 */
+  .dg { margin: 0 0 2.2rem; }
+  .dg h2 { font-size: 1.7rem; }
   .prose :global(h1) { font-size: 1.9rem; font-weight: 700; margin-top: 1.8em; }
   /* 技術文章的程式碼與表格：太寬時在區塊內左右捲動 */
   .prose :global(pre) { overflow-x: auto; padding: 1.1rem 1.3rem; border-radius: var(--radius-s); font-size: 0.95rem; line-height: 1.6; margin: 1.2rem 0; }

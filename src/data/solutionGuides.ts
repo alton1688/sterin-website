@@ -132,6 +132,7 @@ export const guides: Record<string, SolutionGuide> = {
     faqs: [
       { q: 'JDE 本身支援 SSO 或 MFA 嗎？', a: 'JDE EnterpriseOne 本身不支援 SAML、OIDC 這類現代登入協定。做法是在 JDE 前面加上 Datawiza Access Proxy，由它和 Microsoft Entra ID 或 Cisco Duo 完成登入，再把身分傳給 JDE。' },
       { q: 'JDE 加上 MFA 需要修改程式嗎？', a: '不需要修改 JDE 程式碼，但要在 Server Manager 調整單一登入設定，並重新啟動 HTML Server。' },
+      { q: '公司帳號在地端 AD，沒有 Microsoft Entra ID，可以用嗎？', a: '可以評估 Cisco Duo。Duo 透過安裝在公司內部的驗證代理核對 AD 帳號密碼，再要求手機確認，員工仍使用原本的 AD 帳號。' },
       { q: '哪些 JDE 版本可以使用？', a: 'Datawiza 原廠文件列出支援 JDE 9.0 以上版本。實際仍要依 Tools Release 與環境測試。' },
       { q: '加上 MFA 後，JDE 的角色和權限會改變嗎？', a: '不會。MFA 只負責確認登入的人是誰，登入後的角色與資料權限維持 JDE 原本的設定。' },
       { q: '導入要多久、費用怎麼算？', a: '主要看使用人數、環境數量、是否已有身分平台，以及要不要備援。我們整理了一篇說明：JDE 加上 MFA 要多久、費用受哪些因素影響。' },

@@ -7,6 +7,7 @@ import SolutionCards from '../../../components/SolutionCards.astro';
 import { solutions, type Solution } from '../../../data/solutions';
 import { u, abs } from '../../../lib/url';
 import { guides } from '../../../data/solutionGuides';
+import SsoDiagram from '../../../components/SsoDiagram.astro';
 import Faq from '../../../components/Faq.astro';
 import { faqSchema, breadcrumbSchema } from '../../../lib/schema';
 
@@ -45,6 +46,21 @@ const schema = {
       <ul class="feats">{s.features.map((f) => <li><h2>{f.t}</h2><p>{f.d}</p></li>)}</ul>
     </div>
   </section>
+
+  {s.slug === 'sso-mfa' && (
+    <section class="section arch">
+      <div class="wrap">
+        <h2>一張圖看懂：登入 JDE 前，多一道確認</h2>
+        <p class="al">兩種做法的差別，只在於公司帳號放在哪裡。JDE 本身都不用改程式。</p>
+        <h3>已經使用 Microsoft 365：搭配 Microsoft Entra ID</h3>
+        <SsoDiagram kind="entra" aside />
+        <p class="more"><a href={u('/news/datawiza-jde-entra-id-sso-mfa/')}>看 Entra ID 設定步驟</a></p>
+        <h3>帳號在公司 AD：搭配 Cisco Duo</h3>
+        <SsoDiagram kind="duo" aside />
+        <p class="more"><a href={u('/news/datawiza-jde-active-directory-cisco-duo-mfa/')}>看 AD 與 Cisco Duo 設定步驟</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="section-tight facts">
     <div class="wrap">
@@ -147,6 +163,10 @@ const schema = {
   .poc p { margin: 0; color: var(--ink-soft); }
   .lim { margin-top: 3rem; }
   .more { margin: 1.5rem 0 0; }
+  .arch { border-top: 1px solid var(--line); }
+  .arch h2 { font-size: 1.8rem; }
+  .al { margin: 0; color: var(--ink-soft); }
+  .arch h3 { margin: 2.6rem 0 1rem; font-size: 1.35rem; }
   .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
   .head-row h2 { margin: 0; font-size: 1.8rem; }
   @media (max-width: 960px) { .phone, .guide { grid-template-columns: 1fr; gap: 2.5rem; } .poc { grid-template-columns: 1fr 1fr; } dl { grid-template-columns: 1fr 1fr; } }

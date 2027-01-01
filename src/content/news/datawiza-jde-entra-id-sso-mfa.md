@@ -43,7 +43,7 @@ Oracle JD Edwards EnterpriseOne（JDE）是許多製造業的核心 ERP，但它
 
 在 **Configure IdP** 畫面填入租用戶資料。DCMC 提供一鍵整合，會透過 Microsoft Graph API 在你的租用戶建立應用程式註冊，不必手動複製 Client ID 與密鑰。
 
-公司用的是 Okta 或 Cisco Duo 也可以，Datawiza 另有對應的身分平台設定文件。
+公司用的是 Okta 或 Cisco Duo 也可以，Datawiza 另有對應的身分平台設定文件。帳號還在地端 AD 的公司，請看[JDE 用公司 AD 帳號登入，再加上 Cisco Duo](/news/datawiza-jde-active-directory-cisco-duo-mfa/)。
 
 ## 步驟三：部署 Datawiza Access Proxy
 
