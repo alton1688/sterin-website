@@ -4,7 +4,7 @@ import { SITE, CONTACT } from '../config';
 import { services, subsidyNote } from '../data/services';
 import { solutions } from '../data/solutions';
 import { products, productUrl } from '../data/products';
-import { abs } from '../lib/url';
+import { abs, excerpt } from '../lib/url';
 
 // llms.txt：給 AI 助理閱讀的網站摘要（https://llmstxt.org）
 export async function GET(context: APIContext) {
@@ -33,7 +33,7 @@ ${solutions.map((x) => `- [${x.name}](${abs(`/products/jde/${x.slug}/`, s)})：$
 ${products.map((p) => `- [${p.name}](${abs(productUrl(p), s)})（${p.vendor}，${p.category}）：${p.what}`).join('\n')}
 
 ## 最新文章
-${posts.slice(0, 20).map((p) => `- [${p.data.title}](${abs(`/news/${p.id}/`, s)})：${p.data.description}`).join('\n')}
+${posts.slice(0, 20).map((p) => `- [${p.data.title}](${abs(`/news/${p.id}/`, s)})：${excerpt(p.data.description)}`).join('\n')}
 
 ## 其他
 - [關於我們](${abs('/about/', s)})

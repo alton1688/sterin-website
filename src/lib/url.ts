@@ -15,3 +15,14 @@ export function abs(path = '/', site?: URL): string {
 export function formatDate(d: Date): string {
   return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
 }
+
+// 文章摘要：合併換行與條列、去掉 Markdown 符號，最多顯示 max 個字（含刪節號）
+export function excerpt(text: string, max = 100): string {
+  const t = text
+    .replace(/^\s*(?:[-*+]|#{1,6}|>)\s+/gm, '')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const chars = [...t];
+  return chars.length <= max ? t : chars.slice(0, max - 1).join('').trimEnd() + '…';
+}

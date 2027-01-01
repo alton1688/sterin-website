@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE } from '../../config';
-import { u, abs, formatDate } from '../../lib/url';
+import { u, abs, excerpt, formatDate } from '../../lib/url';
 import { breadcrumbSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -20,7 +20,7 @@ const article = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: d.title,
-  description: d.description,
+  description: excerpt(d.description),
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   inLanguage: SITE.locale,
@@ -32,7 +32,7 @@ const article = {
   articleSection: d.category,
 };
 ---
-<Base title={d.title} description={d.description} type="article" image={d.cover}
+<Base title={d.title} description={excerpt(d.description)} type="article" image={d.cover}
   jsonLd={[article, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '最新消息', url: abs('/news/') }, { name: d.title, url }])]}>
   <article class="section">
     <div class="wrap post">
