@@ -5,7 +5,7 @@ interface Props { posts: CollectionEntry<'news'>[]; featured?: boolean; }
 const { posts, featured = false } = Astro.props;
 const dot = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 const tone: Record<string, string> = {
-  '最新消息': 'navy', 'AI 與自動化': 'gold', '資安': 'slate', 'ESG 永續': 'green', '系統整合': 'slate', '課程與講座': 'gold',
+  '最新消息': 'navy', 'AI 與自動化': 'teal', '資安': 'blue', 'ESG 永續': 'green', '系統整合': 'blue', '課程與講座': 'teal',
 };
 const [first, ...rest] = featured ? posts : [undefined, ...posts];
 ---
@@ -49,17 +49,17 @@ const [first, ...rest] = featured ? posts : [undefined, ...posts];
   .feat { display: grid; grid-template-columns: 1.1fr 1fr; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--shadow); }
   .feat-text { padding: clamp(1.4rem, 3vw, 2.4rem); display: flex; flex-direction: column; justify-content: center; }
   .feat h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
-  .more { font-weight: 700; color: var(--gold-deep); margin-top: 0.4rem; }
-  .feat:hover h3, .news a:hover h3 { color: var(--gold-deep); }
+  .more { font-weight: 700; color: var(--accent-deep); margin-top: 0.4rem; }
+  .feat:hover h3, .news a:hover h3 { color: var(--accent-deep); }
   .cover { position: relative; min-height: 14rem; display: grid; place-items: center; overflow: hidden; }
   .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cover span { font-family: var(--serif); font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.4rem); color: rgba(255,255,255,0.92); letter-spacing: 0.1em; position: relative; }
   .cover::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 2px, transparent 2px 22px); }
   .cover.sm { min-height: 9.5rem; border-radius: 14px; margin-bottom: 0.9rem; }
   .cover.sm span { font-size: 1.4rem; }
-  .tone-navy { background: linear-gradient(135deg, #1e2a44, #34466e); }
-  .tone-gold { background: linear-gradient(135deg, #e39a00, #ffc61a); }
-  .tone-slate { background: linear-gradient(135deg, #3a4660, #5b6b8c); }
+  .tone-navy { background: linear-gradient(135deg, #0b1f3a, #234a80); }
+  .tone-teal { background: linear-gradient(135deg, #0e7476, #22a7a5); }
+  .tone-blue { background: linear-gradient(135deg, #1b4f9c, #3b7fd6); }
   .tone-green { background: linear-gradient(135deg, #1f7a5a, #3fae84); }
   .news { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.6rem; }
   /* 標題與摘要固定行數，所有卡片大小一致 */
@@ -71,7 +71,7 @@ const [first, ...rest] = featured ? posts : [undefined, ...posts];
   .news a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 0.8rem 0.8rem 1.3rem; height: 100%; }
   .news a > :not(.cover) { padding-inline: 0.5rem; }
   .meta { display: flex; gap: 0.7rem; align-items: center; font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
-  .cat { background: var(--gold-soft); color: #8a5d00; padding: 0 0.65rem; border-radius: 99px; font-size: 0.88rem; }
+  .cat { background: var(--accent-soft); color: #0b5c5e; padding: 0 0.65rem; border-radius: 99px; font-size: 0.88rem; }
   h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
   .desc { color: var(--ink-soft); margin: 0; font-size: 1.02rem; }
   @media (max-width: 960px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

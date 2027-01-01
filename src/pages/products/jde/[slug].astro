@@ -80,7 +80,7 @@ const schema = {
   .shots img { display: block; border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: var(--shadow); background: #fff; min-width: 0; }
   figcaption { color: var(--ink-soft); font-size: 1rem; margin-top: 0.8rem; text-align: center; }
   .feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.8rem; }
-  .feats li { border-top: 4px solid var(--gold); padding-top: 1rem; }
+  .feats li { border-top: 4px solid var(--accent); padding-top: 1rem; }
   .feats h2, .steps h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
   .feats p, .steps p { margin: 0; color: var(--ink-soft); }
   .phone { display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: center; }
@@ -92,7 +92,8 @@ const schema = {
   .steps li:last-child { background: var(--navy); border-color: var(--navy); }
   .steps li:last-child h2 { color: #fff; }
   .steps li:last-child p { color: #dfe4ee; }
-  .steps b { font-family: var(--serif); font-size: 2.6rem; line-height: 1.2; color: var(--gold-deep); }
+  .steps b { font-family: var(--serif); font-size: 2.6rem; line-height: 1.2; color: var(--accent-deep); }
+  .steps li:last-child b { color: var(--accent-bright); }
   .facts { background: #fff; border-block: 1px solid var(--line); padding-block: 3rem; }
   dl { margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
   dt { color: var(--ink-soft); font-size: 1rem; }

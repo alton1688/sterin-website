@@ -9,7 +9,7 @@ const { items } = Astro.props;
     <li>
       <a class="vid" href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} data-title={v.title} target="_blank" rel="noopener" aria-label={`播放影片：${v.title}`}>
         <img src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" />
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f6b400" /><path d="M26 20l20 12-20 12z" fill="#172036" /></svg>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0e7476" /><path d="M26 20l20 12-20 12z" fill="#fff" /></svg>
         {v.len && <span class="len">{v.len}</span>}
       </a>
       <p>{v.title}</p>
@@ -39,9 +39,9 @@ const { items } = Astro.props;
   .vids.one { grid-template-columns: minmax(0, 44rem); }
   .vid { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--navy); }
   .vid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .vid svg { position: absolute; inset: 0; margin: auto; filter: drop-shadow(0 4px 14px rgba(23,32,54,0.45)); }
+  .vid svg { position: absolute; inset: 0; margin: auto; filter: drop-shadow(0 4px 14px rgba(11,31,58,0.45)); }
   .vid:hover svg { scale: 1.08; }
-  .len { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(23,32,54,0.88); color: #fff; font-size: 0.95rem; line-height: 1.5; padding: 0 0.5rem; border-radius: 6px; }
+  .len { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(11,31,58,0.88); color: #fff; font-size: 0.95rem; line-height: 1.5; padding: 0 0.5rem; border-radius: 6px; }
   .vids :global(.yt-frame) { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 14px; }
   .vids p { margin: 0.8rem 0 0; font-weight: 700; line-height: 1.6; }
   @media (max-width: 860px) { .vids, .vids.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
