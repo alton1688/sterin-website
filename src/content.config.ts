@@ -28,7 +28,9 @@ const gallery = defineCollection({
   schema: z.object({
     caption: z.string(),
     photo: z.string(),
-    date: z.coerce.date(),
+    date: z.preprocess(blank, z.coerce.date().optional()),
+    order: z.preprocess(blank, z.coerce.number().default(0)), // 小的排前面；新上傳的預設 0，會排最前
+    services: z.preprocess((v) => v || [], z.array(z.string())), // 另外顯示在哪些服務頁
     home: z.preprocess(blank, z.boolean().default(true)),
   }),
 });

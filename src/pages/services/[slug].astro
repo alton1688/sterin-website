@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import TrainingPhotos from '../../components/TrainingPhotos.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
 import { videosOn } from '../../data/videos';
 import Faq from '../../components/Faq.astro';
@@ -55,6 +56,7 @@ const serviceSchema = {
             <p><a href={u('/products/')}>查看全部解決方案產品</a></p>
           </>
         )}
+        <TrainingPhotos service={s.slug} limit={6} />
         {vids.length > 0 && (
           <>
             <h2>相關影片</h2>

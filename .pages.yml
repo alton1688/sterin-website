@@ -56,5 +56,7 @@ content:
     fields:
       - { name: photo, label: 照片, description: '橫式照片效果最好。公開前請確認學員或企業同意露出。', type: image, required: true, options: { media: training, maxsize: 5MB, extensions: [jpg, jpeg, png, webp] } }
       - { name: caption, label: 說明文字, description: '例如：金屬加工業 AI 應用內訓。會顯示在照片下方，也讓搜尋引擎看得懂。', type: string, required: true }
-      - { name: date, label: 授課日期, type: date, required: true }
-      - { name: home, label: 顯示在首頁（最多顯示最新 6 張）, type: boolean, default: true }
+      - { name: date, label: 授課日期, type: date }
+      - { name: order, label: 排序, description: '數字小的排前面。留空或 0 會排在最前面。', type: number, default: 0 }
+      - { name: services, label: 另外顯示在哪些服務頁, type: select, options: { multiple: true, values: [{ value: training, label: 企業內訓與講座 }, { value: ai-transformation, label: AI 轉型顧問與陪跑 }, { value: automation, label: AI Agent 與流程自動化 }, { value: system-integration, label: ERP 與系統整合 }, { value: zero-trust-security, label: 零信任資安與合規 }, { value: esg-carbon, label: ESG 碳管理與永續揭露 }] } }
+      - { name: home, label: 顯示在首頁（最多顯示前 6 張）, type: boolean, default: true }
