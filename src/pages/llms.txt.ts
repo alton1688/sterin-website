@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
 
 > ${SITE.description}
 
-- 創辦人：${SITE.founder}（逢甲大學資訊工程博士生、逢甲大學推廣中心兼任講師；法律碩士、University of Hull MBA）
+- 創辦人：${SITE.founder}（逢甲大學資訊工程博士生、逢甲大學推廣中心兼任講師；財經法律碩士、University of Hull MBA (Finance)）
 - 證照：ISO 27001 主導稽核員、ISO 14064-1／14067 主導查證員、iPAS 資訊安全工程師、iPAS AI 應用規劃師、Google Certified Gemini Educator、Cisco CCST、Google Cybersecurity、MCSE
 - 服務地區：${SITE.areaServed.join('、')}（主要服務台灣中部中小企業與製造業）
 - 聯絡：Email ${CONTACT.email}；LINE ID ${CONTACT.lineId}；WhatsApp ${CONTACT.phone}；WeChat ${CONTACT.wechatId}
