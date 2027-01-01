@@ -6,13 +6,16 @@ import { videosOn } from '../../../data/videos';
 import SolutionCards from '../../../components/SolutionCards.astro';
 import { solutions, type Solution } from '../../../data/solutions';
 import { u, abs } from '../../../lib/url';
-import { breadcrumbSchema } from '../../../lib/schema';
+import { guides } from '../../../data/solutionGuides';
+import Faq from '../../../components/Faq.astro';
+import { faqSchema, breadcrumbSchema } from '../../../lib/schema';
 
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Solution };
 const url = `/products/jde/${s.slug}/`;
+const g = guides[s.slug];
 const phone = s.images.length > 0 && s.images[0].h > s.images[0].w;
 const at = solutions.indexOf(s);
 const others = [1, 2, 3].map((n) => solutions[(at + n) % solutions.length]);
@@ -25,7 +28,7 @@ const schema = {
 };
 ---
 <Base title={`${s.name}：Oracle JD Edwards 方案`} description={s.short}
-  jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }, { name: s.name, url: abs(url) }])]}>
+  jsonLd={[schema, faqSchema(g.faqs), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }, { name: s.name, url: abs(url) }])]}>
   <PageHead title={s.head} lede={s.short} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: 'JDE 全方位解決方案', href: '/products/jde/' }, { name: s.name, href: url }]}>
     <a class="btn btn-primary" style="margin-top:1rem" href={contact}>預約示範</a>
   </PageHead>
@@ -53,6 +56,37 @@ const schema = {
       </dl>
       <p class="confirm"><strong>評估時一起確認：</strong>{s.confirm}</p>
       {s.source && <p class="src">{s.source}</p>}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap guide">
+      <div>
+        <h2>什麼情況適合先做</h2>
+        <ul>{g.fit.map((x) => <li>{x}</li>)}</ul>
+        <p class="hold"><strong>先等一下：</strong>{g.hold}</p>
+      </div>
+      <div>
+        <h2>評估前請準備</h2>
+        <ul>{g.prepare.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <h2>建議的導入步驟</h2>
+      <ol class="poc">{g.poc.map((x, i) => <li><b>{i + 1}</b><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+      <h2 class="lim">做之前先知道的限制</h2>
+      <ul>{g.limits.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-w">
+      <h2>{s.name} 常見問題</h2>
+      <Faq items={g.faqs} />
+      {s.slug === 'sso-mfa' && <p class="more">延伸閱讀：<a href={u('/news/jde-mfa-timeline-cost/')}>JDE 加上 MFA 要多久？費用受哪些因素影響</a></p>}
     </div>
   </section>
 
@@ -100,9 +134,21 @@ const schema = {
   dd { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; line-height: 1.5; }
   .confirm { margin: 0; }
   .src { color: var(--ink-soft); font-size: 1rem; margin: 0.6rem 0 0; }
-  .vids-sec { border-bottom: 1px solid var(--line); }
+  .white { background: #fff; border-block: 1px solid var(--line); }
+  .vids-sec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .guide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; }
+  .guide h2, .white h2, .faq-w h2 { font-size: 1.8rem; }
+  .guide ul, .white ul { margin: 0; padding-left: 1.3rem; }
+  .guide li, .white ul li { margin-bottom: 0.5rem; }
+  .hold { background: var(--accent-soft); border-radius: var(--radius-s); padding: 1rem 1.2rem; margin: 1.4rem 0 0; }
+  .poc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .poc b { font-family: var(--serif); font-size: 2.2rem; line-height: 1.2; color: var(--accent-deep); }
+  .poc h3 { margin-bottom: 0.3rem; }
+  .poc p { margin: 0; color: var(--ink-soft); }
+  .lim { margin-top: 3rem; }
+  .more { margin: 1.5rem 0 0; }
   .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
   .head-row h2 { margin: 0; font-size: 1.8rem; }
-  @media (max-width: 960px) { .phone { grid-template-columns: 1fr; gap: 2.5rem; } dl { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } .shots { gap: 0.8rem; } }
+  @media (max-width: 960px) { .phone, .guide { grid-template-columns: 1fr; gap: 2.5rem; } .poc { grid-template-columns: 1fr 1fr; } dl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .steps, .poc { grid-template-columns: 1fr; } .shots { gap: 0.8rem; } }
 </style>

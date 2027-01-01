@@ -8,7 +8,9 @@ import { videosOn } from '../../data/videos';
 import { products, productUrl, type Product, type ProductDetail } from '../../data/products';
 import { services } from '../../data/services';
 import { u, abs } from '../../lib/url';
-import { breadcrumbSchema } from '../../lib/schema';
+import { productFaqs } from '../../data/productFaqs';
+import Faq from '../../components/Faq.astro';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
   return products.filter((p) => p.detail).map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -18,6 +20,7 @@ const d = p.detail as ProductDetail;
 const url = productUrl(p);
 const svc = services.find((s) => s.slug === p.service);
 const pair = products.find((x) => x.slug === d.pair.slug)!;
+const faqs = productFaqs[p.slug] ?? [];
 const role = p.role ?? '代理與導入';
 const vids = videosOn(p.slug);
 // 標籤含產品名稱的文章，自動列在產品頁
@@ -30,7 +33,7 @@ const schema = {
 };
 ---
 <Base title={`${p.name} ${role}：${p.category}`} description={p.what}
-  jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: p.name, url: abs(url) }])]}>
+  jsonLd={[schema, ...(faqs.length ? [faqSchema(faqs)] : []), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: p.name, url: abs(url) }])]}>
   <PageHead title={p.name} lede={d.head} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: p.name, href: url }]}>
     <p class="measure">{d.intro}</p>
     <div class="cta">
@@ -106,8 +109,17 @@ const schema = {
     </div>
   </section>
 
-  {vids.length > 0 && (
+  {faqs.length > 0 && (
     <section class="section">
+      <div class="wrap">
+        <h2>{p.name} 常見問題</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+  )}
+
+  {vids.length > 0 && (
+    <section class="section vids-sec">
       <div class="wrap">
         <h2>相關影片</h2>
         <VideoGrid items={vids} />
@@ -128,6 +140,7 @@ const schema = {
 <style>
   .section { padding-block: clamp(3.5rem, 6vw, 5rem); }
   .white { background: #fff; border-block: 1px solid var(--line); }
+  .vids-sec { padding-top: 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
   #apps { scroll-margin-top: 4.75rem; }
   #apps .measure { margin-bottom: 1.6rem; }

@@ -1,8 +1,8 @@
 ---
 // 影片列：先顯示縮圖，點擊後才載入 YouTube 播放器（網頁較快，也不會先放追蹤 Cookie）
 import type { Video } from '../data/videos';
-interface Props { items: Video[] }
-const { items } = Astro.props;
+interface Props { items: Video[]; points?: boolean } // points：在標題下顯示影片重點
+const { items, points = false } = Astro.props;
 ---
 <ul class:list={['vids', { one: items.length === 1, two: items.length === 2 }]}>
   {items.map((v) => (
@@ -13,6 +13,7 @@ const { items } = Astro.props;
         {v.len && <span class="len">{v.len}</span>}
       </a>
       <p>{v.title}</p>
+      {points && v.points && <ul class="pts">{v.points.map((x) => <li>{x}</li>)}</ul>}
     </li>
   ))}
 </ul>
@@ -44,6 +45,7 @@ const { items } = Astro.props;
   .len { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(11,31,58,0.88); color: #fff; font-size: 0.95rem; line-height: 1.5; padding: 0 0.5rem; border-radius: 6px; }
   .vids :global(.yt-frame) { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 14px; }
   .vids p { margin: 0.8rem 0 0; font-weight: 700; line-height: 1.6; }
+  .pts { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
   @media (max-width: 860px) { .vids, .vids.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .vids, .vids.two { grid-template-columns: 1fr; } }
 </style>

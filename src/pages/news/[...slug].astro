@@ -37,7 +37,7 @@ const article = {
   inLanguage: SITE.locale,
   mainEntityOfPage: url,
   image: d.cover ? abs(d.cover) : abs(SITE.defaultOgImage),
-  author: { '@id': abs('/about/#person'), '@type': 'Person', name: SITE.founder },
+  author: { '@id': abs('/about/#person'), '@type': 'Person', name: SITE.founder, url: abs('/about/') },
   publisher: { '@id': abs('/#organization') },
   keywords: d.tags.join(', '),
   articleSection: d.category,
@@ -52,7 +52,7 @@ const article = {
       <p class="meta">
         <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
         <span class="tag">{d.category}</span>
-        <span>作者：{SITE.founder}</span>
+        <span>作者：<a href={u('/about/')} rel="author">{SITE.founder}</a></span>
       </p>
       <section class="summary" aria-labelledby="summary-h">
         <h2 id="summary-h">摘要</h2>

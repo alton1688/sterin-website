@@ -6,7 +6,9 @@ import { videosOn } from '../../../data/videos';
 import SolutionCards from '../../../components/SolutionCards.astro';
 import { solutions, journey, itTopics, rollout, JDE_ASSESSMENT } from '../../../data/solutions';
 import { u, abs } from '../../../lib/url';
-import { breadcrumbSchema } from '../../../lib/schema';
+import { productFaqs } from '../../../data/productFaqs';
+import Faq from '../../../components/Faq.astro';
+import { faqSchema, breadcrumbSchema } from '../../../lib/schema';
 const contact = u(`/contact/?topic=${encodeURIComponent(JDE_ASSESSMENT)}`);
 const desc = '圍繞 Oracle JD Edwards 的七項方案：智能發票比對、BI 儀表板、工作流簽核、手機 App、AI 代理人、房地產租務可視化與 SSO／MFA，不必換 ERP，可以一次只做一項。';
 const itemList = {
@@ -15,7 +17,7 @@ const itemList = {
 };
 ---
 <Base title="JDE ERP 解決方案：Oracle JD Edwards AI、BI、手機 App 與 MFA" description={desc}
-  jsonLd={[itemList, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }])]}>
+  jsonLd={[itemList, faqSchema(productFaqs.jde), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }])]}>
   <PageHead title="JDE 全方位解決方案" lede="不必換 ERP，把投資花在最需要補強的地方。流程、資料與權限都留在 Oracle JD Edwards，我們的方案圍繞它運作。" crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: 'JDE 全方位解決方案', href: '/products/jde/' }]}>
     <a class="btn btn-primary" style="margin-top:1rem" href={contact}>預約 JDE 現況評估</a>
   </PageHead>
@@ -92,6 +94,13 @@ const itemList = {
     <div class="wrap">
       <h2>先看影片</h2>
       <VideoGrid items={videosOn('jde')} />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <h2>JDE 常見問題</h2>
+      <Faq items={productFaqs.jde} />
     </div>
   </section>
 
