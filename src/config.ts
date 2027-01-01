@@ -6,7 +6,7 @@ export const SITE = {
   name: '史特林有限公司',
   brand: 'STERIN',
   fullName: '史特林有限公司 STERIN',
-  tagline: '把老師傅的經驗，變成會做事的 AI',
+  tagline: '把企業的經驗，變成會做事的 AI',
   description:
     '史特林有限公司（STERIN）協助台灣中小企業導入 AI Agent、RPA 流程自動化、ERP 系統整合、零信任資安與 ESG 碳管理，提供企業內訓、顧問陪跑與政府補助計畫申請輔導。',
   locale: 'zh-TW',

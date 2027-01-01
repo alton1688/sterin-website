@@ -15,7 +15,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href={u('/')} aria-label="史特林有限公司 首頁">
-      <img src={u('/images/logo.png')} alt="" width="1013" height="306" />
+      <img src={u('/images/logo.png')} alt="" width="1200" height="332" />
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">選單</button>
     <nav id="site-nav" class="nav" aria-label="主要導覽">
@@ -39,7 +39,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
             </div>
             <div class="mega-foot">
               <div><strong>還不確定從哪一項開始？</strong><span>告訴我們最花時間的工作，我們幫你排出優先順序。</span></div>
-              <a class="btn btn-primary" href={u('/contact/')}>免費諮詢</a>
+              <a class="btn btn-primary" href={u('/contact/')}>預約免費 AI 諮詢</a>
             </div>
           </div>
         </li>
@@ -71,7 +71,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
         <li><a href={u('/videos/')} aria-current={isActive('/videos/') ? 'page' : undefined}>影音教學</a></li>
         <li><a href={u('/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>最新消息</a></li>
         <li><a href={u('/about/')} aria-current={isActive('/about/') ? 'page' : undefined}>關於史特林</a></li>
-        <li class="cta-li"><a class="btn btn-primary nav-cta" href={u('/contact/')}>聯絡我們</a></li>
+        <li class="cta-li"><a class="btn btn-primary nav-cta" href={u('/contact/')}>預約顧問諮詢</a></li>
       </ul>
     </nav>
   </div>
@@ -91,7 +91,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
   .site-header { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.75rem; gap: 1rem; }
   .logo { flex: none; }
-  .logo img { display: block; height: 3rem; width: auto; }
+  .logo img { display: block; height: 3.2rem; width: auto; }
   .top { list-style: none; display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
   .top > li > a { white-space: nowrap; }
   .top > li > a:not(.btn) { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.6rem 0.85rem; position: relative; }
