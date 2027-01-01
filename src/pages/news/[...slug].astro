@@ -13,6 +13,17 @@ const { post } = Astro.props as { post: CollectionEntry<'news'> };
 // 內文的站內圖片與連結（/images/...）補上 base path，網站放在子路徑時才不會失效
 const html = (post.rendered?.html ?? '').replace(/(<(?:img|a|source|video)\b[^>]*?\s(?:src|href)=")(\/(?!\/)[^"]*)/g, (_, a, p) => a + (p.startsWith(u('/')) && u('/') !== '/' ? p : u(p)));
 const d = post.data;
+// 摘要：完整顯示，保留分段；「- 」開頭的行排成條列
+const summary: { list: boolean; items: string[] }[] = [];
+for (const raw of d.description.split(/\n+/)) {
+  const line = raw.replace(/\*\*|__|`/g, '').replace(/^\s*(?:#{1,6}|>)\s+/, '').trim();
+  if (!line) continue;
+  const list = /^[-*+•]\s+/.test(line);
+  const text = line.replace(/^[-*+•]\s+/, '');
+  const last = summary[summary.length - 1];
+  if (list && last?.list) last.items.push(text);
+  else summary.push({ list, items: [text] });
+}
 const url = abs(`/news/${post.id}/`);
 const ytId = d.youtube?.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1];
 
@@ -43,6 +54,10 @@ const article = {
         <span class="tag">{d.category}</span>
         <span>作者：{SITE.founder}</span>
       </p>
+      <section class="summary" aria-labelledby="summary-h">
+        <h2 id="summary-h">摘要</h2>
+        {summary.map((b) => (b.list ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul> : <p>{b.items[0]}</p>))}
+      </section>
       {d.cover && <img class="cover" src={u(d.cover)} alt="" />}
       {ytId && (
         <div class="yt"><iframe src={`https://www.youtube-nocookie.com/embed/${ytId}`} title={d.title} loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
@@ -64,6 +79,13 @@ const article = {
   h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
   .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; color: var(--ink-soft); font-size: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1.2rem; margin-bottom: 2rem; }
   .meta .tag { margin: 0; }
+  .summary { background: var(--gold-soft); border-radius: var(--radius-l); padding: 1.5rem 1.8rem; margin-bottom: 2.2rem; overflow-wrap: anywhere; }
+  .summary h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+  .summary p { margin: 0 0 0.7rem; }
+  .summary ul { margin: 0 0 0.7rem; padding-left: 1.3rem; }
+  .summary > :last-child { margin-bottom: 0; }
+  /* 內文若使用「標題 1」，不可比文章標題大 */
+  .prose :global(h1) { font-size: 1.9rem; font-weight: 700; margin-top: 1.8em; }
   .cover { border-radius: var(--radius-l); margin-bottom: 2rem; width: 100%; }
   .yt { position: relative; aspect-ratio: 16/9; margin-bottom: 2rem; }
   .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--radius-s); }
