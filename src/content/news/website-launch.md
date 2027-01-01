@@ -1,5 +1,6 @@
 ---
 title: 史特林有限公司官網上線
+slug: website-launch
 description: 史特林官網正式上線，整理我們在 AI 轉型、流程自動化、系統整合、零信任資安與 ESG 的服務，並提供線上諮詢與 LINE、WhatsApp 即時聯絡。
 date: 2026-12-17
 category: 最新消息

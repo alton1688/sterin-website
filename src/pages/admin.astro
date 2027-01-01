@@ -1,0 +1,47 @@
+---
+// 文章管理入口：只是連到後台的捷徑，真正的權限由 Pages CMS 的登入控管
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { REPO } from '../config';
+const cms = `https://app.pagescms.org/github/${REPO}/main`;
+const gh = `https://github.com/${REPO}`;
+---
+<Base title="文章管理" description="史特林官網文章管理入口" noindex>
+  <PageHead title="文章管理" lede="用 GitHub 帳號登入後台，就能新增、修改與下架文章。沒有權限的人無法登入編輯。">
+    <div class="cta">
+      <a class="btn btn-primary" href={`${cms}/collection/news/new`} target="_blank" rel="noopener">新增文章</a>
+      <a class="btn btn-ghost" href={`${cms}/collection/news`} target="_blank" rel="noopener">管理現有文章</a>
+      <a class="btn btn-ghost" href={`${gh}/actions`} target="_blank" rel="noopener">查看發布進度</a>
+    </div>
+  </PageHead>
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>第一次使用</h2>
+        <ol>
+          <li>打開 <a href="https://app.pagescms.org" target="_blank" rel="noopener">Pages CMS</a>，選擇用 GitHub 登入。</li>
+          <li>依畫面安裝 Pages CMS 的 GitHub App，只勾選 {REPO.split('/')[1]} 這個儲存庫。</li>
+          <li>回到這一頁，按「新增文章」。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>發一篇文章</h2>
+        <ol>
+          <li>填標題、網址代稱（英文）、摘要、分類與內文。</li>
+          <li>需要時上傳封面圖，或貼上 YouTube 網址，影片會自動嵌入。</li>
+          <li>還沒寫完就勾選「草稿」，文章不會顯示在網站上。</li>
+          <li>按 Save，約 1–2 分鐘後會出現在最新消息。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  h2 { font-size: 1.7rem; }
+  ol { margin: 0; padding-left: 1.4rem; }
+  li { margin-bottom: 0.6rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

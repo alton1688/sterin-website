@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE } from '../../config';
 import { u, abs, formatDate } from '../../lib/url';
 import { breadcrumbSchema } from '../../lib/schema';
@@ -10,7 +10,8 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props as { post: CollectionEntry<'news'> };
-const { Content } = await render(post);
+// 內文的站內圖片與連結（/images/...）補上 base path，網站放在子路徑時才不會失效
+const html = (post.rendered?.html ?? '').replace(/(<(?:img|a|source|video)\b[^>]*?\s(?:src|href)=")(\/(?!\/)[^"]*)/g, (_, a, p) => a + (p.startsWith(u('/')) && u('/') !== '/' ? p : u(p)));
 const d = post.data;
 const url = abs(`/news/${post.id}/`);
 const ytId = d.youtube?.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1];
@@ -46,7 +47,7 @@ const article = {
       {ytId && (
         <div class="yt"><iframe src={`https://www.youtube-nocookie.com/embed/${ytId}`} title={d.title} loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
       )}
-      <div class="prose"><Content /></div>
+      <div class="prose"><Fragment set:html={html} /></div>
       {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span class="tag">#{t}</span>)}</p>}
       <aside class="next">
         <p><strong>想把文章裡的做法用在你的公司？</strong>告訴我們你的流程，我們幫你評估第一步。</p>

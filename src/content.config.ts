@@ -4,18 +4,21 @@ import { glob } from 'astro/loaders';
 
 // 最新消息／部落格：每篇文章是 src/content/news/ 裡的一個 Markdown 檔
 // 可在 Pages CMS 後台用表單新增，或直接在 GitHub 上新增 .md 檔
+// 後台把選填欄位留空時可能存成空字串或 null，一律視為沒有填
+const blank = (v: unknown) => (v === '' || v === null ? undefined : v);
+
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    category: z.enum(['最新消息', 'AI 與自動化', '資安', 'ESG 永續', '系統整合', '課程與講座']).default('最新消息'),
-    tags: z.array(z.string()).default([]),
-    cover: z.string().optional(),
-    youtube: z.string().optional(),
-    draft: z.boolean().default(false),
+    updated: z.preprocess(blank, z.coerce.date().optional()),
+    category: z.preprocess(blank, z.enum(['最新消息', 'AI 與自動化', '資安', 'ESG 永續', '系統整合', '課程與講座']).default('最新消息')),
+    tags: z.preprocess(blank, z.array(z.string()).default([])),
+    cover: z.preprocess(blank, z.string().optional()),
+    youtube: z.preprocess(blank, z.string().optional()),
+    draft: z.preprocess(blank, z.boolean().default(false)),
   }),
 });
 

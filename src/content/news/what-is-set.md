@@ -1,5 +1,6 @@
 ---
 title: 什麼是 SET 技能資產化企業轉型？把老師傅經驗變成 AI Skill
+slug: what-is-set
 description: 中小企業導入 AI 常卡在「不知道從哪裡開始」。SET 以任務為最小單位，先萃取員工經驗成 AI Skill，再組成 JD Skills 與 AI Agent。
 date: 2026-12-16
 category: AI 與自動化

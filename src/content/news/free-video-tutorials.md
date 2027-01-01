@@ -1,5 +1,6 @@
 ---
 title: 免費 AI 與 RPA 教學影片持續更新中
+slug: free-video-tutorials
 description: YouTube 頻道提供 Google Apps Script、Power Automate Desktop 與生成式 AI 的免費教學，適合想先自學再導入的中小企業。
 date: 2026-12-10
 category: 課程與講座

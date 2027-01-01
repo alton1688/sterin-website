@@ -47,3 +47,6 @@ export const INTEGRATIONS = {
   // Google Analytics 4 評估 ID，例：G-XXXXXXX（選填）
   ga4Id: '',
 };
+
+// GitHub 儲存庫（文章管理頁 /admin/ 使用）
+export const REPO = 'alton1688/sterin-website';

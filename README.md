@@ -45,7 +45,7 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
 
 ## 三、用後台發布最新消息（Pages CMS）
 
-1. 打開 <https://app.pagescms.org>，用 GitHub 帳號登入並授權這個儲存庫。
+1. 打開網站的 `/admin/` 頁（或 <https://app.pagescms.org>），用 GitHub 帳號登入並授權這個儲存庫。
 2. 左側選「最新消息／文章」→ **Add an entry**。
 3. 填標題、網址代稱（英文，例如 `jde-ai-ocr-demo`）、摘要、分類、內文，可上傳封面圖、貼 YouTube 網址。
 4. 按 **Save**，系統會自動 commit 到 GitHub，約 1–2 分鐘後網站更新。
