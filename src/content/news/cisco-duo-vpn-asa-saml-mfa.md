@@ -5,6 +5,7 @@ description: Cisco ASA VPN 用 SAML 整合 Duo SSO 的設定指令與版本需�
 date: 2027-01-01
 category: 資安
 tags: [Cisco Duo, VPN, Cisco ASA, Secure Client, SAML, RADIUS, MFA]
+youtube: https://www.youtube.com/watch?v=5Y_vdIzWrQQ
 draft: false
 ---
 
@@ -91,6 +92,8 @@ ASA 使用電子郵件屬性識別使用者，請確認 AD 帳號的 `mail` 欄�
 要使用安全金鑰或 Touch ID，需要 ASA 9.17 以上、啟用外部瀏覽器，以及 AnyConnect 4.10.04065 以上或 Secure Client。
 
 ## 做法二：RADIUS
+
+文章開頭的影片（5 分 53 秒）示範的就是 RADIUS 做法，可以搭配下面的設定一起看。
 
 ASA 版本較舊時，可以使用 Duo Authentication Proxy。`authproxy.cfg` 範例：
 
