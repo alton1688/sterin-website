@@ -76,7 +76,7 @@ export const products: Product[] = [
     vendor: 'Datawiza',
     category: '免改程式 SSO／MFA 與 AI Agent 閘道',
     what: '不需修改舊系統程式碼，就能為 ERP、IIS 與客製 Web 系統加上 SSO 與 MFA，並以 Agent Gateway 控管 AI 代理人的操作權限。',
-    useCases: ['自建或老舊 Web 系統加上 MFA', '整合 Microsoft Entra ID、Okta 等身分平台', '控管 AI Agent 可以呼叫的工具與資料'],
+    useCases: ['SAP、Oracle、OWA、SharePoint 加上 SSO 與 MFA', '自建或老舊 Web 系統加上 MFA', '整合 Microsoft Entra ID、Okta 等身分平台', '控管 AI Agent 可以呼叫的工具與資料'],
     service: 'zero-trust-security',
     detail: {
       head: '免改程式加裝 SSO／MFA 與 AI Agent 存取閘道',

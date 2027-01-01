@@ -4,6 +4,7 @@ import { SITE, CONTACT } from '../config';
 import { services, subsidyNote } from '../data/services';
 import { videos } from '../data/videos';
 import { solutions } from '../data/solutions';
+import { datawizaApps, appUrl } from '../data/datawizaApps';
 import { products, productUrl } from '../data/products';
 import { abs, excerpt } from '../lib/url';
 
@@ -32,6 +33,9 @@ ${solutions.map((x) => `- [${x.name}](${abs(`/products/jde/${x.slug}/`, s)})：$
 
 ## 代理與導入產品
 ${products.map((p) => `- [${p.name}](${abs(productUrl(p), s)})（${p.vendor}，${p.category}）：${p.what}`).join('\n')}
+
+## 可用 Datawiza 加上 SSO／MFA 的企業應用
+${datawizaApps.map((a) => `- [${a.name}](${abs(appUrl(a), s)})：${a.detail?.desc ?? a.short}`).join('\n')}
 
 ## 最新文章
 ${posts.slice(0, 20).map((p) => `- [${p.data.title}](${abs(`/news/${p.id}/`, s)})：${excerpt(p.data.description)}`).join('\n')}

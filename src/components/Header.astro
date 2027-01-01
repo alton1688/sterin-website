@@ -63,6 +63,12 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
                       <span class="m-desc">{p.category}</span>
                     </a>
                   ))}
+                  {g.name === '資安類' && (
+                    <a class="m-item" href={u('/products/datawiza/#apps')}>
+                      <span class="m-name">各系統 SSO／MFA</span>
+                      <span class="m-desc">SAP、Oracle、OWA、SharePoint</span>
+                    </a>
+                  )}
                 </div>
               ))}
             </div>

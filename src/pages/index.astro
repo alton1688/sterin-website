@@ -10,6 +10,7 @@ import Mockup from '../components/Mockup.astro';
 import { services, subsidyNote } from '../data/services';
 import SolutionCards from '../components/SolutionCards.astro';
 import { solutions } from '../data/solutions';
+import { datawizaApps, appUrl } from '../data/datawizaApps';
 import { products, productUrl } from '../data/products';
 import { CONTACT } from '../config';
 import { homeFaqs, faqSchema } from '../lib/schema';
@@ -166,6 +167,10 @@ const stats = [
       <div class="prod-strip">
         <span>代理與導入產品</span>
         {products.map((p) => <a href={u(productUrl(p))}>{p.name}</a>)}
+      </div>
+      <div class="prod-strip sub">
+        <span>可加上 SSO／MFA 的系統</span>
+        {datawizaApps.map((a) => <a href={u(appUrl(a))}>{a.name}</a>)}
       </div>
     </div>
   </section>
@@ -326,6 +331,7 @@ const stats = [
 
   .wire-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 2.4rem 1.5rem 1.6rem; margin-top: 2rem; box-shadow: var(--shadow); }
   .prod-strip { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .prod-strip.sub { margin-top: 1rem; padding-top: 1rem; }
   .prod-strip span { font-weight: 700; color: var(--ink-soft); }
   .prod-strip a { font-weight: 700; font-family: var(--serif); text-decoration: none; }
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import AppGrid from '../../components/AppGrid.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
 import { getCollection } from 'astro:content';
 import { videosOn } from '../../data/videos';
@@ -51,6 +52,16 @@ const schema = {
     </div>
   </section>
 
+  {p.slug === 'datawiza' && (
+    <section class="section white" id="apps">
+      <div class="wrap">
+        <h2>可以加上 SSO 與 MFA 的企業應用</h2>
+        <p class="measure">點選你正在使用的系統，看適用版本、整合方式與導入前要準備的事。清單以外的網頁系統也可以評估。</p>
+        <AppGrid />
+      </div>
+    </section>
+  )}
+
   {d.plans && (
     <section class="section white">
       <div class="wrap">
@@ -80,7 +91,7 @@ const schema = {
     </section>
   )}
 
-  <section class:list={['section', { white: !d.plans === !d.cases }]}>
+  <section class:list={['section', { white: p.slug !== 'datawiza' && !d.plans === !d.cases }]}>
     <div class="wrap two">
       <div>
         <h2>我們會交付什麼</h2>
@@ -118,6 +129,8 @@ const schema = {
   .section { padding-block: clamp(3.5rem, 6vw, 5rem); }
   .white { background: #fff; border-block: 1px solid var(--line); }
   .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
+  #apps { scroll-margin-top: 4.75rem; }
+  #apps .measure { margin-bottom: 1.6rem; }
   .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
   .caps.n3 { grid-template-columns: repeat(3, 1fr); }
   .caps li { border-top: 4px solid var(--accent); padding-top: 1rem; }

@@ -154,7 +154,7 @@ export const services: Service[] = [
       },
       {
         q: '舊的 ERP 系統可以加上 MFA 嗎？',
-        a: '多數網頁版 ERP 可以。透過 Datawiza 這類存取代理，在登入前先完成 SSO 與 MFA，不必修改 ERP 程式碼；系統介接與直接連線的部分則要另外設計。',
+        a: '多數網頁版 ERP 可以，例如 SAP、Oracle EBS、JD Edwards 與 PeopleSoft。透過 Datawiza 這類存取代理，在登入前先完成 SSO 與 MFA，不必修改 ERP 程式碼；系統介接與直接連線的部分則要另外設計。',
       },
     ],
   },

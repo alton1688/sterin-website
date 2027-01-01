@@ -7,6 +7,7 @@ import { videosOn } from '../../data/videos';
 import Faq from '../../components/Faq.astro';
 import { services, type Service } from '../../data/services';
 import { solutions } from '../../data/solutions';
+import { datawizaApps, appUrl } from '../../data/datawizaApps';
 import { products, productUrl } from '../../data/products';
 import { SITE } from '../../config';
 import { u, abs } from '../../lib/url';
@@ -52,6 +53,7 @@ const serviceSchema = {
             <ul class="rel">
               {s.slug === 'system-integration' && <li><strong><a href={u('/products/jde/')}>JDE 全方位解決方案</a></strong>：{solutions.map((x) => x.name.replace('JDE ', '')).join('、')}。</li>}
               {related.map((p) => <li><strong><a href={u(productUrl(p))}>{p.name}</a></strong>：{p.what}</li>)}
+              {s.slug === 'zero-trust-security' && <li><strong>可加上 SSO／MFA 的系統</strong>：{datawizaApps.map((a, i) => <>{i > 0 && '、'}<a href={u(appUrl(a))}>{a.name}</a></>)}。</li>}
             </ul>
             <p><a href={u('/products/')}>查看全部解決方案產品</a></p>
           </>

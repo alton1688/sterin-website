@@ -24,8 +24,8 @@ export const videos: Video[] = [
   { id: 'DGhwe_GTot0', cat: 'erp', len: '16:44', title: 'JDE 標準清檔不夠用？Purge-it! 客製模組：EDI、出貨、客製表歸檔', on: ['klik-it-purge-it'] },
 
   { id: 'NCIUE56kTwM', cat: 'security', len: '13:52', title: '零信任是什麼？老闆必懂的 Zero Trust 入門', on: ['home', 'zero-trust-security'] },
-  { id: 'LVSuQlreIgo', cat: 'security', len: '6:43', title: '不改一行程式，ERP 也能手機驗證：SAP、Oracle EBS 多因素驗證實戰', on: ['zero-trust-security', 'datawiza', 'sso-mfa'] },
-  { id: 'G4532zROtL0', cat: 'security', len: '6:00', title: '實機示範：SAP 與 Oracle EBS 加上手機驗證，設定、部署到登入', on: ['datawiza', 'sso-mfa', 'jde'] },
+  { id: 'LVSuQlreIgo', cat: 'security', len: '6:43', title: '不改一行程式，ERP 也能手機驗證：SAP、Oracle EBS 多因素驗證實戰', on: ['zero-trust-security', 'datawiza', 'sso-mfa', 'sap-mfa', 'oracle-ebs-sso-mfa'] },
+  { id: 'G4532zROtL0', cat: 'security', len: '6:00', title: '實機示範：SAP 與 Oracle EBS 加上手機驗證，設定、部署到登入', on: ['datawiza', 'sso-mfa', 'jde', 'sap-mfa', 'oracle-ebs-sso-mfa'] },
   { id: 'OmUonNrBvuk', cat: 'security', len: '4:27', title: 'Cisco Duo 版本怎麼選？Essentials、Advantage、Premier 一次看懂', on: ['cisco-duo'] },
   { id: '5Y_vdIzWrQQ', cat: 'security', len: '5:53', title: 'VPN 密碼外洩也進不來：Cisco ASA／FTD 加上 Duo MFA 實戰', on: ['cisco-duo'] },
   { id: 'jOY5RWml5m4', cat: 'security', len: '5:08', title: '供應商資安問卷的 MFA 怎麼答？ISO 27001、SEMI E187、CMMC' },
