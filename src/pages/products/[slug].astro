@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { products, productUrl, type Product, type ProductDetail } from '../../data/products';
+import { services } from '../../data/services';
+import { u, abs } from '../../lib/url';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return products.filter((p) => p.detail).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const d = p.detail as ProductDetail;
+const url = productUrl(p);
+const svc = services.find((s) => s.slug === p.service);
+const pair = products.find((x) => x.slug === d.pair.slug)!;
+const contact = u(`/contact/?topic=${encodeURIComponent(p.name)}`);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} 代理與導入`, description: p.what,
+  provider: { '@id': abs('/#organization') }, url: abs(url),
+};
+---
+<Base title={`${p.name} 代理與導入：${p.category}`} description={p.what}
+  jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: p.name, url: abs(url) }])]}>
+  <PageHead title={p.name} lede={d.head} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: p.name, href: url }]}>
+    <p class="measure">{d.intro}</p>
+    <div class="cta">
+      <a class="btn btn-primary" href={contact}>預約示範與報價</a>
+      <a class="btn btn-ghost" href={d.site} target="_blank" rel="noopener">原廠官網</a>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{d.capTitle}</h2>
+      <ul class:list={['caps', `n${d.caps.length}`]}>{d.caps.map((c) => <li><h3>{c.t}</h3><p>{c.d}</p></li>)}</ul>
+      {d.lists && (
+        <div class="extra">
+          <h2>串接既有的身分系統</h2>
+          <dl>{d.lists.map((l) => <div><dt>{l.t}</dt><dd>{l.d}</dd></div>)}</dl>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {d.plans && (
+    <section class="section white">
+      <div class="wrap">
+        <h2>原廠授權版本</h2>
+        <ul class="plans">
+          {d.plans.map((x) => (
+            <li>
+              <h3>{x.name}</h3>
+              <p class="price"><b>{x.price}</b> 美元／人／月</p>
+              <p class="fit">{x.fit}</p>
+              <ul>{x.items.map((i) => <li>{i}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <p class="note">{d.plansNote}</p>
+      </div>
+    </section>
+  )}
+
+  {d.cases && (
+    <section class="section white">
+      <div class="wrap">
+        <h2>原廠公開的客戶成果</h2>
+        <dl class="cases">{d.cases.map((c) => <div><dt>{c.n}</dt><dd>{c.d}</dd></div>)}</dl>
+        <p class="note">資料來源：Magic Software 原廠公開案例，實際成效依企業環境而異。</p>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { white: !d.plans && !d.cases }]}>
+    <div class="wrap two">
+      <div>
+        <h2>我們會交付什麼</h2>
+        <dl>{d.services.map((s) => <div><dt>{s.t}</dt><dd>{s.d}</dd></div>)}</dl>
+      </div>
+      <aside>
+        <h2>{d.pair.t}</h2>
+        <p>{d.pair.d}</p>
+        <a class="btn btn-primary" href={u(productUrl(pair))}>{pair.name} 介紹</a>
+        {svc && <p class="rel">相關服務：<a href={u(`/services/${svc.slug}/`)}>{svc.name}</a></p>}
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: clamp(3.5rem, 6vw, 5rem); }
+  .white { background: #fff; border-block: 1px solid var(--line); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
+  .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  .caps.n3 { grid-template-columns: repeat(3, 1fr); }
+  .caps li { border-top: 4px solid var(--gold); padding-top: 1rem; }
+  .caps p { margin: 0; color: var(--ink-soft); }
+  .caps h3 { margin-bottom: 0.3rem; }
+  .extra { margin-top: 3.5rem; }
+  .extra h2 { font-size: 1.8rem; }
+  dl { margin: 0; border-top: 2px solid var(--ink); }
+  dl div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  dt { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; }
+  dd { margin: 0; color: var(--ink-soft); }
+  .cases { border: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .cases div { border: 0; border-top: 4px solid var(--gold); }
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .plans > li { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.5rem 1.4rem; }
+  .plans h3 { margin-bottom: 0.2rem; }
+  .price { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+  .price b { font-family: var(--serif); font-size: 2.8rem; line-height: 1.3; color: var(--ink); }
+  .fit { font-weight: 700; margin: 0.3rem 0 0.8rem; }
+  .plans ul { margin: 0; padding-left: 1.2rem; font-size: 1.05rem; color: var(--ink-soft); }
+  .note { color: var(--ink-soft); font-size: 1rem; margin: 1.5rem 0 0; }
+  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3.5rem; align-items: start; }
+  aside { background: var(--navy); color: #dfe4ee; border-radius: var(--radius-l); padding: 2rem; }
+  aside h2 { color: #fff; font-size: 1.6rem; }
+  aside .rel { margin: 1.5rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.18); }
+  aside .rel a { color: #fff; font-weight: 700; }
+  @media (max-width: 960px) { .plans, .cases { grid-template-columns: 1fr 1fr; } .two, .caps.n3 { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .plans, .cases, .caps { grid-template-columns: 1fr; } }
+</style>

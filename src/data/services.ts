@@ -70,7 +70,7 @@ export const services: Service[] = [
     short: 'Oracle JD Edwards、Magic xpi 系統整合，以及 JDE 資料清理與封存。',
     problem: 'ERP、MES、CRM、電商平台各自獨立，資料要人工搬來搬去；ERP 資料庫越來越肥、越跑越慢。',
     intro:
-      '具備 Oracle JD Edwards（JDE）導入與 Magic xpi 系統整合實務經驗。我們協助企業把 ERP 與周邊系統串成一條資料流，並以 MagicTouch 讓 JDE 作業延伸到行動裝置，以 Klik-IT Purge-it! 規劃 JDE 歷史資料的清除與封存。',
+      '具備 Oracle JD Edwards（JDE）導入與 Magic xpi 系統整合實務經驗。我們協助企業把 ERP 與周邊系統串成一條資料流，並以 JDE 手機 App、AI 代理人與 BI 儀表板補強既有 ERP，以 Klik-IT Purge-it! 規劃 JDE 歷史資料的清除與封存。',
     deliverables: [
       '系統整合架構規劃與介接需求分析',
       'Magic xpi 整合流程設計與建置',
@@ -138,7 +138,7 @@ export const services: Service[] = [
     short: '到廠內訓與公開班：AI 應用、AI Agent、RPA、地端 AI、AI 短影音、資安與 ESG。',
     problem: '員工聽過 AI，但不會用在自己的工作上；一般課程太通用，回到崗位用不上。',
     intro:
-      '我們的課程都以學員的真實工作為練習素材，下課就能帶回去用。現為逢甲大學產學合作處兼任講師，長期為中部金屬機械、電子等產業的在職人員授課，也協助企業規劃符合勞動部與經濟部補助的訓練班別。',
+      '我們的課程都以學員的真實工作為練習素材，下課就能帶回去用。現為逢甲大學推廣中心兼任講師，長期為中部金屬機械、電子等產業的在職人員授課，也協助企業規劃符合勞動部與經濟部補助的訓練班別。',
     deliverables: [
       'AI 素養與生成式 AI 實務（含 iPAS AI 應用規劃師、AIATCL 認證準備）',
       'AI Agent 與 Vibe Coding、Dify × Ollama 企業自建 AI',

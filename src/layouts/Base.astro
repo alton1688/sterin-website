@@ -29,16 +29,17 @@ const baseGraph = [
     name: SITE.name,
     alternateName: SITE.brand,
     url: abs('/'),
-    logo: abs('/favicon.svg'),
+    logo: abs('/images/logo.png'),
     image: ogImage,
     description: SITE.description,
     email: CONTACT.email,
     telephone: CONTACT.phone,
-    address: { '@type': 'PostalAddress', addressRegion: SITE.region, addressCountry: SITE.country },
+    taxID: SITE.taxId,
+    address: { '@type': 'PostalAddress', streetAddress: '德芳南路 201 號 22 樓之 3', addressLocality: '大里區', addressRegion: SITE.region, addressCountry: SITE.country },
     areaServed: SITE.areaServed,
     founder: { '@id': abs('/about/#person') },
     sameAs,
-    knowsAbout: ['AI Agent', '生成式 AI 導入', 'RPA', 'n8n', 'Oracle JD Edwards', 'Magic xpi', 'Cisco Duo', '零信任資安', 'ISO 27001', 'ISO 14064-1', 'ISO 14067', 'CBAM', '政府補助計畫'],
+    knowsAbout: ['AI Agent', '生成式 AI 導入', 'RPA', 'n8n', 'Oracle JD Edwards', 'Magic xpi', 'Cisco Duo', 'Datawiza', '零信任資安', 'ISO 27001', 'ISO 14064-1', 'ISO 14067', 'CBAM', '政府補助計畫'],
   },
   {
     '@context': 'https://schema.org',
@@ -61,7 +62,8 @@ const graph = [...baseGraph, ...jsonLd];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-96.png')} />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} 最新消息`} href={u('/rss.xml')} />
     <meta name="theme-color" content="#1E2A44" />

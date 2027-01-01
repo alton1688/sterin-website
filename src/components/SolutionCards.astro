@@ -1,0 +1,49 @@
+---
+// JDE 方案卡片：產品總覽、JDE 總覽與方案頁下方共用
+import { solutions as all, type Solution } from '../data/solutions';
+import { u } from '../lib/url';
+interface Props { items?: Solution[]; level?: 'h2' | 'h3'; }
+const { items = all, level: H = 'h3' } = Astro.props;
+---
+<ul class="sol-cards">
+  {items.map((s) => (
+    <li>
+      <a href={u(`/products/jde/${s.slug}/`)}>
+        <div class:list={['shot', { phone: (s.images[0]?.h ?? 0) > (s.images[0]?.w ?? 0) }]}>
+          {s.images.map((i) => <img src={u(i.src)} alt="" width={i.w} height={i.h} loading="lazy" />)}
+          {s.steps && <ol>{s.steps.map((x) => <li>{x.t}</li>)}</ol>}
+        </div>
+        <div class="txt">
+          <p class="who">{s.who}</p>
+          <H>{s.name}</H>
+          <p>{s.head}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sol-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.4rem; }
+  .sol-cards > li { display: flex; }
+  a { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; text-decoration: none; color: var(--ink); }
+  a:hover { border-color: var(--gold); box-shadow: var(--shadow); color: var(--ink); }
+  .shot { height: 12rem; background: var(--mist); border-bottom: 1px solid var(--line); overflow: hidden; display: flex; justify-content: center; align-items: flex-start; gap: 1rem; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .shot.phone { padding-top: 1.2rem; }
+  .shot.phone img { width: 9.5rem; height: auto; border: 1px solid var(--line); border-radius: 14px 14px 0 0; }
+  .shot ol { align-self: center; list-style: none; margin: 0; padding: 0 1.4rem; width: 100%; counter-reset: s; display: grid; gap: 0.5rem; }
+  .shot ol li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; font-weight: 700; font-size: 1rem; }
+  .shot ol li::before { content: counter(s); color: var(--gold-deep); font-family: var(--serif); margin-right: 0.7rem; }
+  .txt { padding: 1.3rem 1.5rem 1.5rem; }
+  .who { color: var(--ink-soft); font-size: 1rem; margin: 0 0 0.2rem; }
+  .txt :is(h2, h3) { font-size: 1.35rem; margin-bottom: 0.35rem; }
+  .txt p:last-child { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+  /* 三欄時，若最後一張單獨成列，改為橫向滿版 */
+  @media (min-width: 1100px) {
+    .sol-cards { grid-template-columns: repeat(3, 1fr); }
+    .sol-cards > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+    .sol-cards > li:last-child:nth-child(3n + 1) a { flex-direction: row; align-items: center; }
+    .sol-cards > li:last-child:nth-child(3n + 1) .shot { flex: 0 0 50%; border: 0; }
+  }
+</style>

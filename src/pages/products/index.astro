@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SolutionCards from '../../components/SolutionCards.astro';
+import { products, productGroups, productUrl, adoption } from '../../data/products';
+import { u, abs } from '../../lib/url';
+import { breadcrumbSchema } from '../../lib/schema';
+---
+<Base title="解決方案產品" description="JDE 全方位解決方案，以及 Cisco Duo、Datawiza、Magic xpi、MagicTouch、Klik-IT Purge-it! 代理產品：零信任身分安全、系統整合與 JDE 資料封存。"
+  jsonLd={[breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }])]}>
+  <PageHead title="解決方案產品" lede="從授權選型、概念驗證、上線導入到教育訓練，都由同一個團隊負責。" crumbs={[{ name: '解決方案產品', href: '/products/' }]}>
+    <nav class="jump" aria-label="本頁分類">
+      <a class="btn btn-ghost" href="#jde">JDE 解決方案</a>
+      {productGroups.map((g) => <a class="btn btn-ghost" href={`#${g.name}`}>{g.name}代理產品</a>)}
+    </nav>
+  </PageHead>
+
+  <section class="section white" id="jde">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2>JDE 全方位解決方案</h2>
+          <p>不必換 ERP。七項方案圍繞既有的 Oracle JD Edwards 運作，可以一次只做一項。</p>
+        </div>
+        <a class="btn btn-primary" href={u('/products/jde/')}>看方案總覽</a>
+      </div>
+      <SolutionCards />
+      <p class="note">畫面為示範資料。</p>
+    </div>
+  </section>
+
+  {productGroups.map((g) => (
+    <section class="section group" id={g.name}>
+      <div class="wrap">
+        <h2>{g.name}代理產品</h2>
+        <p class="gd">{g.d}</p>
+        <div class="plist">
+          {products.filter((p) => p.group === g.name).map((p) => (
+            <article id={p.slug}>
+              <header>
+                <h3>{p.name}</h3>
+                <p class="vendor">{p.vendor}｜{p.category}</p>
+              </header>
+              <div>
+                <p>{p.what}</p>
+                <ul>{p.useCases.map((c) => <li>{c}</li>)}</ul>
+                <p class="links">
+                  {p.detail && <a class="btn btn-primary" href={u(productUrl(p))}>{p.name} 介紹</a>}
+                  <a href={u(`/contact/?topic=${encodeURIComponent(p.name)}`)}>索取資料與報價</a>
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section white">
+    <div class="wrap">
+      <h2>代理導入四步驟</h2>
+      <ol class="flow">{adoption.map((a, i) => <li><b>{i + 1}</b><h3>{a.t}</h3><p>{a.d}</p></li>)}</ol>
+      <p class="note">產品名稱與商標屬於各原廠所有。</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: clamp(3.5rem, 6vw, 5rem); scroll-margin-top: 4.75rem; }
+  .white { background: #fff; border-block: 1px solid var(--line); }
+  .group + .group { padding-top: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 2rem; }
+  .head-row h2 { margin-bottom: 0.3rem; }
+  .head-row p, .gd { color: var(--ink-soft); margin: 0; }
+  .gd { margin-bottom: 1.6rem; }
+  .plist { border-top: 2px solid var(--ink); }
+  article { display: grid; grid-template-columns: 18rem 1fr; column-gap: 3rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+  h3 { margin-bottom: 0.2rem; }
+  article h3 { font-size: 1.7rem; }
+  .vendor { color: var(--ink-soft); font-size: 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin: 1.2rem 0 0; }
+  .links a:not(.btn) { font-weight: 700; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .flow b { font-family: var(--serif); font-size: 2.6rem; line-height: 1.2; color: var(--gold-deep); }
+  .flow p { margin: 0; color: var(--ink-soft); }
+  .note { margin: 1.5rem 0 0; font-size: 1rem; color: var(--ink-soft); }
+  @media (max-width: 860px) { .flow { grid-template-columns: 1fr 1fr; } article { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
+</style>

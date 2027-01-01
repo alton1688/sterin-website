@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import SolutionCards from '../../../components/SolutionCards.astro';
+import { solutions, type Solution } from '../../../data/solutions';
+import { u, abs } from '../../../lib/url';
+import { breadcrumbSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Solution };
+const url = `/products/jde/${s.slug}/`;
+const phone = s.images.length > 0 && s.images[0].h > s.images[0].w;
+const at = solutions.indexOf(s);
+const others = [1, 2, 3].map((n) => solutions[(at + n) % solutions.length]);
+const contact = u(`/contact/?topic=${encodeURIComponent(s.name)}`);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short,
+  provider: { '@id': abs('/#organization') }, url: abs(url),
+  ...(s.images[0] && { image: abs(s.images[0].src) }),
+};
+---
+<Base title={s.name} description={s.short}
+  jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }, { name: s.name, url: abs(url) }])]}>
+  <PageHead title={s.head} lede={s.short} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: 'JDE 全方位解決方案', href: '/products/jde/' }, { name: s.name, href: url }]}>
+    <a class="btn btn-primary" style="margin-top:1rem" href={contact}>預約示範</a>
+  </PageHead>
+
+  <section class="section">
+    <div class:list={['wrap', 'body', { phone }]}>
+      {s.images.length > 0 && (
+        <figure>
+          <div class="shots">{s.images.map((i) => <img src={u(i.src)} alt={i.alt} width={i.w} height={i.h} />)}</div>
+          <figcaption>畫面為示範資料</figcaption>
+        </figure>
+      )}
+      {s.steps && <ol class="steps">{s.steps.map((x, i) => <li><b>{i + 1}</b><h2>{x.t}</h2><p>{x.d}</p></li>)}</ol>}
+      <ul class="feats">{s.features.map((f) => <li><h2>{f.t}</h2><p>{f.d}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section-tight facts">
+    <div class="wrap">
+      <dl>
+        <div><dt>主要使用者</dt><dd>{s.who}</dd></div>
+        <div><dt>現在的困擾</dt><dd>{s.pain}</dd></div>
+        <div><dt>導入後</dt><dd>{s.gain}</dd></div>
+        <div><dt>用什麼看成效</dt><dd>{s.metric}</dd></div>
+      </dl>
+      <p class="confirm"><strong>評估時一起確認：</strong>{s.confirm}</p>
+      {s.source && <p class="src">{s.source}</p>}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row"><h2>其他 JDE 方案</h2><a class="btn btn-ghost" href={u('/products/jde/')}>看全部七項</a></div>
+      <SolutionCards items={others} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: clamp(3rem, 6vw, 5rem); }
+  figure { margin: 0 0 2.5rem; }
+  .shots { display: flex; justify-content: center; gap: 1.5rem; }
+  .shots img { display: block; border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: var(--shadow); background: #fff; min-width: 0; }
+  figcaption { color: var(--ink-soft); font-size: 1rem; margin-top: 0.8rem; text-align: center; }
+  .feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.8rem; }
+  .feats li { border-top: 4px solid var(--gold); padding-top: 1rem; }
+  .feats h2, .steps h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .feats p, .steps p { margin: 0; color: var(--ink-soft); }
+  .phone { display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: center; }
+  .phone figure { margin: 0; }
+  .phone .shots img { width: 17rem; height: auto; border-radius: var(--radius-l); }
+  .phone .feats { grid-template-columns: 1fr; }
+  .steps { list-style: none; margin: 0 0 2.8rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.5rem; }
+  .steps li:last-child { background: var(--navy); border-color: var(--navy); }
+  .steps li:last-child h2 { color: #fff; }
+  .steps li:last-child p { color: #dfe4ee; }
+  .steps b { font-family: var(--serif); font-size: 2.6rem; line-height: 1.2; color: var(--gold-deep); }
+  .facts { background: #fff; border-block: 1px solid var(--line); padding-block: 3rem; }
+  dl { margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  dt { color: var(--ink-soft); font-size: 1rem; }
+  dd { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; line-height: 1.5; }
+  .confirm { margin: 0; }
+  .src { color: var(--ink-soft); font-size: 1rem; margin: 0.6rem 0 0; }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .head-row h2 { margin: 0; font-size: 1.8rem; }
+  @media (max-width: 960px) { .phone { grid-template-columns: 1fr; gap: 2.5rem; } dl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } .shots { gap: 0.8rem; } }
+</style>

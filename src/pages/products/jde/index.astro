@@ -1,0 +1,131 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import SolutionCards from '../../../components/SolutionCards.astro';
+import { solutions, journey, itTopics, rollout, JDE_ASSESSMENT } from '../../../data/solutions';
+import { u, abs } from '../../../lib/url';
+import { breadcrumbSchema } from '../../../lib/schema';
+const contact = u(`/contact/?topic=${encodeURIComponent(JDE_ASSESSMENT)}`);
+const desc = '圍繞 Oracle JD Edwards 的七項方案：智能發票比對、BI 儀表板、工作流簽核、手機 App、AI 代理人、房地產租務可視化與 SSO／MFA，不必換 ERP，可以一次只做一項。';
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'JDE 全方位解決方案',
+  itemListElement: solutions.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: abs(`/products/jde/${s.slug}/`) })),
+};
+---
+<Base title="JDE 全方位解決方案" description={desc}
+  jsonLd={[itemList, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }])]}>
+  <PageHead title="JDE 全方位解決方案" lede="不必換 ERP，把投資花在最需要補強的地方。流程、資料與權限都留在 Oracle JD Edwards，我們的方案圍繞它運作。" crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: 'JDE 全方位解決方案', href: '/products/jde/' }]}>
+    <a class="btn btn-primary" style="margin-top:1rem" href={contact}>預約 JDE 現況評估</a>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>七項方案，各解決一個問題</h2>
+      <SolutionCards />
+      <p class="note">畫面為示範資料。</p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap why">
+      <div class="year">
+        <b>2037</b>
+        <p>Oracle 承諾 EnterpriseOne 9.2 的 Premier Support 至少提供到這一年</p>
+        <small>資料來源：Oracle, Premier Support for JD Edwards EnterpriseOne 9.2</small>
+      </div>
+      <dl>
+        <div><dt>保護既有投資</dt><dd>流程、資料與權限都還在 JDE，方案圍繞它運作。</dd></div>
+        <div><dt>可以一次只做一項</dt><dd>每項方案解決一個問題，從最痛的部門開始。</dd></div>
+        <div><dt>人保留最後決定權</dt><dd>AI 提出建議，使用者核對後才確認。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>從哪一項開始？看貴公司最痛的地方</h2>
+      <div class="tbl" role="region" aria-label="建議導入順序" tabindex="0">
+        <table>
+          <thead><tr><th>貴公司的情況</th><th>建議先做</th><th>用這個指標看成效</th></tr></thead>
+          <tbody>
+            {solutions.map((s) => <tr><td>{s.when}</td><td><a href={u(`/products/jde/${s.slug}/`)}>{s.name}</a></td><td>{s.metric}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <h2>一張發票的旅程：方案怎麼接力</h2>
+      <ol class="journey">{journey.map((j) => <li><strong>{j.t}</strong><span>{j.d}</span></li>)}</ol>
+      <p class="gate"><a href={u('/products/jde/sso-mfa/')}>SSO／MFA</a> 守住入口：瀏覽器登入都先確認是本人，單據與紀錄都留在 JDE。</p>
+      <p class="note">情境示意，實際流程依貴公司作業設計。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>IT 關心的事，先講清楚</h2>
+      <div class="tbl" role="region" aria-label="IT 評估項目" tabindex="0">
+        <table>
+          <thead><tr><th>議題</th><th>方案的做法</th><th>評估時一起確認</th></tr></thead>
+          <tbody>{itTopics.map((x) => <tr><th scope="row">{x.t}</th><td>{x.how}</td><td>{x.check}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <h2>先挑一項做出成果，再決定要不要擴大</h2>
+      <ol class="roll">
+        {rollout.map((r, i) => <li><b>{i + 1}</b><h3>{r.t}</h3><p>{r.d}</p><p class="get"><strong>您會拿到</strong>{r.get}</p></li>)}
+      </ol>
+      <p>同時導入多項時，登入與介接方式會先一起設計，避免日後重做。</p>
+    </div>
+  </section>
+
+  <section class="section dark end">
+    <div class="wrap">
+      <h2>約一次 JDE 現況評估，<br />一起找出最值得先做的一項</h2>
+      <p>請先準備：JDE 與 Tools Release 版本、最想先解決的一個問題、是否有 JDE 測試環境，以及業務與 IT 窗口各一位。</p>
+      <a class="btn btn-primary" href={contact}>預約 JDE 現況評估</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  .note { color: var(--ink-soft); font-size: 1rem; margin: 1rem 0 0; }
+  .white { background: #fff; border-block: 1px solid var(--line); }
+  .dark { background: var(--navy); color: #dfe4ee; }
+  .dark h2 { color: #fff; }
+  .why { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; }
+  .year b { font-family: var(--serif); font-size: clamp(5rem, 11vw, 8rem); line-height: 1; color: var(--gold); }
+  .year p { font-size: 1.28rem; color: #fff; margin: 0.8rem 0 0.5rem; }
+  .year small { font-size: 0.95rem; }
+  dl { margin: 0; }
+  dl div { padding: 1.1rem 0; border-top: 1px solid rgba(255,255,255,0.18); }
+  dt { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: #fff; }
+  dd { margin: 0; }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; border-top: 2px solid var(--ink); }
+  th, td { text-align: left; padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--ink-soft); font-size: 1rem; }
+  td a { font-weight: 700; }
+  .journey { list-style: none; counter-reset: j; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; }
+  .journey li { counter-increment: j; border-top: 4px solid var(--gold); padding-top: 0.9rem; display: flex; flex-direction: column; }
+  .journey li::before { content: '第 ' counter(j) ' 站'; color: var(--ink-soft); font-size: 1rem; }
+  .journey strong { font-family: var(--serif); font-size: 1.3rem; }
+  .gate { margin: 2rem 0 0; padding: 1rem 1.4rem; background: var(--gold-soft); border-radius: var(--radius-s); }
+  .roll { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .roll b { font-family: var(--serif); font-size: 2.6rem; line-height: 1.2; color: var(--gold-deep); }
+  .roll h3 { margin-bottom: 0.3rem; }
+  .roll .get { margin: 0; }
+  .roll .get strong { display: block; }
+  .end { text-align: center; }
+  .end p { max-width: 40em; margin: 0 auto 1.8rem; }
+  @media (max-width: 860px) { .why { grid-template-columns: 1fr; gap: 2rem; } .journey { grid-template-columns: 1fr; } .roll { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .roll { grid-template-columns: 1fr; } }
+</style>

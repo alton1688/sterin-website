@@ -1,18 +1,26 @@
 ---
 import { SITE, CONTACT } from '../config';
 import { services } from '../data/services';
+import { products, productUrl } from '../data/products';
 import { u } from '../lib/url';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap grid">
     <div>
-      <p class="f-brand">STERIN 史特林有限公司</p>
+      <img class="f-logo" src={u('/images/logo-white.png')} alt="STERIN 史特林有限公司" width="1013" height="306" loading="lazy" />
       <p class="f-text">{SITE.tagline}。協助台灣中小企業以 AI、自動化、系統整合、資安與 ESG 完成可落地的轉型。</p>
     </div>
     <div>
       <p class="f-head">服務項目</p>
       <ul>{services.map((s) => <li><a href={u(`/services/${s.slug}/`)}>{s.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="f-head">解決方案產品</p>
+      <ul>
+        <li><a href={u('/products/jde/')}>JDE 全方位解決方案</a></li>
+        {products.map((p) => <li><a href={u(productUrl(p))}>{p.name}</a></li>)}
+      </ul>
     </div>
     <div>
       <p class="f-head">聯絡方式</p>
@@ -35,14 +43,16 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap legal">
     <span>© {year} 史特林有限公司 STERIN</span>
+    <span>統一編號 {SITE.taxId}</span>
+    <span>{SITE.address}</span>
     <a href={u('/privacy/')}>隱私權政策</a>
   </div>
 </footer>
 
 <style>
   .site-footer { background: var(--navy); color: #d7dfe6; padding: 3.5rem 0 6rem; margin-top: 0; }
-  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
-  .f-brand { font-weight: 900; font-size: 1.3rem; color: #fff; letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 2rem; }
+  .f-logo { display: block; height: 3.4rem; width: auto; margin-bottom: 1rem; }
   .f-text { font-size: 1rem; max-width: 24em; }
   .f-head { color: #fff; font-weight: 700; margin-bottom: 0.6rem; }
   ul { list-style: none; padding: 0; margin: 0; font-size: 1rem; }
@@ -50,6 +60,6 @@ const year = new Date().getFullYear();
   a { color: #d7dfe6; text-decoration: none; }
   a:hover { color: var(--amber); text-decoration: underline; }
   .legal { display: flex; gap: 1.5rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 2.5rem; padding-top: 1.2rem; font-size: 0.95rem; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 </style>

@@ -1,6 +1,8 @@
 ---
 import { u } from '../lib/url';
 import { services } from '../data/services';
+import { solutions } from '../data/solutions';
+import { products, productGroups, productUrl } from '../data/products';
 const byslug = (s: string) => services.find((x) => x.slug === s)!;
 const groups = [
   { title: 'AI 與自動化', items: [byslug('ai-transformation'), byslug('automation')] },
@@ -13,8 +15,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href={u('/')} aria-label="史特林有限公司 首頁">
-      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1E2A44"/><path d="M14 22h22a8 8 0 0 1 0 16H28a8 8 0 0 0 0 16h22" fill="none" stroke="#F6B400" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="22" r="5" fill="#fff"/></svg>
-      <span class="logo-text"><strong>史特林有限公司</strong><span>STERIN</span></span>
+      <img src={u('/images/logo.png')} alt="" width="1013" height="306" />
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">選單</button>
     <nav id="site-nav" class="nav" aria-label="主要導覽">
@@ -42,7 +43,31 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
             </div>
           </div>
         </li>
-        <li><a href={u('/products/')} aria-current={isActive('/products/') ? 'page' : undefined}>解決方案產品</a></li>
+        <li class="has-mega">
+          <a href={u('/products/')} aria-current={isActive('/products/') ? 'page' : undefined}>解決方案產品<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <div class="mega">
+            <div class="mega-cols prod">
+              <div>
+                <p class="g-title">JDE 解決方案</p>
+                <div class="jde">
+                  <a class="m-item" href={u('/products/jde/')}><span class="m-name">JDE 方案總覽</span></a>
+                  {solutions.map((s) => <a class="m-item" href={u(`/products/jde/${s.slug}/`)}><span class="m-name">{s.name.replace('JDE ', '')}</span></a>)}
+                </div>
+              </div>
+              {productGroups.map((g) => (
+                <div>
+                  <p class="g-title">{g.name}代理產品</p>
+                  {products.filter((p) => p.group === g.name).map((p) => (
+                    <a class="m-item" href={u(productUrl(p))}>
+                      <span class="m-name">{p.name}</span>
+                      <span class="m-desc">{p.category}</span>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </li>
         <li><a href={u('/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>最新消息</a></li>
         <li><a href={u('/about/')} aria-current={isActive('/about/') ? 'page' : undefined}>關於史特林</a></li>
         <li class="cta-li"><a class="btn btn-primary nav-cta" href={u('/contact/')}>聯絡我們</a></li>
@@ -64,10 +89,8 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
 <style>
   .site-header { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.75rem; gap: 1rem; }
-  .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-  .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
-  .logo-text strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 900; letter-spacing: 0.06em; }
-  .logo-text span { font-size: 0.8rem; letter-spacing: 0.3em; color: var(--ink-soft); }
+  .logo { flex: none; }
+  .logo img { display: block; height: 3rem; width: auto; }
   .top { list-style: none; display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
   .top > li > a:not(.btn) { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.6rem 0.85rem; position: relative; }
   .top > li > a[aria-current='page']::after { content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.2rem; height: 3px; border-radius: 3px; background: var(--gold); }
@@ -78,6 +101,9 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
   .mega { position: absolute; left: 50%; top: 100%; transform: translateX(-42%); width: 46rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: 0 24px 60px rgba(30,42,68,0.16); padding: 1.6rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
   .has-mega:hover .mega, .has-mega:focus-within .mega { opacity: 1; visibility: visible; }
   .mega-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .mega-cols.prod { grid-template-columns: 1.5fr 1fr 1fr; }
+  .jde { display: grid; grid-template-columns: 1fr 1fr; }
+  .jde .m-item { padding-block: 0.45rem; }
   .g-title { font-weight: 700; font-size: 0.95rem; color: var(--gold-deep); margin: 0 0 0.4rem 0.6rem; letter-spacing: 0.08em; }
   .m-item { display: flex; flex-direction: column; padding: 0.6rem; border-radius: var(--radius-s); text-decoration: none; color: var(--ink); line-height: 1.45; }
   .m-item:hover { background: var(--gold-soft); color: var(--ink); }
@@ -88,6 +114,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
   .mega-foot span { font-size: 0.95rem; color: var(--ink-soft); }
   .mega-foot .btn { padding: 0.55rem 1.2rem; font-size: 1rem; flex: none; }
 
+  @media (max-width: 1240px) { .has-mega + .has-mega .mega { transform: translateX(-60%); } }
   .menu-btn { display: none; font: inherit; font-weight: 700; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 0.3rem 1rem; color: var(--ink); }
   @media (max-width: 960px) {
     .menu-btn { display: block; }
@@ -96,8 +123,8 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
     .top { flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 1.25rem 1.25rem; }
     .top > li > a:not(.btn) { display: flex; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
     .top > li > a[aria-current='page']::after { display: none; }
-    .mega { position: static; transform: none; width: auto; opacity: 1; visibility: visible; box-shadow: none; border: 0; padding: 0.4rem 0 0.8rem; }
-    .mega-cols { grid-template-columns: 1fr; gap: 0.4rem; }
+    .mega, .has-mega + .has-mega .mega { position: static; transform: none; width: auto; opacity: 1; visibility: visible; box-shadow: none; border: 0; padding: 0.4rem 0 0.8rem; }
+    .mega-cols, .mega-cols.prod { grid-template-columns: 1fr; gap: 0.4rem; }
     .mega-foot { display: none; }
     .nav-cta { margin: 1rem 0 0; width: 100%; }
   }

@@ -2,7 +2,8 @@
 import { INTEGRATIONS, CONTACT } from '../config';
 import { services } from '../data/services';
 import { products } from '../data/products';
-const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導', ...products.map((p) => p.name), '其他'];
+import { solutions, JDE_ASSESSMENT } from '../data/solutions';
+const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導', JDE_ASSESSMENT, ...solutions.map((s) => s.name), ...products.map((p) => p.name), '其他'];
 ---
 <form class="cform" data-webhook={INTEGRATIONS.n8nLeadWebhook} data-email={CONTACT.email} novalidate>
   <div class="row2">

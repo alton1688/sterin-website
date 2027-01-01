@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
 import { services, type Service } from '../../data/services';
-import { products } from '../../data/products';
+import { solutions } from '../../data/solutions';
+import { products, productUrl } from '../../data/products';
 import { SITE } from '../../config';
 import { u, abs } from '../../lib/url';
 import { faqSchema, breadcrumbSchema } from '../../lib/schema';
@@ -45,7 +46,8 @@ const serviceSchema = {
           <>
             <h2>相關解決方案</h2>
             <ul class="rel">
-              {related.map((p) => <li><strong>{p.name}</strong>：{p.what}</li>)}
+              {s.slug === 'system-integration' && <li><strong><a href={u('/products/jde/')}>JDE 全方位解決方案</a></strong>：{solutions.map((x) => x.name.replace('JDE ', '')).join('、')}。</li>}
+              {related.map((p) => <li><strong><a href={u(productUrl(p))}>{p.name}</a></strong>：{p.what}</li>)}
             </ul>
             <p><a href={u('/products/')}>查看全部解決方案產品</a></p>
           </>

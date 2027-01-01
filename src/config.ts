@@ -13,6 +13,8 @@ export const SITE = {
   founder: '鄭迦聲 (Alton)',
   founderName: '鄭迦聲',
   founderEnglish: 'Alton Cheng',
+  taxId: '50835420',
+  address: '台中市大里區德芳南路 201 號 22 樓之 3',
   region: '台中市',
   country: 'TW',
   areaServed: ['台灣', '中國大陸', '東南亞'],
@@ -31,7 +33,7 @@ export const CONTACT = {
   messengerUrl: 'https://m.me/alton1688',
   facebookUrl: 'https://www.facebook.com/alton1688/',
   youtubeUrl: 'https://www.youtube.com/@altoncheng1688',
-  linkedinUrl: '', // 填入你的 LinkedIn 個人頁網址後，頁尾會自動顯示
+  linkedinUrl: 'https://www.linkedin.com/in/altonzheng1688',
 };
 
 // 自動化與客戶追蹤
