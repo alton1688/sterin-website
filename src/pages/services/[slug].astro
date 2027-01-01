@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import { videosOn } from '../../data/videos';
 import Faq from '../../components/Faq.astro';
 import { services, type Service } from '../../data/services';
 import { solutions } from '../../data/solutions';
@@ -13,6 +15,7 @@ export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
+const vids = videosOn(s.slug);
 const related = products.filter((p) => p.service === s.slug);
 const others = services.filter((x) => x.slug !== s.slug);
 
@@ -27,7 +30,7 @@ const serviceSchema = {
   url: abs(`/services/${s.slug}/`),
 };
 ---
-<Base title={s.name} description={s.short}
+<Base title={s.seo.title} description={s.seo.desc}
   jsonLd={[serviceSchema, faqSchema(s.faqs), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '服務項目', url: abs('/services/') }, { name: s.name, url: abs(`/services/${s.slug}/`) }])]}>
   <PageHead title={s.name} lede={s.short} crumbs={[{ name: '服務項目', href: '/services/' }, { name: s.name, href: `/services/${s.slug}/` }]}>
     <a class="btn btn-primary" style="margin-top:1rem" href={u(`/contact/?topic=${encodeURIComponent(s.name)}`)}>諮詢這項服務</a>
@@ -50,6 +53,12 @@ const serviceSchema = {
               {related.map((p) => <li><strong><a href={u(productUrl(p))}>{p.name}</a></strong>：{p.what}</li>)}
             </ul>
             <p><a href={u('/products/')}>查看全部解決方案產品</a></p>
+          </>
+        )}
+        {vids.length > 0 && (
+          <>
+            <h2>相關影片</h2>
+            <VideoGrid items={vids} />
           </>
         )}
         <h2>常見問題</h2>

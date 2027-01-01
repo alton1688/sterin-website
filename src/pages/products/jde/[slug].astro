@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import VideoGrid from '../../../components/VideoGrid.astro';
+import { videosOn } from '../../../data/videos';
 import SolutionCards from '../../../components/SolutionCards.astro';
 import { solutions, type Solution } from '../../../data/solutions';
 import { u, abs } from '../../../lib/url';
@@ -14,6 +16,7 @@ const url = `/products/jde/${s.slug}/`;
 const phone = s.images.length > 0 && s.images[0].h > s.images[0].w;
 const at = solutions.indexOf(s);
 const others = [1, 2, 3].map((n) => solutions[(at + n) % solutions.length]);
+const vids = videosOn(s.slug);
 const contact = u(`/contact/?topic=${encodeURIComponent(s.name)}`);
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short,
@@ -21,7 +24,7 @@ const schema = {
   ...(s.images[0] && { image: abs(s.images[0].src) }),
 };
 ---
-<Base title={s.name} description={s.short}
+<Base title={`${s.name}：Oracle JD Edwards 方案`} description={s.short}
   jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: 'JDE 全方位解決方案', url: abs('/products/jde/') }, { name: s.name, url: abs(url) }])]}>
   <PageHead title={s.head} lede={s.short} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: 'JDE 全方位解決方案', href: '/products/jde/' }, { name: s.name, href: url }]}>
     <a class="btn btn-primary" style="margin-top:1rem" href={contact}>預約示範</a>
@@ -52,6 +55,15 @@ const schema = {
       {s.source && <p class="src">{s.source}</p>}
     </div>
   </section>
+
+  {vids.length > 0 && (
+    <section class="section vids-sec">
+      <div class="wrap">
+        <h2>相關影片</h2>
+        <VideoGrid items={vids} />
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="wrap">
@@ -87,6 +99,7 @@ const schema = {
   dd { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; line-height: 1.5; }
   .confirm { margin: 0; }
   .src { color: var(--ink-soft); font-size: 1rem; margin: 0.6rem 0 0; }
+  .vids-sec { border-bottom: 1px solid var(--line); }
   .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
   .head-row h2 { margin: 0; font-size: 1.8rem; }
   @media (max-width: 960px) { .phone { grid-template-columns: 1fr; gap: 2.5rem; } dl { grid-template-columns: 1fr 1fr; } }

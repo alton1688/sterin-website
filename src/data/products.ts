@@ -3,7 +3,7 @@
 export interface ProductDetail {
   head: string;
   intro: string;
-  site: string; // 原廠官網
+  site?: string; // 原廠官網
   capTitle: string;
   caps: { t: string; d: string }[];
   plans?: { name: string; price: string; fit: string; items: string[] }[];
@@ -171,6 +171,24 @@ export const products: Product[] = [
     what: '針對 Oracle JD Edwards 的歷史資料清除與封存工具，協助控制資料庫成長、改善效能。',
     useCases: ['JDE 資料庫過大、批次作業變慢', '升級前的資料瘦身', '歷史資料保存與查詢需求'],
     service: 'system-integration',
+    detail: {
+      head: 'JDE 越跑越慢？先把歷史資料清除與封存',
+      intro: 'Purge-it! 是專為 Oracle JD Edwards 打造的資料清除與歸檔方案，以 JDE 原生工具開發，安裝後就像 JDE 的一個模組，沿用標準操作介面，不需加購硬體或其他軟體。',
+      capTitle: '導入後的改變',
+      caps: [
+        { t: '效能', d: '資料量變小，備份與測試環境還原更快，報表更容易在批次時段內跑完。' },
+        { t: '升級與上雲', d: '升級新版 JDE 時不必搬遷大量低價值的舊資料，也降低雲端儲存成本與風險。' },
+        { t: '歸檔規則自動化', d: '設定好歸檔規則後自動執行，讓 JDE 系統自我維護。' },
+        { t: '客製資料也能歸檔', d: '透過 Custom Module 自訂規則，EDI、出貨與客製資料表也能一起處理。' },
+      ],
+      services: [
+        { t: '資料庫健檢', d: '找出成長最快、占用最多空間的資料表，評估可以清除或封存的範圍。' },
+        { t: '歸檔規則規劃', d: '與財會、稽核與 IT 確認保存年限、查詢需求與執行順序。' },
+        { t: '測試環境驗證', d: '先在測試環境執行，核對清除前後的資料與報表，再排入正式環境。' },
+        { t: '上線與移交', d: '設定排程並交付操作文件，讓內部人員能自行維護。' },
+      ],
+      pair: { slug: 'magic-xpi', t: 'JDE 還要和其他系統交換資料？', d: '資料整理乾淨後，可以用 Magic xpi 串接 JDE 與 MES、CRM、電商等周邊系統。' },
+    },
   },
 ];
 

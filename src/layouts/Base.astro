@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, image = SITE.defaultOgImage, type = 'website', jsonLd = [], noindex = false } = Astro.props;
-const pageTitle = title ? `${title}｜${SITE.fullName}` : `${SITE.fullName}｜AI 轉型、流程自動化、資安與 ESG 顧問`;
+const pageTitle = title ? `${title}｜${SITE.fullName}` : `AI 導入顧問・企業 AI 內訓・ERP 整合｜${SITE.fullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = image.startsWith('http') ? image : abs(image);
 
@@ -39,7 +39,7 @@ const baseGraph = [
     areaServed: SITE.areaServed,
     founder: { '@id': abs('/about/#person') },
     sameAs,
-    knowsAbout: ['AI Agent', '生成式 AI 導入', 'RPA', 'n8n', 'Oracle JD Edwards', 'Magic xpi', 'Cisco Duo', 'Datawiza', '零信任資安', 'ISO 27001', 'ISO 14064-1', 'ISO 14067', 'CBAM', '政府補助計畫'],
+    knowsAbout: ['AI 導入', 'AI 轉型', '企業 AI 內訓', 'AI Agent', '生成式 AI 導入', '地端 AI', '發票辨識 OCR', 'Power Automate Desktop', 'RPA', 'n8n', 'Oracle JD Edwards', 'Magic xpi', 'Cisco Duo', 'Datawiza', '零信任資安', 'MFA 多因素驗證', 'SSO 單一登入', 'ISO 27001', 'CMMC', '碳盤查', 'ISO 14064-1', 'ISO 14067', 'CBAM', '政府補助計畫'],
   },
   {
     '@context': 'https://schema.org',
@@ -61,6 +61,7 @@ const graph = [...baseGraph, ...jsonLd];
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {INTEGRATIONS.googleSiteVerification && <meta name="google-site-verification" content={INTEGRATIONS.googleSiteVerification} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-96.png')} />
     <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />

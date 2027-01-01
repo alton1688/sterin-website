@@ -68,6 +68,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
             </div>
           </div>
         </li>
+        <li><a href={u('/videos/')} aria-current={isActive('/videos/') ? 'page' : undefined}>影音教學</a></li>
         <li><a href={u('/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>最新消息</a></li>
         <li><a href={u('/about/')} aria-current={isActive('/about/') ? 'page' : undefined}>關於史特林</a></li>
         <li class="cta-li"><a class="btn btn-primary nav-cta" href={u('/contact/')}>聯絡我們</a></li>
@@ -92,6 +93,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
   .logo { flex: none; }
   .logo img { display: block; height: 3rem; width: auto; }
   .top { list-style: none; display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
+  .top > li > a { white-space: nowrap; }
   .top > li > a:not(.btn) { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.6rem 0.85rem; position: relative; }
   .top > li > a[aria-current='page']::after { content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.2rem; height: 3px; border-radius: 3px; background: var(--gold); }
   .top > li > a:not(.btn):hover { color: var(--gold-deep); }
@@ -116,7 +118,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
 
   @media (max-width: 1240px) { .has-mega + .has-mega .mega { transform: translateX(-60%); } }
   .menu-btn { display: none; font: inherit; font-weight: 700; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 0.3rem 1rem; color: var(--ink); }
-  @media (max-width: 960px) {
+  @media (max-width: 1100px) {
     .menu-btn { display: block; }
     .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100vh - 4.75rem); overflow-y: auto; }
     .nav.open { display: block; }

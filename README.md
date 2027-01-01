@@ -36,6 +36,8 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
 - `src/config.ts`：公司名稱、聯絡方式、LINE／WhatsApp／WeChat、n8n Webhook、HubSpot ID、GA4
 - `src/data/services.ts`：服務項目內容與 FAQ
 - `src/data/products.ts`：代理產品（有 `detail` 的產品會自動產生介紹頁 `/products/<slug>/`）
+- `src/data/videos.ts`：YouTube 影片清單，以及每支影片要嵌入哪些頁面
+- 培訓照片：在 Pages CMS「培訓照片」上傳，首頁與關於頁會自動出現
 - `src/data/solutions.ts`：JDE 解決方案（每項自動產生 `/products/jde/<slug>/`），畫面圖片放在 `public/images/solutions/`
 - `public/images/logo.png`、`logo-white.png`：網站 logo（淺色底／深色底）
 

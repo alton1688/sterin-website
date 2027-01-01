@@ -22,4 +22,15 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+// 企業內訓與授課照片：顯示在首頁與關於史特林
+const gallery = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/gallery' }),
+  schema: z.object({
+    caption: z.string(),
+    photo: z.string(),
+    date: z.coerce.date(),
+    home: z.preprocess(blank, z.boolean().default(true)),
+  }),
+});
+
+export const collections = { news, gallery };

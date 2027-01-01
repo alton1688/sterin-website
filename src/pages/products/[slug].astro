@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import { videosOn } from '../../data/videos';
 import { products, productUrl, type Product, type ProductDetail } from '../../data/products';
 import { services } from '../../data/services';
 import { u, abs } from '../../lib/url';
@@ -14,6 +16,7 @@ const d = p.detail as ProductDetail;
 const url = productUrl(p);
 const svc = services.find((s) => s.slug === p.service);
 const pair = products.find((x) => x.slug === d.pair.slug)!;
+const vids = videosOn(p.slug);
 const contact = u(`/contact/?topic=${encodeURIComponent(p.name)}`);
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} 代理與導入`, description: p.what,
@@ -26,7 +29,7 @@ const schema = {
     <p class="measure">{d.intro}</p>
     <div class="cta">
       <a class="btn btn-primary" href={contact}>預約示範與報價</a>
-      <a class="btn btn-ghost" href={d.site} target="_blank" rel="noopener">原廠官網</a>
+      {d.site && <a class="btn btn-ghost" href={d.site} target="_blank" rel="noopener">原廠官網</a>}
     </div>
   </PageHead>
 
@@ -86,6 +89,15 @@ const schema = {
       </aside>
     </div>
   </section>
+
+  {vids.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>相關影片</h2>
+        <VideoGrid items={vids} />
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>

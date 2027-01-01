@@ -46,6 +46,8 @@ export const INTEGRATIONS = {
   hubspotPortalId: '',
   // Google Analytics 4 評估 ID，例：G-XXXXXXX（選填）
   ga4Id: '',
+  // Google Search Console 驗證碼（HTML 標記裡 content="..." 的內容）
+  googleSiteVerification: '',
 };
 
 // GitHub 儲存庫（文章管理頁 /admin/ 使用）

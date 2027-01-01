@@ -1,0 +1,36 @@
+---
+// 培訓照片：資料來自 src/content/gallery（可在 Pages CMS「培訓照片」上傳），沒有照片時整區不顯示
+import { getCollection } from 'astro:content';
+import { u } from '../lib/url';
+interface Props { home?: boolean; limit?: number }
+const { home = false, limit = 99 } = Astro.props;
+const items = (await getCollection('gallery', ({ data }) => !home || data.home))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, limit);
+---
+{items.length > 0 && (
+  <section class="section photos" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="photos-h">企業內訓與授課現場</h2>
+        {home && <a class="btn btn-ghost" href={u('/about/#photos-h')}>看更多照片</a>}
+      </div>
+      <ul>
+        {items.map(({ data: d }) => (
+          <li><figure><img src={u(d.photo)} alt={d.caption} loading="lazy" /><figcaption>{d.caption}</figcaption></figure></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .photos { background: #fff; border-block: 1px solid var(--line); }
+  #photos-h { margin: 0; scroll-margin-top: 6rem; }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.4rem; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; background: var(--mist); }
+  figcaption { margin-top: 0.7rem; line-height: 1.6; color: var(--ink-soft); }
+  @media (max-width: 860px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { ul { grid-template-columns: 1fr; } }
+</style>

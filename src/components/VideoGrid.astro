@@ -1,0 +1,49 @@
+---
+// 影片列：先顯示縮圖，點擊後才載入 YouTube 播放器（網頁較快，也不會先放追蹤 Cookie）
+import type { Video } from '../data/videos';
+interface Props { items: Video[] }
+const { items } = Astro.props;
+---
+<ul class:list={['vids', { one: items.length === 1, two: items.length === 2 }]}>
+  {items.map((v) => (
+    <li>
+      <a class="vid" href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} data-title={v.title} target="_blank" rel="noopener" aria-label={`播放影片：${v.title}`}>
+        <img src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" />
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f6b400" /><path d="M26 20l20 12-20 12z" fill="#172036" /></svg>
+        {v.len && <span class="len">{v.len}</span>}
+      </a>
+      <p>{v.title}</p>
+    </li>
+  ))}
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.title = a.dataset.title || '';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.className = 'yt-frame';
+    a.replaceWith(f);
+    f.focus();
+  }));
+</script>
+
+<style>
+  .vids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 1.4rem; text-align: left; }
+  .vids.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vids.one { grid-template-columns: minmax(0, 44rem); }
+  .vid { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--navy); }
+  .vid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vid svg { position: absolute; inset: 0; margin: auto; filter: drop-shadow(0 4px 14px rgba(23,32,54,0.45)); }
+  .vid:hover svg { scale: 1.08; }
+  .len { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(23,32,54,0.88); color: #fff; font-size: 0.95rem; line-height: 1.5; padding: 0 0.5rem; border-radius: 6px; }
+  .vids :global(.yt-frame) { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 14px; }
+  .vids p { margin: 0.8rem 0 0; font-weight: 700; line-height: 1.6; }
+  @media (max-width: 860px) { .vids, .vids.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .vids, .vids.two { grid-template-columns: 1fr; } }
+</style>

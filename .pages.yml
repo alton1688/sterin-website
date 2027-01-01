@@ -1,8 +1,15 @@
 # Pages CMS 後台設定（https://app.pagescms.org 以 GitHub 帳號登入即可使用）
 media:
-  input: public/images/news
-  output: /images/news
-  rename: safe
+  - name: news
+    label: 文章圖片
+    input: public/images/news
+    output: /images/news
+    rename: safe
+  - name: training
+    label: 培訓照片檔案
+    input: public/images/training
+    output: /images/training
+    rename: safe
 
 content:
   - name: news
@@ -34,3 +41,20 @@ content:
       - { name: youtube, label: YouTube 影片網址（選填，會自動嵌入）, type: string }
       - { name: draft, label: 草稿（勾選後不會公開）, type: boolean, default: false }
       - { name: body, label: 內文, type: rich-text }
+  - name: gallery
+    label: 培訓照片
+    type: collection
+    path: src/content/gallery
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [caption, date, home]
+      primary: caption
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: photo, label: 照片, description: '橫式照片效果最好。公開前請確認學員或企業同意露出。', type: image, required: true, options: { media: training, maxsize: 5MB, extensions: [jpg, jpeg, png, webp] } }
+      - { name: caption, label: 說明文字, description: '例如：金屬加工業 AI 應用內訓。會顯示在照片下方，也讓搜尋引擎看得懂。', type: string, required: true }
+      - { name: date, label: 授課日期, type: date, required: true }
+      - { name: home, label: 顯示在首頁（最多顯示最新 6 張）, type: boolean, default: true }

@@ -2,6 +2,7 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE, CONTACT } from '../config';
 import { services, subsidyNote } from '../data/services';
+import { videos } from '../data/videos';
 import { solutions } from '../data/solutions';
 import { products, productUrl } from '../data/products';
 import { abs, excerpt } from '../lib/url';
@@ -35,7 +36,11 @@ ${products.map((p) => `- [${p.name}](${abs(productUrl(p), s)})（${p.vendor}，$
 ## 最新文章
 ${posts.slice(0, 20).map((p) => `- [${p.data.title}](${abs(`/news/${p.id}/`, s)})：${excerpt(p.data.description)}`).join('\n')}
 
+## 影音教學
+${videos.map((v) => `- [${v.title}](https://www.youtube.com/watch?v=${v.id})`).join('\n')}
+
 ## 其他
+- [影音教學](${abs('/videos/', s)})
 - [關於我們](${abs('/about/', s)})
 - [YouTube 免費教學](${CONTACT.youtubeUrl})
 `;
