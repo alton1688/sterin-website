@@ -42,6 +42,9 @@ export const INTEGRATIONS = {
   // 例：https://n8n.your-domain.com/webhook/sterin-lead
   // 空白時，表單會改為開啟 Email 草稿，網站仍可正常運作
   n8nLeadWebhook: '',
+  // Web3Forms Access Key（https://web3forms.com 申請，可公開）：表單內容直接寄到申請時填的信箱
+  // 已填 n8nLeadWebhook 時以 n8n 優先；兩者都空白時，表單改為開啟 Email 草稿
+  web3formsKey: '',
   // HubSpot Portal ID（Settings → Account details），填入後會載入 HubSpot 訪客追蹤碼
   hubspotPortalId: '',
   // Google Analytics 4 評估 ID，例：G-XXXXXXX（選填）

@@ -5,7 +5,7 @@ import { products } from '../data/products';
 import { solutions, JDE_ASSESSMENT } from '../data/solutions';
 const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導', JDE_ASSESSMENT, ...solutions.map((s) => s.name), ...products.map((p) => p.name), '其他'];
 ---
-<form class="cform" data-webhook={INTEGRATIONS.n8nLeadWebhook} data-email={CONTACT.email} novalidate>
+<form class="cform" data-webhook={INTEGRATIONS.n8nLeadWebhook} data-web3forms={INTEGRATIONS.web3formsKey} data-email={CONTACT.email} novalidate>
   <div class="row2">
     <label><span class="lb">姓名 <em>必填</em></span><input name="name" autocomplete="name" required /></label>
     <label><span class="lb">公司名稱</span><input name="company" autocomplete="organization" /></label>
@@ -73,26 +73,42 @@ const topics = [...services.map((s) => s.name), '政府補助計畫申請輔導'
         if (hutk) data.hubspotutk = hutk[1];
       } catch { /* ignore */ }
 
-      const webhook = form.dataset.webhook;
-      if (!webhook) {
-        // 尚未設定 n8n：改開 Email 草稿
-        const body = Object.entries(data).filter(([k]) => !['utm', 'consent'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
+      // 送出失敗或尚未設定寄送服務時，改用 Email 草稿
+      const labels: Record<string, string> = { name: '姓名', company: '公司名稱', email: 'Email', phone: '電話', line_id: 'LINE ID', topic: '想諮詢的項目', company_size: '公司規模', message: '想解決的問題' };
+      const filled = Object.entries(labels).filter(([k]) => data[k]).map(([k, label]) => [label, String(data[k])]);
+      const subject = `官網諮詢：${data.topic}｜${data.company || data.name}`;
+      const mailto = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(filled.map(([l, v]) => `${l}：${v}`).join('\n'))}`;
+
+      const { webhook, web3forms } = form.dataset;
+      if (!webhook && !web3forms) {
         (window as any).gtag?.('event', 'contact_form_email', { topic: data.topic });
-        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('官網諮詢：' + data.topic)}&body=${encodeURIComponent(body)}`;
+        location.href = mailto;
         status.textContent = '已開啟 Email 草稿，寄出後我們會盡快回覆。';
         return;
       }
       btn.disabled = true;
       btn.textContent = '送出中…';
       try {
-        const res = await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error(String(res.status));
+        const payload = webhook ? data : {
+          access_key: web3forms, subject, from_name: '史特林官網', replyto: data.email,
+          ...Object.fromEntries(filled),
+          來源頁面: data.page, 進站頁面: data.landing_page, 來自網站: data.referrer, 廣告參數: Object.values(data.utm || {}).join(' / '),
+        };
+        const res = await fetch(webhook || 'https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000),
+        });
+        if (!res.ok || (!webhook && !(await res.json()).success)) throw new Error(String(res.status));
         form.reset();
         status.textContent = '已收到你的諮詢，我們會在一個工作天內回覆。急件請直接用右下角的 LINE 聯絡。';
         status.classList.add('ok');
         (window as any).gtag?.('event', 'generate_lead', { topic: data.topic });
       } catch {
-        status.textContent = '目前無法送出表單，請改用 Email 或右下角的 LINE 與我們聯絡。';
+        // 保留已填內容，並提供已帶入內容的 Email 連結
+        status.textContent = '目前無法送出，你填的內容還在。請再試一次，或';
+        const a = document.createElement('a');
+        a.href = mailto;
+        a.textContent = '改用 Email 寄出';
+        status.append(a, '，也可以用右下角的 LINE 聯絡。');
         status.classList.add('err');
       } finally {
         btn.disabled = false;
