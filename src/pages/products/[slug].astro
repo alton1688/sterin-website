@@ -16,7 +16,7 @@ const d = p.detail as ProductDetail;
 const url = productUrl(p);
 const svc = services.find((s) => s.slug === p.service);
 const pair = products.find((x) => x.slug === d.pair.slug)!;
-const role = p.partner === false ? '導入顧問' : '代理與導入';
+const role = p.role ?? '代理與導入';
 const vids = videosOn(p.slug);
 const contact = u(`/contact/?topic=${encodeURIComponent(p.name)}`);
 const schema = {

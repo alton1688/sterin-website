@@ -1,4 +1,4 @@
-// 代理與導入產品（partner: false 表示只提供導入顧問，不標示為代理）
+// 代理與導入產品（用 role 標示與原廠的合作身分）
 // 有 detail 的產品會自動產生一頁：/products/<slug>/
 export interface ProductDetail {
   head: string;
@@ -18,7 +18,7 @@ export interface Product {
   slug: string;
   group: '資安類' | '應用類';
   name: string;
-  partner?: boolean; // false＝非代理商，頁面只寫「導入顧問」
+  role?: string; // 頁面標題上的身分，未填為「代理與導入」
   vendor: string;
   category: string;
   what: string;
@@ -134,7 +134,7 @@ export const products: Product[] = [
     slug: 'ragic',
     group: '應用類',
     name: 'Ragic',
-    partner: false,
+    role: '合作夥伴，建置與導入',
     vendor: '立即科技',
     category: 'No Code 雲端資料庫與 AI Agent',
     what: '像 Excel 一樣操作的雲端資料庫，不寫程式就能做出進銷存、CRM、簽核與現場回報系統，並內建 AI 協助建表、搜尋與分析。',
@@ -142,7 +142,7 @@ export const products: Product[] = [
     service: 'system-integration',
     detail: {
       head: '會用 Excel，就能做出自己的企業系統',
-      intro: 'Ragic 是台灣立即科技開發的 No Code 雲端資料庫。介面和試算表相似，由最懂流程的同仁自己設計表單；從簡單的通訊錄到完整的進銷存 ERP，都能在同一個平台上逐步擴充。',
+      intro: '史特林是 Ragic 合作夥伴，協助企業建置與導入。Ragic 是台灣立即科技開發的 No Code 雲端資料庫，介面和試算表相似，由最懂流程的同仁自己設計表單；從簡單的通訊錄到完整的進銷存 ERP，都能在同一個平台上逐步擴充。',
       site: 'https://www.ragic.com/intl/zh-TW/home',
       capTitle: '適合拿來解決什麼',
       caps: [
@@ -157,7 +157,7 @@ export const products: Product[] = [
         { name: '專業版', price: '$19', fit: '依自己的流程建立系統', items: ['不限客製化表單數', '不限資料筆數', '可選私有主機版本（10 人起、年付）'] },
         { name: '企業版', price: '$550', unit: '美元／月（含 10 人）', fit: '需要單一登入與獨立伺服器', items: ['單一登入與獨立伺服器', '提供測試環境', '雲端服務水準協議'] },
       ],
-      plansNote: '以上為 Ragic 官網 2027 年 1 月公開的未稅美金定價，另有適合大量人員的無限使用者方案，實際以原廠最新公告為準。導入顧問服務另行報價。',
+      plansNote: '以上為 Ragic 官網 2027 年 1 月公開的未稅美金定價，另有適合大量人員的無限使用者方案，實際以原廠最新公告為準。建置與導入服務另行報價。',
       cases: [
         { n: '台北市政府', d: '27 個機關快速電子化，原廠公布節省約 6,000 萬台幣 IT 預算' },
         { n: '屋頂修繕公司', d: '從 Salesforce 轉換到 Ragic，原廠公布節省約 600 萬台幣預算' },
@@ -165,10 +165,10 @@ export const products: Product[] = [
       ],
       casesNote: '資料來源：Ragic 官網公開案例，並非史特林的導入專案；實際成效依企業環境而異。',
       services: [
-        { t: '流程盤點與表單設計', d: '找出最適合先電子化的流程，規劃欄位、表單關聯與權限，避免把混亂的 Excel 原封不動搬上雲端。' },
-        { t: 'Excel 資料整理與匯入', d: '清理重複與格式不一的舊資料，再匯入 Ragic 並核對筆數與金額。' },
-        { t: '與 ERP、n8n 串接', d: '透過 API 或 n8n，讓 Ragic 和既有 ERP、LINE、Email 等工具交換資料。' },
-        { t: '內部人員培訓', d: '教會承辦同仁自己修改表單與報表，之後調整流程不必每次找廠商。' },
+        { t: '需求訪談與規劃', d: '了解現有表單與流程，選出最適合先電子化的項目，規劃欄位、表單關聯與權限。' },
+        { t: '系統建置', d: '在 Ragic 建立表單、簽核流程、報表與通知，依實際使用情形調整。' },
+        { t: '資料匯入', d: '整理既有 Excel 資料後匯入 Ragic，並核對筆數與關鍵欄位。' },
+        { t: '上線導入', d: '陪同部門試用與修正，帶使用者熟悉操作後正式上線。' },
       ],
       pair: { slug: 'magic-xpi', t: '要串接 JDE、SAP 等大型系統？', d: '資料量大、系統多或需要地端部署時，可以用 Magic xpi 負責整合，Ragic 專心處理前端表單與簽核。' },
     },
