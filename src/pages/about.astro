@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import TrainingPhotos from '../components/TrainingPhotos.astro';
+import { projects, talks } from '../data/experience';
 import { CONTACT, SITE } from '../config';
 import { u, abs } from '../lib/url';
 import { breadcrumbSchema } from '../lib/schema';
@@ -57,7 +58,27 @@ const timeline = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="experience">
+    <div class="wrap">
+      <h2>創辦人的實務經驗</h2>
+      <p class="measure">以下是 Alton 參與過的專案。為保護客戶，只列出數量與類型，不公開公司名稱。</p>
+      <ul class="exp">
+        {projects.map((x) => (
+          <li>
+            <h3>{x.t}</h3>
+            <p class="num"><b>{x.n}</b> {x.unit}</p>
+            <ul>{x.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <h2 class="tk">演講與座談</h2>
+      <ul class="talks">
+        {talks.map((x) => <li><time datetime={x.d}>{x.d.replace('-', ' 年 ').replace(' 0', ' ')} 月</time><strong>{x.t}</strong><span>{x.o}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section creds">
     <div class="wrap two">
       <div>
         <h2>專業證照</h2>
@@ -105,12 +126,23 @@ const timeline = [
   .tl li { border-top: 4px solid var(--accent); padding-top: 1rem; }
   .tl h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
   .tl p { font-size: 1.02rem; color: var(--ink-soft); margin: 0; }
+  .exp { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .exp > li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.5rem 1.6rem; }
+  .exp h3 { margin: 0; font-size: 1.25rem; }
+  .num { margin: 0.2rem 0 0.6rem; color: var(--ink-soft); }
+  .num b { font-family: var(--serif); font-size: 2.8rem; line-height: 1.2; color: var(--accent-deep); }
+  .exp ul { margin: 0; padding-left: 1.2rem; line-height: 1.7; }
+  .tk { margin-top: 3.5rem; }
+  .talks { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .talks li { display: grid; grid-template-columns: 8.5rem 1fr 15rem; gap: 1.2rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .talks time, .talks span { color: var(--ink-soft); }
+  .creds { background: #fff; border-block: 1px solid var(--line); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
   .two h2 { font-size: 1.6rem; }
   .mt { margin-top: 2rem; }
   .plain { padding-left: 1.2rem; margin: 0; }
   .plain li { margin-bottom: 0.4rem; }
   .cta-band { background: var(--navy); padding: 2.5rem 0; text-align: center; }
-  @media (max-width: 860px) { .founder, .two { grid-template-columns: 1fr; } .portrait { max-width: 20rem; } .tl { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .exp { grid-template-columns: 1fr; } .talks li { grid-template-columns: 1fr; gap: 0.1rem; } .founder, .two { grid-template-columns: 1fr; } .portrait { max-width: 20rem; } .tl { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .tl { grid-template-columns: 1fr; } }
 </style>
