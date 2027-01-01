@@ -5,7 +5,7 @@ export interface Video { id: string; title: string; len: string; cat: string; on
 export const videoCats = [
   { id: 'ai', name: 'AI 導入與流程自動化', d: '中小企業 AI 導入步驟、AI Agent 觀念，以及單據自動入 ERP 的實作。',
     lists: [{ n: '企業 AI 數位轉型', id: 'PLWEZj8THAEEM' }, { n: '老闆的 AI 經營課', id: 'PLdMpm_DKYk0E' }, { n: 'AI 基礎概論', id: 'PLaGj-vP3wrQc' }] },
-  { id: 'erp', name: 'Oracle JDE 與系統整合', d: 'JDE 資料清除與封存、跨系統整合的產品實機示範。', lists: [] },
+  { id: 'erp', name: 'Oracle JDE', d: 'JDE 資料清除與封存的產品介紹。', lists: [] },
   { id: 'security', name: '零信任與 MFA 資安', d: '從老闆看得懂的資安觀念，到 Cisco Duo 與 ERP 多因素驗證實戰。',
     lists: [{ n: '零信任入門 10 集', id: 'PLMD_joewKjVM' }, { n: '老闆的資安帳本', id: 'PLSkWa2vn25LA' }, { n: '企業 Duo 實戰學習', id: 'PLF3B51j6Mens' }] },
   { id: 'esg', name: 'ESG 與碳管理', d: '碳盤查、CBAM 碳關稅、碳費與永續揭露的實務說明。',
@@ -22,7 +22,6 @@ export const videos: Video[] = [
 
   { id: 'RAFchEZOUx4', cat: 'erp', len: '24:03', title: 'JDE 越跑越慢？JD Edwards 資料庫 Purge & Archive 自動化', on: ['jde', 'system-integration', 'klik-it-purge-it'] },
   { id: 'DGhwe_GTot0', cat: 'erp', len: '16:44', title: 'JDE 標準清檔不夠用？Purge-it! 客製模組：EDI、出貨、客製表歸檔', on: ['klik-it-purge-it'] },
-  { id: 'fQqn7gbUXnU', cat: 'erp', len: '7:13', title: 'MagicTouch 整合 Salesforce、SAP、ERP 實機示範：客服、交期、庫存', on: ['magictouch', 'system-integration'] },
 
   { id: 'NCIUE56kTwM', cat: 'security', len: '13:52', title: '零信任是什麼？老闆必懂的 Zero Trust 入門', on: ['home', 'zero-trust-security'] },
   { id: 'LVSuQlreIgo', cat: 'security', len: '6:43', title: '不改一行程式，ERP 也能手機驗證：SAP、Oracle EBS 多因素驗證實戰', on: ['zero-trust-security', 'datawiza', 'sso-mfa'] },

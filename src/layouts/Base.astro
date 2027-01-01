@@ -29,7 +29,7 @@ const baseGraph = [
     name: SITE.name,
     alternateName: SITE.brand,
     url: abs('/'),
-    logo: abs('/images/logo.png'),
+    logo: abs('/images/logo-2027.png'),
     image: ogImage,
     description: SITE.description,
     email: CONTACT.email,
@@ -63,7 +63,7 @@ const graph = [...baseGraph, ...jsonLd];
     <link rel="canonical" href={canonical} />
     {INTEGRATIONS.googleSiteVerification && <meta name="google-site-verification" content={INTEGRATIONS.googleSiteVerification} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-96.png')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={u('/favicon-2027.png')} />
     <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} 最新消息`} href={u('/rss.xml')} />

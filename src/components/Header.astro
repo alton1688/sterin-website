@@ -15,7 +15,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href={u('/')} aria-label="史特林有限公司 首頁">
-      <img src={u('/images/logo.png')} alt="" width="1200" height="332" />
+      <img src={u('/images/logo-2027.png')} alt="" width="1200" height="332" />
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">選單</button>
     <nav id="site-nav" class="nav" aria-label="主要導覽">
@@ -56,7 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === u('/') || path === u
               </div>
               {productGroups.map((g) => (
                 <div>
-                  <p class="g-title">{g.name}代理產品</p>
+                  <p class="g-title">{g.name}產品</p>
                   {products.filter((p) => p.group === g.name).map((p) => (
                     <a class="m-item" href={u(productUrl(p))}>
                       <span class="m-name">{p.name}</span>

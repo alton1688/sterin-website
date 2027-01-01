@@ -6,12 +6,12 @@ import { products, productGroups, productUrl, adoption } from '../../data/produc
 import { u, abs } from '../../lib/url';
 import { breadcrumbSchema } from '../../lib/schema';
 ---
-<Base title="解決方案產品" description="JDE 全方位解決方案，以及 Cisco Duo、Datawiza、Magic xpi、MagicTouch、Klik-IT Purge-it! 代理產品：零信任身分安全、系統整合與 JDE 資料封存。"
+<Base title="解決方案產品" description="JDE 全方位解決方案，以及 Cisco Duo、Datawiza、Magic xpi、Ragic、Klik-IT Purge-it! 產品導入：零信任身分安全、系統整合與 JDE 資料封存。"
   jsonLd={[breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }])]}>
   <PageHead title="解決方案產品" lede="從授權選型、概念驗證、上線導入到教育訓練，都由同一個團隊負責。" crumbs={[{ name: '解決方案產品', href: '/products/' }]}>
     <nav class="jump" aria-label="本頁分類">
       <a class="btn btn-ghost" href="#jde">JDE 解決方案</a>
-      {productGroups.map((g) => <a class="btn btn-ghost" href={`#${g.name}`}>{g.name}代理產品</a>)}
+      {productGroups.map((g) => <a class="btn btn-ghost" href={`#${g.name}`}>{g.name}產品</a>)}
     </nav>
   </PageHead>
 
@@ -32,7 +32,7 @@ import { breadcrumbSchema } from '../../lib/schema';
   {productGroups.map((g) => (
     <section class="section group" id={g.name}>
       <div class="wrap">
-        <h2>{g.name}代理產品</h2>
+        <h2>{g.name}產品</h2>
         <p class="gd">{g.d}</p>
         <div class="plist">
           {products.filter((p) => p.group === g.name).map((p) => (
@@ -58,7 +58,7 @@ import { breadcrumbSchema } from '../../lib/schema';
 
   <section class="section white">
     <div class="wrap">
-      <h2>代理導入四步驟</h2>
+      <h2>產品導入四步驟</h2>
       <ol class="flow">{adoption.map((a, i) => <li><b>{i + 1}</b><h3>{a.t}</h3><p>{a.d}</p></li>)}</ol>
       <p class="note">產品名稱與商標屬於各原廠所有。</p>
     </div>

@@ -12,6 +12,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // 已下架的產品頁轉到新頁
+  redirects: { '/products/magictouch': `${base.replace(/\/$/, '')}/products/ragic/` },
   integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
   build: { format: 'directory' },
 });

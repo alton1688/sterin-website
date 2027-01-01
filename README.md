@@ -39,7 +39,7 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
 - `src/data/videos.ts`：YouTube 影片清單，以及每支影片要嵌入哪些頁面
 - 培訓照片：在 Pages CMS「培訓照片」上傳，首頁與關於頁會自動出現
 - `src/data/solutions.ts`：JDE 解決方案（每項自動產生 `/products/jde/<slug>/`），畫面圖片放在 `public/images/solutions/`
-- `public/images/logo.png`、`logo-white.png`：網站 logo（淺色底／深色底）
+- `public/images/logo-2027.png`、`logo-white-2027.png`（更換 logo 時請換新檔名，訪客才不會看到暫存的舊圖）：網站 logo（淺色底／深色底）
 
 創辦人照片：直接替換 `public/images/alton.webp`（正方形），首頁與關於頁會一起更新。
 

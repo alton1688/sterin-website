@@ -106,7 +106,7 @@ export const services: Service[] = [
       'JDE 行動化與 AI 輔助作業概念驗證',
       'JDE 資料清除與封存（Purge & Archive）規劃',
     ],
-    tools: ['Oracle JD Edwards', 'Magic xpi', 'MagicTouch', 'Klik-IT Purge-it!', 'REST API'],
+    tools: ['Oracle JD Edwards', 'Magic xpi', 'Ragic', 'Klik-IT Purge-it!', 'REST API'],
     fit: ['使用 Oracle JD Edwards 的企業', '多套系統需要即時同步資料的製造業與流通業', '台灣、中國大陸與東南亞據點需要整合的集團'],
     faqs: [
       {

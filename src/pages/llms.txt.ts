@@ -30,7 +30,7 @@ ${services.map((x) => `- [${x.name}](${abs(`/services/${x.slug}/`, s)})：${x.sh
 總覽：${abs('/products/jde/', s)}
 ${solutions.map((x) => `- [${x.name}](${abs(`/products/jde/${x.slug}/`, s)})：${x.short}`).join('\n')}
 
-## 代理產品
+## 代理與導入產品
 ${products.map((p) => `- [${p.name}](${abs(productUrl(p), s)})（${p.vendor}，${p.category}）：${p.what}`).join('\n')}
 
 ## 最新文章

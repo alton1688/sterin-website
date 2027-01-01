@@ -15,7 +15,7 @@ draft: false
 ## 你可以在這裡找到
 
 - **服務項目**：AI 轉型顧問與陪跑、AI Agent 與流程自動化、ERP 與系統整合、零信任資安、ESG 碳管理，以及企業內訓。
-- **解決方案產品**：Magic xpi、MagicTouch、Klik-IT Purge-it!、Cisco Duo、Datawiza。
+- **解決方案產品**：Magic xpi、Ragic、Klik-IT Purge-it!、Cisco Duo、Datawiza。
 - **最新消息與文章**：課程公告、導入心得與實務教學，會持續更新。
 
 ## 怎麼開始

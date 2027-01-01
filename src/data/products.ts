@@ -1,4 +1,4 @@
-// 代理產品：內容整理自 https://sites.google.com/view/sterin 代理產品頁
+// 代理與導入產品（partner: false 表示只提供導入顧問，不標示為代理）
 // 有 detail 的產品會自動產生一頁：/products/<slug>/
 export interface ProductDetail {
   head: string;
@@ -6,10 +6,11 @@ export interface ProductDetail {
   site?: string; // 原廠官網
   capTitle: string;
   caps: { t: string; d: string }[];
-  plans?: { name: string; price: string; fit: string; items: string[] }[];
+  plans?: { name: string; price: string; unit?: string; fit: string; items: string[] }[];
   plansNote?: string;
   lists?: { t: string; d: string }[]; // 補充資訊
   cases?: { n: string; d: string }[];
+  casesNote?: string;
   services: { t: string; d: string }[]; // 史特林交付項目
   pair: { slug: string; t: string; d: string }; // 搭配產品
 }
@@ -17,6 +18,7 @@ export interface Product {
   slug: string;
   group: '資安類' | '應用類';
   name: string;
+  partner?: boolean; // false＝非代理商，頁面只寫「導入顧問」
   vendor: string;
   category: string;
   what: string;
@@ -27,7 +29,7 @@ export interface Product {
 
 export const productGroups = [
   { name: '資安類' as const, d: '零信任身分驗證與 AI Agent 存取防護，守護員工帳號、舊版內部系統與 AI 代理人的權限邊界。' },
-  { name: '應用類' as const, d: '無程式碼系統整合、流程自動化與雲端資料中樞，打通 ERP、CRM 與各處的資料孤島。' },
+  { name: '應用類' as const, d: '無程式碼系統整合、No Code 雲端資料庫與 JDE 資料封存，打通 ERP、CRM 與各處的資料孤島。' },
 ];
 
 export const products: Product[] = [
@@ -125,41 +127,50 @@ export const products: Product[] = [
         { t: '移交與 IT 培訓', d: '訓練企業內部 IT 人員使用視覺化介面，降低對外部客製程式碼的長期依賴。' },
         { t: 'AI 數據準備與資安把關', d: '把散落各系統的資料整理成乾淨、可稽核的資料流，同時落實 ISO 27001 存取控管。' },
       ],
-      pair: { slug: 'magictouch', t: '希望免自建維運，並整合 Data Hub 與分析儀表板？', d: '想採用全託管雲端整合、資料中樞與 24/7 原廠雲端監控，可以了解 MagicTouch。' },
+      pair: { slug: 'ragic', t: '只是想把 Excel 和紙本表單電子化？', d: '不需要大型整合平台時，可以先用 Ragic 建立部門表單與簽核，之後再和 ERP 串接。' },
     },
   },
   {
-    slug: 'magictouch',
+    slug: 'ragic',
     group: '應用類',
-    name: 'MagicTouch',
-    vendor: 'Magic Software',
-    category: '雲端整合、Data Hub 與全託管維運',
-    what: 'Magic Software 推出的一站式雲端整合與資料營運平台，結合低程式碼整合、即時資料中樞、AI／ML 分析儀表板與全託管維運。',
-    useCases: ['地端系統逐步整合到雲端', '彙整跨部門資料，建立即時 KPI 儀表板', '沒有專人維運整合平台的企業'],
+    name: 'Ragic',
+    partner: false,
+    vendor: '立即科技',
+    category: 'No Code 雲端資料庫與 AI Agent',
+    what: '像 Excel 一樣操作的雲端資料庫，不寫程式就能做出進銷存、CRM、簽核與現場回報系統，並內建 AI 協助建表、搜尋與分析。',
+    useCases: ['用 Excel 管理、版本混亂的部門資料', 'ERP 沒有涵蓋的表單與簽核流程', '想先用小成本電子化的中小企業'],
     service: 'system-integration',
     detail: {
-      head: '整合、資料與營運，用同一個雲端平台管理',
-      intro: 'MagicTouch 透過單一雲端介面，整合跨系統串接、即時資料中樞（Data Hub）、AI／ML 商業分析與 24/7 全託管雲端維運，協助企業穩健推動雲端轉型。',
-      site: 'https://www.magicsoftware.com/magictouch/',
-      capTitle: '三層雲端架構',
+      head: '會用 Excel，就能做出自己的企業系統',
+      intro: 'Ragic 是台灣立即科技開發的 No Code 雲端資料庫。介面和試算表相似，由最懂流程的同仁自己設計表單；從簡單的通訊錄到完整的進銷存 ERP，都能在同一個平台上逐步擴充。',
+      site: 'https://www.ragic.com/intl/zh-TW/home',
+      capTitle: '適合拿來解決什麼',
       caps: [
-        { t: 'Integration Platform 整合層', d: '不綁定特定公有雲，支援混合環境與 100 多個預建認證連接器，以低程式碼或無程式碼方式連結地端與雲端系統。' },
-        { t: 'Magic Data Hub 資料中樞', d: '支援結構化與非結構化資料的無綱要（Schema-less）即時匯入，具備 API 快取與背景、隨選資料運算。' },
-        { t: '分析應用與 24/7 託管維運', d: '跨部門動態 KPI 儀表板與 AI／ML 預測，搭配全天候監控、災難復原與 Staging／Production 雙環境。' },
+        { t: '取代散落各處的 Excel', d: '把現有 Excel 檔匯入成雲端資料庫，多人同時使用同一份資料，每筆修改都有紀錄，需要時也能匯出 Excel。' },
+        { t: '表單、簽核與通知', d: '表單之間自動帶入與計算；簽核可以從 Email 或手機 App 完成，並依條件改變流程、到期自動提醒。' },
+        { t: '內建 AI 與 AI Agent', d: '用對話描述需求，由 AI 協助建立資料庫；AI Agent 直接在資料庫內取用資料，協助搜尋與分析。' },
+        { t: '串接既有系統', d: '透過開放 API、n8n、Make 與 Zapier，和 ERP 或其他工具交換資料；另有私有主機版本可選。' },
       ],
+      plans: [
+        { name: '免費版', price: '$0', unit: '永久免費', fit: '先試做一個小流程', items: ['3 張客製化表單，各 1,000 筆資料', '不限使用者人數', '範本表單不限張數'] },
+        { name: '簡易版', price: '$5', fit: '資料量大、客製需求少', items: ['5 張客製化表單', '不限資料筆數', '範本表單不限張數'] },
+        { name: '專業版', price: '$19', fit: '依自己的流程建立系統', items: ['不限客製化表單數', '不限資料筆數', '可選私有主機版本（10 人起、年付）'] },
+        { name: '企業版', price: '$550', unit: '美元／月（含 10 人）', fit: '需要單一登入與獨立伺服器', items: ['單一登入與獨立伺服器', '提供測試環境', '雲端服務水準協議'] },
+      ],
+      plansNote: '以上為 Ragic 官網 2027 年 1 月公開的未稅美金定價，另有適合大量人員的無限使用者方案，實際以原廠最新公告為準。導入顧問服務另行報價。',
       cases: [
-        { n: 'Michelman', d: '每週節省超過 60 小時作業時間，10 個月內達成 ROI' },
-        { n: 'Zazen Water', d: '年省 25 萬美元成本，帶動 30% 業務成長' },
-        { n: 'Christofle', d: '降低 50% 系統開發與維護成本' },
-        { n: 'VB Cosmetics', d: '檔期高峰訂單處理量成長 53%' },
+        { n: '台北市政府', d: '27 個機關快速電子化，原廠公布節省約 6,000 萬台幣 IT 預算' },
+        { n: '屋頂修繕公司', d: '從 Salesforce 轉換到 Ragic，原廠公布節省約 600 萬台幣預算' },
+        { n: 'Do It Best', d: '美國連鎖五金合作社，行銷團隊在數週內自建展店系統並上線' },
       ],
+      casesNote: '資料來源：Ragic 官網公開案例，並非史特林的導入專案；實際成效依企業環境而異。',
       services: [
-        { t: '雲端轉型路線規劃', d: '評估地端到雲端或混合雲架構，協助中小企業與製造業降低啟動風險。' },
-        { t: 'Data Hub 彙整與 KPI 設計', d: '定義管理層真正需要的營運報表、預測指標與跨部門數據口徑。' },
-        { t: '原廠託管對接與在地窗口', d: '由我們擔任中文顧問窗口，協助上線、雙環境測試與持續優化。' },
-        { t: '資安治理同步落地', d: '結合 Cisco Duo 與 ISO 27001 控制項，管好雲端資料中樞的存取權限。' },
+        { t: '流程盤點與表單設計', d: '找出最適合先電子化的流程，規劃欄位、表單關聯與權限，避免把混亂的 Excel 原封不動搬上雲端。' },
+        { t: 'Excel 資料整理與匯入', d: '清理重複與格式不一的舊資料，再匯入 Ragic 並核對筆數與金額。' },
+        { t: '與 ERP、n8n 串接', d: '透過 API 或 n8n，讓 Ragic 和既有 ERP、LINE、Email 等工具交換資料。' },
+        { t: '內部人員培訓', d: '教會承辦同仁自己修改表單與報表，之後調整流程不必每次找廠商。' },
       ],
-      pair: { slug: 'magic-xpi', t: '想用地端或自有 Kubernetes 掌控整合平台？', d: '因廠區環境或合規政策需要獨立部署整合引擎，可以參考同屬 Magic Software 的 Magic xpi。' },
+      pair: { slug: 'magic-xpi', t: '要串接 JDE、SAP 等大型系統？', d: '資料量大、系統多或需要地端部署時，可以用 Magic xpi 負責整合，Ragic 專心處理前端表單與簽核。' },
     },
   },
   {

@@ -16,14 +16,15 @@ const d = p.detail as ProductDetail;
 const url = productUrl(p);
 const svc = services.find((s) => s.slug === p.service);
 const pair = products.find((x) => x.slug === d.pair.slug)!;
+const role = p.partner === false ? '導入顧問' : '代理與導入';
 const vids = videosOn(p.slug);
 const contact = u(`/contact/?topic=${encodeURIComponent(p.name)}`);
 const schema = {
-  '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} 代理與導入`, description: p.what,
+  '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} ${role}`, description: p.what,
   provider: { '@id': abs('/#organization') }, url: abs(url),
 };
 ---
-<Base title={`${p.name} 代理與導入：${p.category}`} description={p.what}
+<Base title={`${p.name} ${role}：${p.category}`} description={p.what}
   jsonLd={[schema, breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '解決方案產品', url: abs('/products/') }, { name: p.name, url: abs(url) }])]}>
   <PageHead title={p.name} lede={d.head} crumbs={[{ name: '解決方案產品', href: '/products/' }, { name: p.name, href: url }]}>
     <p class="measure">{d.intro}</p>
@@ -54,7 +55,7 @@ const schema = {
           {d.plans.map((x) => (
             <li>
               <h3>{x.name}</h3>
-              <p class="price"><b>{x.price}</b> 美元／人／月</p>
+              <p class="price"><b>{x.price}</b> {x.unit ?? '美元／人／月'}</p>
               <p class="fit">{x.fit}</p>
               <ul>{x.items.map((i) => <li>{i}</li>)}</ul>
             </li>
@@ -66,16 +67,16 @@ const schema = {
   )}
 
   {d.cases && (
-    <section class="section white">
+    <section class:list={['section', { white: !d.plans }]}>
       <div class="wrap">
         <h2>原廠公開的客戶成果</h2>
         <dl class="cases">{d.cases.map((c) => <div><dt>{c.n}</dt><dd>{c.d}</dd></div>)}</dl>
-        <p class="note">資料來源：Magic Software 原廠公開案例，實際成效依企業環境而異。</p>
+        <p class="note">{d.casesNote}</p>
       </div>
     </section>
   )}
 
-  <section class:list={['section', { white: !d.plans && !d.cases }]}>
+  <section class:list={['section', { white: !d.plans === !d.cases }]}>
     <div class="wrap two">
       <div>
         <h2>我們會交付什麼</h2>
@@ -115,7 +116,7 @@ const schema = {
   dl div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   dt { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; }
   dd { margin: 0; color: var(--ink-soft); }
-  .cases { border: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .cases { border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
   .cases div { border: 0; border-top: 4px solid var(--gold); }
   .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
   .plans > li { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.5rem 1.4rem; }
