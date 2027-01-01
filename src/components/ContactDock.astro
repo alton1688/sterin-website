@@ -5,13 +5,13 @@ import { u } from '../lib/url';
 <div class="dock" data-dock>
   <div class="dock-panel" id="dock-panel" hidden>
     <p class="dock-title">直接找 Alton 聊聊</p>
-    <a class="row line" href={CONTACT.lineUrl} target="_blank" rel="noopener" data-track="line">
+    <a class="row line" href={CONTACT.lineUrl} target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true">L</span><span>LINE<small>ID：{CONTACT.lineId}</small></span>
     </a>
-    <a class="row wa" href={CONTACT.whatsappUrl} target="_blank" rel="noopener" data-track="whatsapp">
+    <a class="row wa" href={CONTACT.whatsappUrl} target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true">W</span><span>WhatsApp<small>{CONTACT.phone}</small></span>
     </a>
-    <a class="row fb" href={CONTACT.messengerUrl} target="_blank" rel="noopener" data-track="messenger">
+    <a class="row fb" href={CONTACT.messengerUrl} target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true">M</span><span>Messenger<small>Facebook 私訊</small></span>
     </a>
     <button class="row wc" type="button" data-copy={CONTACT.wechatId}>
@@ -42,12 +42,16 @@ import { u } from '../lib/url';
   dock?.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement;
     const label = b.querySelector('[data-copy-label]');
+    (window as any).gtag?.('event', 'contact_click', { channel: 'wechat' });
     try { await navigator.clipboard.writeText(b.dataset.copy || ''); if (label) label.textContent = '已複製 WeChat ID，請到 WeChat 加好友'; } catch { /* ignore */ }
   });
-  // 若有 GA4，記錄點擊哪個通訊管道
-  dock?.querySelectorAll<HTMLAnchorElement>('[data-track]').forEach((a) =>
-    a.addEventListener('click', () => (window as any).gtag?.('event', 'contact_click', { channel: a.dataset.track }))
-  );
+  // GA4：記錄全站（浮動按鈕、頁尾、聯絡頁、首頁）點了哪個通訊管道
+  const channels: [RegExp, string][] = [[/^https:\/\/(line\.me|lin\.ee)\//, 'line'], [/^https:\/\/wa\.me\//, 'whatsapp'], [/^https:\/\/m\.me\//, 'messenger'], [/^mailto:/, 'email']];
+  document.addEventListener('click', (e) => {
+    const href = (e.target as Element).closest?.('a')?.href;
+    const hit = href && channels.find(([re]) => re.test(href));
+    if (hit) (window as any).gtag?.('event', 'contact_click', { channel: hit[1] });
+  });
 </script>
 
 <style>

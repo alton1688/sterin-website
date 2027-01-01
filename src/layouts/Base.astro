@@ -89,8 +89,8 @@ const graph = [...baseGraph, ...jsonLd];
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${INTEGRATIONS.ga4Id}`}></script>
         <script is:inline define:vars={{ id: INTEGRATIONS.ga4Id }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date()); gtag('config', id);
+          window.gtag = function gtag(){dataLayer.push(arguments);};
+          window.gtag('js', new Date()); window.gtag('config', id);
         </script>
       </>
     )}

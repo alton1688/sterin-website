@@ -45,7 +45,7 @@ export const INTEGRATIONS = {
   // HubSpot Portal ID（Settings → Account details），填入後會載入 HubSpot 訪客追蹤碼
   hubspotPortalId: '',
   // Google Analytics 4 評估 ID，例：G-XXXXXXX（選填）
-  ga4Id: '',
+  ga4Id: 'G-1F5WG2X2RB',
   // Google Search Console 驗證碼（HTML 標記裡 content="..." 的內容）
   googleSiteVerification: '',
 };
