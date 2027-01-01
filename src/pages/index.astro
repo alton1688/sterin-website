@@ -10,7 +10,8 @@ import Mockup from '../components/Mockup.astro';
 import { services, subsidyNote } from '../data/services';
 import SolutionCards from '../components/SolutionCards.astro';
 import { solutions } from '../data/solutions';
-import { datawizaApps, appUrl } from '../data/datawizaApps';
+import IconCards from '../components/IconCards.astro';
+import AppGrid from '../components/AppGrid.astro';
 import { products, productUrl } from '../data/products';
 import { CONTACT } from '../config';
 import { homeFaqs, faqSchema } from '../lib/schema';
@@ -164,14 +165,13 @@ const stats = [
       </div>
       <SolutionCards items={homeSolutions} />
       <p class="mock-note">畫面為示範資料。</p>
-      <div class="prod-strip">
-        <span>代理與導入產品</span>
-        {products.map((p) => <a href={u(productUrl(p))}>{p.name}</a>)}
+      <h3 class="ic-h">代理與導入產品</h3>
+      <IconCards cols={5} items={products.map((p) => ({ icon: p.slug, name: p.name, desc: p.category, href: productUrl(p) }))} />
+      <div class="ic-h row">
+        <h3>可以加上 SSO／MFA 的系統</h3>
+        <p>用 Datawiza 在登入前先確認是本人。清單以外的網頁系統也可以評估。</p>
       </div>
-      <div class="prod-strip sub">
-        <span>可加上 SSO／MFA 的系統</span>
-        {datawizaApps.map((a) => <a href={u(appUrl(a))}>{a.name}</a>)}
-      </div>
+      <AppGrid />
     </div>
   </section>
 
@@ -330,10 +330,9 @@ const stats = [
   @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 
   .wire-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 2.4rem 1.5rem 1.6rem; margin-top: 2rem; box-shadow: var(--shadow); }
-  .prod-strip { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .prod-strip.sub { margin-top: 1rem; padding-top: 1rem; }
-  .prod-strip span { font-weight: 700; color: var(--ink-soft); }
-  .prod-strip a { font-weight: 700; font-family: var(--serif); text-decoration: none; }
+  .ic-h { margin: 3rem 0 1.1rem; }
+  .ic-h.row h3 { margin: 0; }
+  .ic-h.row p { margin: 0.2rem 0 0; color: var(--ink-soft); }
 
   .sec-learn { background: #fff; border-block: 1px solid var(--line); text-align: center; }
   .learn { display: flex; flex-direction: column; align-items: center; }

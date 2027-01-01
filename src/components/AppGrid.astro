@@ -1,22 +1,8 @@
 ---
 // Datawiza 支援的企業應用清單
+import IconCards from './IconCards.astro';
 import { datawizaApps, appUrl } from '../data/datawizaApps';
-import { u } from '../lib/url';
 interface Props { exclude?: string; }
 const { exclude } = Astro.props;
 ---
-<ul class="apps">
-  {datawizaApps.filter((a) => a.slug !== exclude).map((a) => (
-    <li><a href={u(appUrl(a))}><strong>{a.name}</strong><span>{a.short}</span></a></li>
-  ))}
-</ul>
-
-<style>
-  .apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  a { display: block; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.2rem 1.3rem; text-decoration: none; color: var(--ink); }
-  a:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-  strong { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; }
-  span { display: block; color: var(--ink-soft); font-size: 1rem; margin-top: 0.2rem; }
-  @media (max-width: 1080px) { .apps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .apps { grid-template-columns: 1fr; gap: 0.7rem; } a { padding: 0.9rem 1.1rem; } }
-</style>
+<IconCards items={datawizaApps.filter((a) => a.slug !== exclude).map((a) => ({ icon: a.slug, name: a.name, desc: a.short, href: appUrl(a) }))} />
