@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
+import { getCollection } from 'astro:content';
 import { videosOn } from '../../data/videos';
 import { products, productUrl, type Product, type ProductDetail } from '../../data/products';
 import { services } from '../../data/services';
@@ -18,6 +19,9 @@ const svc = services.find((s) => s.slug === p.service);
 const pair = products.find((x) => x.slug === d.pair.slug)!;
 const role = p.role ?? '代理與導入';
 const vids = videosOn(p.slug);
+// 標籤含產品名稱的文章，自動列在產品頁
+const posts = (await getCollection('news', ({ data }) => !data.draft && data.tags.includes(p.name)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const contact = u(`/contact/?topic=${encodeURIComponent(p.name)}`);
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', name: `${p.name} ${role}`, description: p.what,
@@ -99,6 +103,15 @@ const schema = {
       </div>
     </section>
   )}
+
+  {posts.length > 0 && (
+    <section class="section white">
+      <div class="wrap">
+        <h2>{p.name} 技術文章</h2>
+        <ul class="arts">{posts.map((x) => <li><a href={u(`/news/${x.id}/`)}>{x.data.title}</a><p>{x.data.description}</p></li>)}</ul>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -110,6 +123,10 @@ const schema = {
   .caps li { border-top: 4px solid var(--gold); padding-top: 1rem; }
   .caps p { margin: 0; color: var(--ink-soft); }
   .caps h3 { margin-bottom: 0.3rem; }
+  .arts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .arts li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .arts a { font-weight: 700; font-size: 1.2rem; }
+  .arts p { margin: 0.3rem 0 0; color: var(--ink-soft); }
   .extra { margin-top: 3.5rem; }
   .extra h2 { font-size: 1.8rem; }
   dl { margin: 0; border-top: 2px solid var(--ink); }
