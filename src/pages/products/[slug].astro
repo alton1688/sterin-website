@@ -9,6 +9,7 @@ import { products, productUrl, type Product, type ProductDetail } from '../../da
 import { services } from '../../data/services';
 import { u, abs } from '../../lib/url';
 import { productFaqs } from '../../data/productFaqs';
+import SsoDiagram from '../../components/SsoDiagram.astro';
 import Faq from '../../components/Faq.astro';
 import { faqSchema, breadcrumbSchema } from '../../lib/schema';
 
@@ -61,6 +62,21 @@ const schema = {
         <h2>可以加上 SSO 與 MFA 的企業應用</h2>
         <p class="measure">點選你正在使用的系統，看適用版本、整合方式與導入前要準備的事。清單以外的網頁系統也可以評估。</p>
         <AppGrid />
+      </div>
+    </section>
+  )}
+
+  {p.slug === 'cisco-duo' && (
+    <section class="section vpn" id="vpn">
+      <div class="wrap">
+        <h2>一張圖看懂：VPN 加上手機確認</h2>
+        <p class="measure">密碼外洩是常見的入侵起點。在現有的 VPN 前加上 Duo，只有密碼就連不進公司。</p>
+        <SsoDiagram kind="vpn" aside />
+        <h3>你用的是哪一種 VPN？</h3>
+        <ul class="vl">
+          <li><a href={u('/news/cisco-duo-vpn-asa-saml-mfa/')}>Cisco Secure Client（原 AnyConnect）</a><p>搭配 Cisco ASA 或 FTD。版本較舊時，可以改用 RADIUS 方式。</p></li>
+          <li><a href={u('/news/cisco-duo-fortinet-fortigate-vpn-mfa/')}>Fortinet FortiGate</a><p>搭配 FortiClient。FortiOS 7.6.3 起 SSL VPN 通道模式改為 IPsec，請先確認版本。</p></li>
+        </ul>
       </div>
     </section>
   )}
@@ -141,6 +157,13 @@ const schema = {
   .section { padding-block: clamp(3.5rem, 6vw, 5rem); }
   .white { background: #fff; border-block: 1px solid var(--line); }
   .vids-sec { padding-top: 0; }
+  .vpn { border-top: 1px solid var(--line); scroll-margin-top: 4.75rem; }
+  .vpn .measure { margin-bottom: 1.6rem; }
+  .vpn h3 { margin: 2.6rem 0 1rem; font-size: 1.35rem; }
+  .vl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2rem; }
+  .vl li { border-top: 4px solid var(--accent); padding-top: 0.9rem; }
+  .vl a { font-weight: 700; font-size: 1.15rem; }
+  .vl p { margin: 0.3rem 0 0; color: var(--ink-soft); }
   .cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
   #apps { scroll-margin-top: 4.75rem; }
   #apps .measure { margin-bottom: 1.6rem; }

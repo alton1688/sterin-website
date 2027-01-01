@@ -1,24 +1,48 @@
 ---
-// JDE 登入架構圖（中文重繪，圖示不使用原廠商標）。寬螢幕橫式、手機直式，依容器寬度切換
-// entra：Microsoft Entra ID；duo：公司 AD＋Cisco Duo
-interface Props { kind: 'entra' | 'duo'; aside?: boolean }
+// 登入架構圖（中文重繪，圖示不使用原廠商標）。寬螢幕橫式、手機直式，依容器寬度切換
+// 新增一種架構：在 CFG 加一組設定即可。ad 為 true 時，身分驗證後面會多一個「公司 AD」
+type Kind = 'entra' | 'duo' | 'vpn' | 'vpn-cisco' | 'vpn-fortinet';
+interface Props { kind: Kind; aside?: boolean }
 const { kind, aside = false } = Astro.props;
-const duo = kind === 'duo';
-const steps = duo
-  ? [
+type Step = { t: string; d: string };
+interface Cfg { ad: boolean; user: string; gate: [string, string]; open: string; end: string; block: string; target: [string, string, string]; label: string; steps: Step[] }
+
+const jdeIn: Step = { t: '進入 JDE', d: 'Datawiza 告訴 JDE 這位員工是誰，權限照 JDE 原設定。' };
+const jde = { user: '用瀏覽器', gate: ['Datawiza', '登入關卡'], open: '開啟網址', end: '帶入身分', block: '不能繞過 Datawiza 直接連到 JDE', target: ['Oracle JDE', '不改程式碼', 'erp'] } satisfies Partial<Cfg>;
+const vpn = (gate: [string, string], client: string, user: string, name = `${gate[0]} `): Cfg => ({
+  ad: true, user, gate, open: '要求連線', end: '允許連線', block: '只有密碼、沒有手機確認，就連不進公司', target: ['公司內部系統', 'ERP、檔案', 'erp'],
+  label: `VPN 登入架構圖：員工連線到 ${name}時，先由 Cisco Duo 向公司 AD 核對帳密並以手機確認，通過後才能連進公司內部系統；只有密碼會被擋下。`,
+  steps: [
+    { t: '開啟 VPN', d: `員工在家或出差時，用${client}連線。` },
+    { t: '轉到 Duo 登入', d: `${name}不直接放行，帶員工到 Duo 登入畫面。` },
+    { t: '核對公司帳密', d: 'Duo 透過公司內的驗證代理，向 AD 核對帳號密碼。' },
+    { t: '手機確認後放行', d: `員工在手機上確認是本人，Duo 通知 ${name.trim()}。` },
+    { t: '連進公司', d: '可以使用的系統與範圍，照 VPN 原本的設定。' },
+  ],
+});
+const CFG: Record<Kind, Cfg> = {
+  entra: { ...jde, ad: false, label: 'JDE 登入架構圖：員工開啟 JDE 時先經過 Datawiza，由 Microsoft Entra ID 驗證帳號並以手機確認，通過後才進入 JDE；繞過 Datawiza 的直接連線會被封鎖。',
+    steps: [
+      { t: '開啟 JDE 網址', d: '和平常一樣，連線會先到 Datawiza。' },
+      { t: '轉到 Microsoft 登入', d: '用公司的 Microsoft 帳號登入，並在手機上確認。' },
+      { t: '驗證通過', d: 'Entra ID 確認是本人，通知 Datawiza 放行。' },
+      jdeIn,
+    ] } as Cfg,
+  duo: { ...jde, ad: true, label: 'JDE 登入架構圖：員工開啟 JDE 時先經過 Datawiza，由 Cisco Duo 向公司 AD 核對帳密並以手機確認，通過後才進入 JDE；繞過 Datawiza 的直接連線會被封鎖。',
+    steps: [
       { t: '開啟 JDE 網址', d: '和平常一樣，連線會先到 Datawiza。' },
       { t: '轉到 Duo 登入', d: 'Datawiza 發現還沒登入，帶員工到 Duo 登入畫面。' },
       { t: '核對公司帳密', d: 'Duo 透過公司內的驗證代理，向 AD 核對帳號密碼。' },
       { t: '手機確認後放行', d: '員工在手機上確認是本人，Duo 通知 Datawiza。' },
-      { t: '進入 JDE', d: 'Datawiza 告訴 JDE 這位員工是誰，權限照 JDE 原設定。' },
-    ]
-  : [
-      { t: '開啟 JDE 網址', d: '和平常一樣，連線會先到 Datawiza。' },
-      { t: '轉到 Microsoft 登入', d: '用公司的 Microsoft 帳號登入，並在手機上確認。' },
-      { t: '驗證通過', d: 'Entra ID 確認是本人，通知 Datawiza 放行。' },
-      { t: '進入 JDE', d: 'Datawiza 告訴 JDE 這位員工是誰，權限照 JDE 原設定。' },
-    ];
-const label = `JDE 登入架構圖：員工開啟 JDE 時先經過 Datawiza，由 ${duo ? 'Cisco Duo 向公司 AD 核對帳密並以手機確認' : 'Microsoft Entra ID 驗證帳號並以手機確認'}，通過後才進入 JDE；繞過 Datawiza 的直接連線會被封鎖。`;
+      jdeIn,
+    ] } as Cfg,
+  vpn: vpn(['VPN 設備', 'Cisco、Fortinet'], ' VPN 軟體', '在家或出差', 'VPN 設備'),
+  'vpn-cisco': vpn(['Cisco VPN', 'ASA／FTD'], ' Cisco Secure Client（原 AnyConnect）', 'Secure Client'),
+  'vpn-fortinet': vpn(['FortiGate', 'Fortinet VPN'], ' FortiClient ', 'FortiClient'),
+};
+const c = CFG[kind];
+const duo = c.ad;
+const { steps, label } = c;
 
 const ic: Record<string, string> = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.500 3.800-7 8-7s7.500 2.500 8 7"/>',
@@ -39,17 +63,17 @@ const last = duo ? 5 : 4, back = duo ? 4 : 3;
 const idp = duo ? 'Cisco Duo' : 'Microsoft Entra ID';
 
 const wide = [
-  arrow(162, 262, 278, 262), num(218, 240, 1), txt(218, 288, '開啟網址'),
+  arrow(162, 262, 278, 262), num(218, 240, 1), txt(218, 288, c.open),
   arrow(335, 208, 335, 114), num(335, 161, 2), txt(316, 166, '先去驗證', 'end'),
   arrow(425, 114, 425, 208), num(425, 161, back), txt(444, 166, '確認是本人', 'start'),
-  arrow(482, 262, 598, 262), num(538, 240, last), txt(538, 288, '帶入身分'),
+  arrow(482, 262, 598, 262), num(538, 240, last), txt(538, 288, c.end),
   duo ? arrow(482, 60, 598, 60) + num(538, 38, 3) + txt(538, 86, '核對帳密') + box(600, 10, 152, 102, 'dir', '公司 AD', '原有帳號') : '',
   '<path class="x" d="M85 312V362H676V312"/>',
   '<circle class="xc" cx="380" cy="362" r="14"/><path class="xm" d="M374 356l12 12M386 356l-12 12"/>',
-  txt(380, 397, '不能繞過 Datawiza 直接連到 JDE', 'middle', 'xt'),
-  box(8, 210, 152, 102, 'user', '員工', '用瀏覽器'),
-  box(280, 210, 200, 102, 'gate', 'Datawiza', '登入關卡', 'g'),
-  box(600, 210, 152, 102, 'erp', 'Oracle JDE', '不改程式碼'),
+  txt(380, 397, c.block, 'middle', 'xt'),
+  box(8, 210, 152, 102, 'user', '員工', c.user),
+  box(280, 210, 200, 102, 'gate', c.gate[0], c.gate[1], 'g'),
+  box(600, 210, 152, 102, c.target[2], c.target[0], c.target[1]),
   box(280, 10, 200, 102, 'phone', idp, '帳號＋手機確認', 'p'),
 ].join('');
 const tall = [
@@ -60,10 +84,10 @@ const tall = [
   duo ? arrow(291, 198, 291, 114) + num(291, 156, 3) + box(226, 10, 130, 102, 'dir', '公司 AD', '原有帳號') : '',
   '<path class="x" d="M36 60H14V440H36"/>',
   '<circle class="xc" cx="14" cy="250" r="12"/><path class="xm" d="M9 245l10 10M19 245l-10 10"/>',
-  txt(180, 522, '✕ 不能繞過 Datawiza 直接連到 JDE', 'middle', 'xt'),
-  box(36, 10, 148, 102, 'user', '員工', '用瀏覽器'),
-  box(36, 200, 148, 102, 'gate', 'Datawiza', '登入關卡', 'g'),
-  box(36, 390, 148, 102, 'erp', 'Oracle JDE', '不改程式碼'),
+  txt(180, 522, `✕ ${c.block}`, 'middle', 'xt'),
+  box(36, 10, 148, 102, 'user', '員工', c.user),
+  box(36, 200, 148, 102, 'gate', c.gate[0], c.gate[1], 'g'),
+  box(36, 390, 148, 102, c.target[2], c.target[0], c.target[1]),
   box(226, 200, 130, 102, 'phone', duo ? idp : 'Entra ID', duo ? '手機確認' : 'Microsoft', 'p'),
 ].join('');
 ---

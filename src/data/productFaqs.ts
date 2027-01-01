@@ -6,6 +6,7 @@ export const productFaqs: Record<string, Faqs> = {
     { q: 'Cisco Duo 費用多少？', a: '原廠美金牌價為每人每月 Essentials $3、Advantage $6、Premier $9，另有 10 人以下的免費版。實際費用依人數、版本與導入範圍報價。' },
     { q: 'Duo 授權要買幾人份？', a: '以需要登入受保護系統的人數計算，外包與顧問也要算。原廠線上自助購買時，100 人以下以 10 人為一級，超過 100 人以 25 人為一級，例如 45 人要買 50 人份。' },
     { q: '已經有 Microsoft 365 的 MFA，還需要 Duo 嗎？', a: '如果只保護 Microsoft 365 與雲端服務，可以先用 Microsoft Entra MFA。如果還要涵蓋 VPN、Windows 遠端桌面、伺服器與舊系統，並希望用同一套驗證與報表，就適合評估 Duo。兩者也可以一起使用。' },
+    { q: 'Cisco Duo 可以保護 Fortinet 或 Cisco VPN 嗎？', a: '可以。Cisco ASA、FTD 搭配 Secure Client（原 AnyConnect），以及 Fortinet FortiGate 搭配 FortiClient，原廠都有整合文件。採用哪一種方式，要先看設備的韌體版本。' },
     { q: 'Cisco Duo 可以保護 Windows 遠端桌面嗎？', a: '可以。Duo Authentication for Windows Logon 能為 Windows 本機登入與遠端桌面（RDP）加上 MFA。' },
     { q: '手機沒有網路時怎麼驗證？', a: '可以使用 Duo Mobile 產生的驗證碼。Windows 登入另有離線存取設定，需要事先啟用並讓使用者完成註冊。' },
   ],

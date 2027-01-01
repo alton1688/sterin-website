@@ -20,7 +20,7 @@ draft: false
 | 基本版 | 安全性預設值，所有租用戶都能使用 | Duo Free，最多 10 位使用者 |
 | 依條件控管 | 需要 Entra ID P1，使用條件式存取 | Essentials 起，用 Duo 政策設定 |
 | 依風險調整驗證 | 需要 Entra ID P2 | 需要 Advantage 以上 |
-| VPN | 支援 SAML 的 VPN 可直接整合；RADIUS 可用 NPS 擴充功能 | 支援多種 VPN，包含 Cisco ASA／FTD |
+| VPN | 支援 SAML 的 VPN 可直接整合；RADIUS 可用 NPS 擴充功能 | 支援多種 VPN，包含 Cisco ASA／FTD 與 Fortinet FortiGate |
 | Windows 遠端桌面 | 可用 RD Gateway 搭配 NPS 擴充功能 | 有專用的 Windows Logon 程式 |
 | 舊 ERP 網頁登入 | 搭配 Datawiza 等存取代理 | 搭配 Datawiza 等存取代理 |
 
@@ -54,7 +54,7 @@ draft: false
 - **Entra ID**：VPN 支援 SAML 時，可以直接使用 Entra ID 登入。只支援 RADIUS 時，要架設 Windows NPS 伺服器並安裝擴充功能，需要 P1 或 P2 授權。NPS 擴充功能不支援數字比對，使用者要改輸入一次性驗證碼。
 - **Cisco Duo**：VPN 可以用 SAML 或 RADIUS 方式整合；Windows 有專用程式，能保護本機登入與遠端桌面，並支援提升權限時的驗證。
 
-Duo 的 Windows 程式也有範圍限制，例如 PowerShell 遠端連線與排程工作不會出現驗證。實際做法可以看[遠端桌面加上 Duo MFA](/news/cisco-duo-windows-rdp-mfa/)與[Cisco VPN 加上 Duo MFA](/news/cisco-duo-vpn-asa-saml-mfa/)。
+Duo 的 Windows 程式也有範圍限制，例如 PowerShell 遠端連線與排程工作不會出現驗證。實際做法可以看[遠端桌面加上 Duo MFA](/news/cisco-duo-windows-rdp-mfa/)、[Cisco VPN 加上 Duo MFA](/news/cisco-duo-vpn-asa-saml-mfa/)與[Fortinet VPN 加上 Duo MFA](/news/cisco-duo-fortinet-fortigate-vpn-mfa/)。
 
 ## 問題四：費用怎麼算
 

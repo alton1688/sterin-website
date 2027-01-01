@@ -3,6 +3,7 @@ title: Cisco VPN 加上 Duo MFA：ASA 與 Secure Client 的 SAML SSO 設定指�
 slug: cisco-duo-vpn-asa-saml-mfa
 description: Cisco ASA VPN 用 SAML 整合 Duo SSO 的設定指令與版本需求，並比較 RADIUS 做法與 failmode 的選擇。
 date: 2027-01-01
+updated: 2027-01-02
 category: 資安
 tags: [Cisco Duo, VPN, Cisco ASA, Secure Client, SAML, RADIUS, MFA]
 youtube: https://www.youtube.com/watch?v=5Y_vdIzWrQQ
@@ -19,7 +20,16 @@ VPN 是遠端工作的大門。為 Cisco ASA 的 Secure Client（原 AnyConnect�
 | ASA 版本 | 9.7.1.24、9.8.2.28、9.9.2.1 以上，或 9.10 以後 | 較舊的版本也能使用 |
 | 用戶端 | AnyConnect 4.6 以上或 Secure Client | 較舊的版本也能使用 |
 
-設備版本允許的話，建議使用 SAML。
+設備版本允許的話，建議使用 SAML。上方的架構圖就是 SAML 的流程；RADIUS 做法則是由 VPN 設備先把帳密送到公司內的 Duo Authentication Proxy，再由它通知手機確認。
+
+## 先確認你的設備
+
+| 設備 | 可以用 SAML 的版本 | 較舊的版本 |
+|---|---|---|
+| Cisco ASA | 9.7.1.24、9.8.2.28、9.9.2.1 以上，或 9.10 以後 | 改用 RADIUS（8.3 以上） |
+| Cisco FTD（Firepower） | 6.7.0 以上，並由 6.7.0 以上的 FMC 管理 | 改用 RADIUS（6.3.0 以上，由 FMC 管理） |
+
+下面的指令適用於 ASA。FTD 在 FMC 畫面設定，步驟請看文末的原廠文件。使用 FortiGate 的公司，請看[Fortinet VPN 加上 Duo MFA](/news/cisco-duo-fortinet-fortigate-vpn-mfa/)。
 
 ## 做法一：SAML SSO
 
@@ -142,9 +152,12 @@ VPN 通往內部網路，建議評估使用 `secure`，並準備第二條對外�
 ## 參考資料
 
 - [Duo：Single Sign-On for Cisco ASA with Secure Client](https://duo.com/docs/sso-ciscoasa)
+- [Duo：Cisco AnyConnect／Secure Client 整合方式總覽](https://duo.com/docs/cisco)
+- [Duo：Single Sign-On for Cisco Firepower](https://duo.com/docs/sso-ciscofirepower)
+- [Duo：Duo for AnyConnect VPN](https://duo.com/product/remote-access/vpn-protection/duo-for-cisco-anyconnect-vpn)
 - [Duo：Cisco ASA with RADIUS](https://duo.com/docs/ciscoasa-radius)
 - [Duo：Authentication Proxy Reference](https://duo.com/docs/authproxy-reference)
 
-本文依 2027 年 1 月 1 日的原廠文件整理。修改 VPN 設定前，請先備份設定檔並安排維護時段。
+本文依 2027 年 1 月 2 日查詢的原廠文件整理。修改 VPN 設定前，請先備份設定檔並安排維護時段。
 
 想為現有 VPN 加上 MFA？歡迎看 [Cisco Duo 產品介紹](/products/cisco-duo/)，或[預約諮詢](/contact/)。
