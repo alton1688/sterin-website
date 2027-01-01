@@ -41,7 +41,7 @@ Astro 靜態網站 + Pages CMS 後台 + GitHub Pages 免費託管 + n8n／HubSpo
 - `src/data/solutions.ts`：JDE 解決方案（每項自動產生 `/products/jde/<slug>/`），畫面圖片放在 `public/images/solutions/`
 - `public/images/logo-2027.png`、`logo-white-2027.png`（更換 logo 時請換新檔名，訪客才不會看到暫存的舊圖）：網站 logo（淺色底／深色底）
 
-創辦人照片：直接替換 `public/images/alton.webp`（正方形），首頁與關於頁會一起更新。
+創辦人照片：首頁頭像替換 `public/images/alton-avatar.webp`（正方形），關於頁替換 `public/images/alton-half.webp`（直式 4:5）。
 
 ---
 
