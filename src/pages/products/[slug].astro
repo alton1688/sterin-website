@@ -89,7 +89,7 @@ const schema = {
           {d.plans.map((x) => (
             <li>
               <h3>{x.name}</h3>
-              <p class="price"><b>{x.price}</b> {x.unit ?? '美元／人／月'}</p>
+              {x.price && <p class="price"><b>{x.price}</b> {x.unit ?? '美元／人／月'}</p>}
               <p class="fit">{x.fit}</p>
               <ul>{x.items.map((i) => <li>{i}</li>)}</ul>
             </li>

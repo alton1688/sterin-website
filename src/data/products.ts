@@ -6,7 +6,7 @@ export interface ProductDetail {
   site?: string; // 原廠官網
   capTitle: string;
   caps: { t: string; d: string }[];
-  plans?: { name: string; price: string; unit?: string; fit: string; items: string[] }[];
+  plans?: { name: string; price?: string; unit?: string; fit: string; items: string[] }[];
   plansNote?: string;
   lists?: { t: string; d: string }[]; // 補充資訊
   cases?: { n: string; d: string }[];
@@ -54,12 +54,12 @@ export const products: Product[] = [
         { t: 'Agentic IAM 身分治理', d: '把零信任身分驗證與最小權限原則，延伸到員工與 AI Agent 協作的環境。' },
       ],
       plans: [
-        { name: 'Duo Free', price: '$0', fit: '10 人以下微型團隊試用', items: ['最多 10 位使用者', '基礎多因素驗證（MFA）', '免費 Duo Mobile App'] },
-        { name: 'Duo Essentials', price: '$3', fit: '中小企業導入首選', items: ['防釣魚 MFA 與完整無密碼登入', 'Duo Directory 與 SSO 單一登入', 'Trusted Endpoints 裝置信任', '不限串接應用程式數量'] },
-        { name: 'Duo Advantage', price: '$6', fit: '威脅偵測與 AD 防護', items: ['含 Essentials 全部功能', 'Cisco Identity Intelligence', 'Active Directory 與會話劫持防護', 'Duo Passport 與風險基礎驗證'] },
-        { name: 'Duo Premier', price: '$9', fit: '完整零信任與免 VPN', items: ['含 Advantage 全部功能', '免 VPN 存取內部資源', '完整端點防護狀態驗證', 'Agentic AI 治理功能'] },
+        { name: 'Duo Free', fit: '10 人以下微型團隊試用', items: ['最多 10 位使用者', '基礎多因素驗證（MFA）', '免費 Duo Mobile App'] },
+        { name: 'Duo Essentials', fit: '中小企業導入首選', items: ['防釣魚 MFA 與完整無密碼登入', 'Duo Directory 與 SSO 單一登入', 'Trusted Endpoints 裝置信任', '不限串接應用程式數量'] },
+        { name: 'Duo Advantage', fit: '威脅偵測與 AD 防護', items: ['含 Essentials 全部功能', 'Cisco Identity Intelligence', 'Active Directory 與會話劫持防護', 'Duo Passport 與風險基礎驗證'] },
+        { name: 'Duo Premier', fit: '完整零信任與免 VPN', items: ['含 Advantage 全部功能', '免 VPN 存取內部資源', '完整端點防護狀態驗證', 'Agentic AI 治理功能'] },
       ],
-      plansNote: '以上為 Cisco Duo 原廠公開的美金牌價（每人每月），實際以原廠最新公告為準。我們會依人數與導入範圍提供台灣在地授權與專案報價。',
+      plansNote: '授權費用會隨原廠政策調整。請告訴我們使用人數與需要的版本，我們會向台灣總代理取得最新報價，再依導入範圍一起提供。',
       services: [
         { t: '既有帳號整合規劃', d: '串接 Microsoft 365／Entra ID、Google Workspace、地端 Active Directory、VPN 與常見 SaaS。' },
         { t: '條件式存取政策設計', d: '依部門、國家地區與裝置信任狀態設定差異化驗證規則，兼顧安全與便利。' },

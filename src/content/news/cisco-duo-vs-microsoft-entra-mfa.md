@@ -58,15 +58,15 @@ Duo 的 Windows 程式也有範圍限制，例如 PowerShell 遠端連線與排�
 
 ## 問題四：費用怎麼算
 
-| 方案 | 美金牌價（每人每月） |
-|---|---|
-| Duo Essentials | $3 |
-| Duo Advantage | $6 |
-| Duo Premier | $9 |
+兩者都是依人數和版本計費，價格會隨原廠政策調整，所以請以最新的正式報價為準：
 
-Duo 線上自助購買時，100 人以下以 10 人為一級。以 45 人的公司為例，要買 50 人份，Essentials 牌價是每月 50 × 3 = **150 美元**。
+| 項目 | Microsoft Entra MFA | Cisco Duo |
+|---|---|---|
+| 先確認 | 目前的 Microsoft 授權已包含什麼 | 需要 Essentials、Advantage 還是 Premier |
+| 計算人數 | 需要條件式存取的人數 | 所有登入受保護系統的人，包含外包與顧問 |
+| 取得報價 | 目前的 Microsoft 授權經銷商 | 透過台灣總代理取得最新報價，我們可以協助 |
 
-Microsoft 的費用請以目前的授權合約為準。比較時不要只看單價，還要把導入、員工教學和日後維護的時間算進去。
+比較時不要只看單價，還要把導入、員工教學和日後維護的時間算進去。
 
 ## 問題五：誰來維護
 
@@ -95,9 +95,9 @@ Microsoft 的費用請以目前的授權合約為準。比較時不要只看單�
 
 - [Microsoft Learn：Entra 多重要素驗證的版本與授權](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-licensing)
 - [Microsoft Learn：NPS 擴充功能](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-nps-extension)
-- [Cisco Duo：版本與價格](https://duo.com/editions-and-pricing)
+- [Cisco Duo：版本比較](https://duo.com/editions-and-pricing)
 - [Cisco Duo：Windows Logon 與 RDP](https://duo.com/docs/rdp)
 
-本文依 2027 年 1 月 2 日查詢的原廠文件整理，價格與功能請以原廠最新公告為準。
+本文依 2027 年 1 月 2 日查詢的原廠文件整理，功能請以原廠最新公告為準。
 
 不確定自己的系統適合哪一種？把系統清單傳給我們，協助你先做盤點。看 [Cisco Duo 產品介紹](/products/cisco-duo/)，或[預約諮詢](/contact/)。
