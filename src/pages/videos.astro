@@ -8,7 +8,7 @@ import { u, abs } from '../lib/url';
 import { breadcrumbSchema } from '../lib/schema';
 const pl = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
 ---
-<Base title="AI、JDE、零信任與 ESG 免費影音教學" description="免費教學影片：中小企業 AI 導入、AI Agent、Power Automate Desktop 發票辨識入 ERP、Oracle JDE 資料清除封存、Cisco Duo MFA、零信任、碳盤查與 CBAM。"
+<Base title="AI、JDE、零信任與 ESG 免費影音教學" description="免費教學影片：AI 基礎概論 8 集、中小企業 AI 導入、AI Agent、Power Automate Desktop 發票辨識入 ERP、Oracle JDE 資料清除封存、Cisco Duo MFA、零信任、碳盤查與 CBAM。"
   jsonLd={[...videoSchema(videos), breadcrumbSchema([{ name: '首頁', url: abs('/') }, { name: '影音教學', url: abs('/videos/') }])]}>
   <PageHead title="影音教學" lede="從我們的 YouTube 頻道，依主題挑出最適合企業主與 IT 主管的影片，全部免費。" crumbs={[{ name: '影音教學', href: '/videos/' }]}>
     <nav class="jump" aria-label="影片分類">
